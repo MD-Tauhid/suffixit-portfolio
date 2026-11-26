@@ -21,7 +21,7 @@ export default function ProductDetailTeamNagorik({
   return (
     <section
       ref={sectionRef}
-      className="relative !py-20 md:!py-28 bg-[#f8fbff] text-slate-900 border-b border-sky-100 overflow-hidden"
+      className="relative py-10 sm:py-12 md:py-14 bg-[#f8fbff] text-slate-900 border-b border-sky-100 overflow-hidden"
     >
       {/* Subtle ambient light with Parallax */}
       <div
@@ -35,7 +35,7 @@ export default function ProductDetailTeamNagorik({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 text-center max-w-2xl mx-auto"
+          className="mb-8 sm:mb-10 text-center max-w-2xl mx-auto"
         >
           <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3.5 py-1 text-xs font-bold text-[#0072bc] mb-3 shadow-xs">
             <Users size={13} className="text-[#0072bc]" />

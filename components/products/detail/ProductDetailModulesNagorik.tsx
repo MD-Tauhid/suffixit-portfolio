@@ -86,10 +86,10 @@ export default function ProductDetailModulesNagorik({
   const activeVisual = moduleVisuals[activeIndex % 6] || moduleVisuals[0];
 
   return (
-    <section className="relative !py-20 md:!py-28 bg-white border-b border-slate-100 overflow-hidden">
+    <section className="relative py-10 sm:py-12 md:py-14 bg-white border-b border-slate-100 overflow-hidden">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-14 max-w-2xl">
+        <div className="mb-8 sm:mb-10 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3.5 py-1 text-xs font-bold text-amber-800 mb-3 shadow-2xs">
             <Star size={12} className="fill-amber-500 text-amber-500" />
             <span>End-to-End Platform Capabilities</span>

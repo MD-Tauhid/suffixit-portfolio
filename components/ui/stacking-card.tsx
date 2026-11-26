@@ -1,7 +1,6 @@
 'use client';
 import { useTransform, motion, useScroll, useInView, MotionValue } from 'motion/react';
 import { useRef, useEffect, forwardRef } from 'react';
-import { cn } from '@/lib/utils';
 
 export interface ProjectItem {
   title: string;
@@ -106,7 +105,7 @@ export const Card = ({
           backgroundColor: color,
           scale,
         }}
-        className='flex flex-col relative w-[95%] max-w-[1360px] 2xl:max-w-[1440px] h-auto min-h-[580px] md:h-[calc(100vh-96px)] md:max-h-[700px] md:min-h-[540px] rounded-3xl p-6 md:p-10 origin-top border border-white/90 shadow-[0_24px_60px_-15px_rgba(0,60,140,0.08),0_4px_16px_rgba(0,0,0,0.02)] backdrop-blur-xl overflow-hidden'
+        className='flex flex-col relative w-full min-w-0 max-w-full h-auto min-h-[580px] lg:h-[calc(100vh-96px)] lg:max-h-[700px] lg:min-h-[540px] rounded-3xl p-6 md:p-10 origin-top border border-white/90 shadow-[0_24px_60px_-15px_rgba(0,60,140,0.08),0_4px_16px_rgba(0,0,0,0.02)] backdrop-blur-xl overflow-hidden'
       >
         {/* Top brand gradient accent bar matching step accent */}
         <div
@@ -127,7 +126,7 @@ export const Card = ({
         />
         <div className='absolute inset-0 bg-gradient-to-b from-white/50 via-transparent to-white/20 pointer-events-none' />
 
-        <div className='relative z-10 flex items-center justify-between border-b border-white/80 pb-4 mb-5'>
+        <div className='relative z-10 flex flex-col items-start sm:flex-row sm:items-center justify-between gap-3 border-b border-white/80 pb-4 mb-5'>
           <div className='flex items-center gap-3'>
             <span
               className='text-xs font-bold tracking-widest uppercase px-3.5 py-1.5 rounded-full shadow-sm'
@@ -148,8 +147,8 @@ export const Card = ({
           <h2 className='text-2xl md:text-3xl font-extrabold tracking-tight text-[#17162a]'>{title}</h2>
         </div>
 
-        <div className='relative z-10 flex flex-col md:flex-row h-full gap-8 md:gap-12 items-center'>
-          <div className='w-full md:w-[46%] flex flex-col justify-between h-full py-1'>
+        <div className='relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)] flex-1 min-h-0 gap-8 md:gap-10 items-center'>
+          <div className='w-full min-w-0 flex flex-col justify-between lg:h-full py-1'>
             <div>
               <p className='text-[#515978] text-sm md:text-base leading-relaxed mb-5 font-normal'>
                 {description}
@@ -175,7 +174,7 @@ export const Card = ({
                         >
                           ✓
                         </span>
-                        <div className='flex flex-col'>
+                        <div className='min-w-0 flex flex-col'>
                           <span className='font-bold text-[#17162a] text-sm leading-tight'>
                             {itemTitle}
                           </span>
@@ -196,7 +195,7 @@ export const Card = ({
                   <span className='font-bold uppercase tracking-wider text-[10px]' style={{ color: activeAccent }}>
                     Output:
                   </span>
-                  <span className='font-medium text-[#17162a] truncate'>{deliverable}</span>
+                  <span className='min-w-0 flex-1 font-medium text-[#17162a] truncate'>{deliverable}</span>
                 </div>
               )}
             </div>
@@ -225,7 +224,7 @@ export const Card = ({
           </div>
 
           <div
-            className='relative w-full md:w-[54%] h-[300px] sm:h-[380px] md:h-full rounded-2xl md:rounded-3xl overflow-hidden'
+            className='relative w-full min-w-0 h-[300px] sm:h-[380px] lg:h-full rounded-2xl md:rounded-3xl overflow-hidden'
             style={{ backgroundColor: color }}
           >
             {/* 1. Zooming Video / Image Layer (Plays strictly when card is in view) */}

@@ -1,15 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowUpRight,
   Sparkles,
-  CheckCircle2,
-  ShieldCheck,
-  RefreshCw,
   ExternalLink,
 } from "lucide-react";
 import Icon from "@/components/ui/Icon";
@@ -31,13 +27,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "rupantar-erp",
     title: "Rupantar ERP",
     subtitle: "Enterprise Operations & Supply Chain",
-    image: "/assets/products/product-erp-light.jpg",
+    image: "/assets/products/hero-erp-portrait.jpg",
     href: "/products/rupantar-erp",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-erp-light.jpg"
+          src="/assets/products/hero-erp-portrait.jpg"
           alt="Rupantar ERP"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -74,13 +70,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "field-force-gps",
     title: "Suffix Field Force",
     subtitle: "Live GPS Telemetry & Sales Tracking",
-    image: "/assets/products/product-field-force-light.jpg",
+    image: "/assets/products/hero-field-force-portrait.jpg",
     href: "/products/field-force",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-field-force-light.jpg"
+          src="/assets/products/hero-field-force-portrait.jpg"
           alt="Suffix Field Force"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -114,13 +110,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "hcm-payroll",
     title: "HCM & Payroll Suite",
     subtitle: "Automated Attendance, Tax & Salaries",
-    image: "/assets/products/product-hcm-light.jpg",
+    image: "/assets/products/hero-hcm-portrait.jpg",
     href: "/products/rupantar-hcm",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-hcm-light.jpg"
+          src="/assets/products/hero-hcm-portrait.jpg"
           alt="HCM & Payroll Suite"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -154,13 +150,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "smart-pos",
     title: "Smart Cloud POS",
     subtitle: "High-Speed Retail, Barcode & Billing",
-    image: "/assets/products/product-pos-light.jpg",
+    image: "/assets/products/hero-pos-portrait.jpg",
     href: "/products/smart-pos",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-pos-light.jpg"
+          src="/assets/products/hero-pos-portrait.jpg"
           alt="Smart Cloud POS"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -194,13 +190,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "ecommerce-platform",
     title: "Headless E-Commerce",
     subtitle: "High-Volume B2B/B2C & Payment IPN",
-    image: "/assets/products/product-ecommerce-light.jpg",
+    image: "/assets/products/hero-ecommerce-portrait.jpg",
     href: "/products/ecommerce",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-ecommerce-light.jpg"
+          src="/assets/products/hero-ecommerce-portrait.jpg"
           alt="Headless E-Commerce"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -234,13 +230,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "provident-fund",
     title: "Suffix Provident Fund",
     subtitle: "Statutory Trust Accounting & Loans",
-    image: "/assets/products/product-provident-fund-light.jpg",
+    image: "/assets/products/hero-provident-fund-portrait.jpg",
     href: "/products/provident-fund",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-provident-fund-light.jpg"
+          src="/assets/products/hero-provident-fund-portrait.jpg"
           alt="Suffix Provident Fund"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -274,13 +270,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "icx-billing",
     title: "Telecom ICX Billing",
     subtitle: "High-Throughput Carrier CDR Engine",
-    image: "/assets/products/product-icx-billing-light.jpg",
+    image: "/assets/products/hero-icx-billing-portrait.jpg",
     href: "/products/interconnect-billing",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-icx-billing-light.jpg"
+          src="/assets/products/hero-icx-billing-portrait.jpg"
           alt="Telecom ICX Billing"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -314,13 +310,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "hotel-booking",
     title: "Hotel & Resort ERP",
     subtitle: "Centralized Reservation & Guest Folio",
-    image: "/assets/products/product-hotel-booking-light.jpg",
+    image: "/assets/products/hero-hotel-booking-portrait.jpg",
     href: "/products/hotel-booking",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-hotel-booking-light.jpg"
+          src="/assets/products/hero-hotel-booking-portrait.jpg"
           alt="Hotel & Resort ERP"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -354,13 +350,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "sms-meeting",
     title: "Bulk SMS & HD Meeting",
     subtitle: "Enterprise Messaging & Video Meetings",
-    image: "/assets/products/product-sms-meeting-light.jpg",
+    image: "/assets/products/hero-sms-meeting-portrait.jpg",
     href: "/products/bulk-sms-meeting",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-sms-meeting-light.jpg"
+          src="/assets/products/hero-sms-meeting-portrait.jpg"
           alt="Bulk SMS & HD Meeting"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -394,13 +390,13 @@ const SUFFIX_SOFTWARE_ITEMS: SpatialCardItem[] = [
     id: "cloud-infra",
     title: "Cloud Infrastructure",
     subtitle: "High-Availability Microservices & SLAs",
-    image: "/assets/products/product-payroll-system-hero-3d.jpg",
+    image: "/assets/products/hero-cloud-infra-portrait.jpg",
     href: "/products/payroll-system",
     renderContent: () => (
       <div className="relative h-full w-full overflow-hidden bg-white group rounded-[14.5px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/products/product-payroll-system-hero-3d.jpg"
+          src="/assets/products/hero-cloud-infra-portrait.jpg"
           alt="Cloud Infrastructure"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           draggable={false}
@@ -438,41 +434,6 @@ export default function SpatialRebuildHero() {
   // Hover state to pause 3D orbital autoplay immediately when mouse is over card area
   const [isCardAreaHovered, setIsCardAreaHovered] = useState(false);
 
-  // Choreographed Reveal Lifecycle matching Flagship Hero
-  const [stage, setStage] = useState<"loading" | "cascading" | "active">("loading");
-  const [triggerWave, setTriggerWave] = useState(0);
-
-  const startRevealSequence = useCallback(() => {
-    setStage("loading");
-
-    const tCascade = setTimeout(() => {
-      setTriggerWave((prev) => prev + 1);
-      setStage("cascading");
-    }, 850);
-
-    const tActive = setTimeout(() => {
-      setStage("active");
-    }, 1350);
-
-    return () => {
-      clearTimeout(tCascade);
-      clearTimeout(tActive);
-    };
-  }, []);
-
-  const handleQuickSkip = () => {
-    if (stage === "loading") {
-      setTriggerWave((prev) => prev + 1);
-      setStage("cascading");
-      setTimeout(() => setStage("active"), 300);
-    }
-  };
-
-  useEffect(() => {
-    const cleanup = startRevealSequence();
-    return cleanup;
-  }, [startRevealSequence]);
-
   const handleCardClick = useCallback(
     (item: SpatialCardItem) => {
       if (item.href) {
@@ -487,26 +448,6 @@ export default function SpatialRebuildHero() {
       id="hero"
       className="relative min-h-screen lg:min-h-[640px] lg:h-[calc(100vh-64px)] lg:max-h-[860px] w-full overflow-x-clip lg:overflow-hidden bg-gradient-to-b from-[#f8fcff] via-[#f0f7fc] to-white border-b border-sky-100 flex items-center justify-center py-10 sm:py-12 lg:py-6 select-none"
     >
-      {/* SVG CLIP-PATH DEFINITION FOR ROUNDED HEXAGON */}
-      <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true" focusable="false">
-        <defs>
-          <clipPath id="rounded-hex-spatial-hero" clipPathUnits="objectBoundingBox">
-            <path d="M 0.58 0.04 L 0.931 0.21 Q 1 0.25 1 0.33 L 1 0.67 Q 1 0.75 0.931 0.79 L 0.58 0.96 Q 0.5 1 0.42 0.96 L 0.069 0.79 Q 0 0.75 0 0.67 L 0 0.33 Q 0 0.25 0.069 0.21 L 0.42 0.04 Q 0.5 0 0.58 0.04 Z" />
-          </clipPath>
-        </defs>
-      </svg>
-
-      <style jsx>{`
-        @keyframes shimmerSweep {
-          0% {
-            transform: translate(-100%, -100%) rotate(-45deg);
-          }
-          100% {
-            transform: translate(100%, 100%) rotate(-45deg);
-          }
-        }
-      `}</style>
-
       {/* ─────────────────────────────────────────────────────────────
           1. BACKGROUND EFFECTS (ShapeGrid + HeroCurves + BentCircuit)
           ───────────────────────────────────────────────────────────── */}
@@ -525,173 +466,42 @@ export default function SpatialRebuildHero() {
           trail={0.65}
           radius={1.8}
           clickCascade={true}
-          triggerWave={triggerWave}
           intro={false}
           fade={0.88}
         />
 
         <div
           className="absolute inset-0 overflow-hidden transition-opacity duration-1000 ease-out"
-          style={{ opacity: stage === "active" ? 1 : 0 }}
+          style={{ opacity: 1 }}
         >
           <HeroCurves />
         </div>
 
         <div
           className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-1000 ease-out"
-          style={{ opacity: stage === "active" ? 0.75 : 0 }}
+          style={{ opacity: 0.75 }}
         >
           <BentCircuit className="w-full max-w-6xl h-auto" />
         </div>
 
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[360px] rounded-full bg-gradient-to-b from-sky-300/25 via-[#0072bc]/10 to-transparent blur-3xl -z-10 transition-opacity duration-1000 ease-out"
-          style={{ opacity: stage === "active" ? 1 : 0 }}
+          style={{ opacity: 1 }}
           aria-hidden="true"
         />
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. CINEMATIC LOADING SCENE
-          ───────────────────────────────────────────────────────────── */}
-      <AnimatePresence>
-        {(stage === "loading" || stage === "cascading") && (
-          <motion.div
-            key="cinema-reveal"
-            onClick={handleQuickSkip}
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-            exit={{
-              opacity: 0,
-              scale: 1.08,
-              filter: "blur(12px)",
-              transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-            }}
-            className="absolute inset-0 z-40 flex items-center justify-center pointer-events-auto cursor-pointer overflow-hidden"
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 1, y: 0 }}
-              animate={{
-                scale: stage === "cascading" ? 1.06 : 1,
-                opacity: stage === "cascading" ? 0.85 : 1,
-                y: 0,
-              }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="relative flex flex-col items-center justify-center"
-            >
-              <div
-                className="pointer-events-none absolute size-[360px] sm:size-[440px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.52)_0%,rgba(0,114,188,0.28)_45%,transparent_70%)] blur-3xl opacity-95 animate-pulse"
-                aria-hidden="true"
-              />
-
-              <div
-                className="pointer-events-none absolute size-[310px] sm:size-[380px] rounded-full border border-[#0072bc]/35 border-dashed animate-[spin_60s_linear_infinite]"
-                aria-hidden="true"
-              />
-
-              <div
-                className="pointer-events-none absolute size-[330px] sm:size-[400px] rounded-full border border-sky-400/35 animate-ping"
-                aria-hidden="true"
-              />
-
-              <div
-                className="relative flex items-center justify-center select-none"
-                style={{
-                  width: "168px",
-                  height: "194px",
-                  filter:
-                    "drop-shadow(0 24px 50px rgba(0, 114, 188, 0.38)) drop-shadow(0 4px 18px rgba(56, 189, 248, 0.48))",
-                }}
-              >
-                <div
-                  className="size-full p-[3px] transition-all duration-300"
-                  style={{
-                    clipPath: "url(#rounded-hex-spatial-hero)",
-                    background: "linear-gradient(135deg, #0072bc 0%, #38bdf8 50%, #ffffff 100%)",
-                  }}
-                >
-                  <div
-                    className="relative size-full overflow-hidden bg-gradient-to-br from-[#f8fcff] via-[#e8f4fc] to-[#d8ebfa] flex items-center justify-center"
-                    style={{
-                      clipPath: "url(#rounded-hex-spatial-hero)",
-                    }}
-                  >
-                    <div
-                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(56,189,248,0.32)_0%,rgba(0,114,188,0.12)_55%,transparent_80%)]"
-                      aria-hidden="true"
-                    />
-
-                    <div className="relative z-20 flex items-center justify-center pointer-events-none">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/assets/about/s-logo.png"
-                        alt="Suffix IT"
-                        width={96}
-                        height={96}
-                        className="object-contain drop-shadow-[0_10px_22px_rgba(0,114,188,0.38)] select-none"
-                      />
-                    </div>
-
-                    <div
-                      className="pointer-events-none absolute -inset-[100%] bg-gradient-to-r from-transparent via-white/45 to-transparent -rotate-45 animate-[shimmerSweep_2.4s_infinite_linear] z-25"
-                      aria-hidden="true"
-                    />
-
-                    <div
-                      className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/90 via-white/25 to-transparent z-30"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15 }}
-                className="mt-5 flex flex-col items-center gap-1"
-              >
-                <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-sky-200/90 shadow-md text-[11px] font-black uppercase tracking-wider text-[#0072bc] backdrop-blur-md">
-                  <span className="size-2 rounded-full bg-emerald-500 animate-ping" />
-                  <span>SUFFIX IT • SPATIAL 3D STAGE</span>
-                </div>
-                <span className="text-[11px] font-semibold text-slate-500 tracking-tight">
-                  Architecting Enterprise Reality
-                </span>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Horizon Light Sweep across Hero during reveal */}
-      {stage === "active" && (
-        <motion.div
-          initial={{ left: "-20%", opacity: 0.7 }}
-          animate={{ left: "120%", opacity: 0 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute top-0 bottom-0 w-36 bg-gradient-to-r from-transparent via-sky-300/25 to-transparent skew-x-12 z-20"
-          aria-hidden="true"
-        />
-      )}
-
-      {/* ─────────────────────────────────────────────────────────────
-          3. REVEALED HERO CONTENT (Awakened, Interactive & Prestigious)
-          ───────────────────────────────────────────────────────────── */}
+      {/* Hero content is visible immediately on page load. */}
       <div
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full overflow-visible transition-opacity duration-700 ease-out ${
-          stage === "active" ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full overflow-visible"
       >
         <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.18fr] items-center gap-6 lg:gap-8 overflow-visible">
           {/* Left Column: Monolithic Kinetic Typography & CTAs (Strictly relative z-30 so floating cards smoothly glide underneath) */}
           <div
-            className={`relative z-30 pointer-events-auto text-left transition-all duration-700 ease-out ${
-              stage === "active" ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-            }`}
+            className="relative z-30 pointer-events-auto text-left"
           >
             {/* Live Eyebrow Tag */}
-            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-white/95 border border-sky-200/80 px-3.5 py-1 text-xs font-bold shadow-sm backdrop-blur-md">
+            {/* <div className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-white/95 border border-sky-200/80 px-3.5 py-1 text-xs font-bold shadow-sm backdrop-blur-md">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
@@ -701,7 +511,7 @@ export default function SpatialRebuildHero() {
               </span>
               <span className="text-slate-300">|</span>
               <span className="text-[#0072bc] font-semibold text-[11px]">Dhaka, Bangladesh</span>
-            </div>
+            </div> */}
 
             {/* Monolithic Kinetic Headline with Two-Line Reserved Runway Typewriter */}
             <h1 className="!m-0 text-[clamp(28px,3.3vw,48px)] font-black leading-[1.12] tracking-[-0.04em] text-[#0f172a]">
@@ -723,7 +533,7 @@ export default function SpatialRebuildHero() {
             </h1>
 
             {/* Authoritative Subtitle */}
-            <p className="mt-3.5 mb-5 text-sm sm:text-base leading-relaxed text-[#334155] max-w-[540px] font-normal">
+            <p className="mt-3.5 mb-5 text-sm sm:text-base leading-relaxed text-[#334155] max-w-[540px] font-bold text-justify">
               Suffix IT is a premier enterprise software and ICT solutions company. We architect, develop, and support
               high-concurrency ERP, automated HR &amp; payroll, fintech payment integrations, mobile applications, and
               cloud microservices for leading corporations in Bangladesh and beyond.
@@ -767,21 +577,6 @@ export default function SpatialRebuildHero() {
               </span>
             </div>
 
-            {/* Executive Proof Indicators */}
-            <div className="mt-5 flex flex-wrap items-center gap-5 pt-4 border-t border-slate-200/70 text-xs font-semibold text-slate-600">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
-                <span>100k+ Transactions/Sec</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck size={14} className="text-[#0072bc] shrink-0" />
-                <span>ISO 27001 Security Ready</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                <span>99.99% Uptime SLA</span>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: 3D Spatial Orbital Cards (Strictly relative z-10, overflow-visible, zero clipping) */}
@@ -790,9 +585,7 @@ export default function SpatialRebuildHero() {
             onMouseLeave={() => setIsCardAreaHovered(false)}
             onPointerEnter={() => setIsCardAreaHovered(true)}
             onPointerLeave={() => setIsCardAreaHovered(false)}
-            className={`relative z-10 flex items-center justify-center w-full overflow-visible transition-all duration-700 ease-out delay-75 ${
-              stage === "active" ? "opacity-100 scale-100" : "opacity-0 scale-95"
-            }`}
+            className="relative z-10 flex items-center justify-center w-full overflow-visible"
           >
             <div className="relative w-full overflow-visible flex items-center justify-center">
               <SpatialCardCarousel
@@ -812,19 +605,6 @@ export default function SpatialRebuildHero() {
         </div>
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
-          4. REPLAY TRIGGER (Bottom-Right Floating Action)
-          ───────────────────────────────────────────────────────────── */}
-      <div className="absolute bottom-4 right-5 z-20">
-        <button
-          onClick={startRevealSequence}
-          className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 hover:border-[#0072bc]/40 text-[11px] font-bold text-slate-600 hover:text-[#0072bc] shadow-xs hover:shadow-sm backdrop-blur-md transition-all cursor-pointer"
-          title="Replay Reveal Animation"
-        >
-          <RefreshCw size={12} className="text-[#0072bc] transition-transform duration-500 group-hover:rotate-180" />
-          <span>Replay Reveal</span>
-        </button>
-      </div>
     </section>
   );
 }

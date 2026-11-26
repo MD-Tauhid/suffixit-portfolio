@@ -26,14 +26,7 @@ export default function HomePage() {
       <ScrollProgress />
       <Header />
       <main id="main">
-        {/* ═════════════════════════════════════════════════════════════════
-            HERO SECTION VARIANTS (যেকোনো একটির কমেন্ট উঠিয়ে রানিং করুন)
-            ═════════════════════════════════════════════════════════════════
-            Variant 1 (New 3D Spatial Orbital Cards): <SpatialHero />  <-- Active
-            Variant 2 (Flagship Liquid Glass S-Logo & Cockpit): <Hero />
-            Variant 3 (60fps Scroll-Locked Video Hero): <VideoHero />
-            Variant 4 (Modern Editorial Grid Hero): <EditorialHero />
-        */}
+        
         <SpatialHero />
         {/* <Hero /> */}
         {/* <VideoHero /> */}
@@ -46,20 +39,20 @@ export default function HomePage() {
         {/* 3. Products Section ("Our Products") */}
         <Products />
 
-        {/* 4. Solutions for Every Industry Section */}
-        <Industries />
+        {/* Services use the original glass card design. */}
+        <Services />
 
         {/* 5. Field Force Section */}
         <FieldForce />
+
+        {/* The six industries from the website brief. */}
+        <Industries />
 
         {/* 6. How We Work Section */}
         <Process />
 
         {/* 7. Ways to work with us (Four models, one trusted partner) */}
         <Models />
-
-        {/* 8. Services Section */}
-        <Services />
 
         {/* 9. Technology We Use (Modern Stack Dual Marquee) */}
         <Tech />
@@ -72,7 +65,7 @@ export default function HomePage() {
         {/* 10. Stagger Testimonials Interactive Carousel Section */}
         <StaggerTestimonialsSection />
 
-        {/* 11. Contact Section (With Direct Leadership Sales Team) */}
+        {/* 11. Contact Section */}
         <Contact />
       </main>
       <Footer />

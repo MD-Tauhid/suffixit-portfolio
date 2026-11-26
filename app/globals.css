@@ -656,13 +656,31 @@ section {
 }
 
 .ey {
-   display: inline-block;
-   font-size: 12.5px;
-   font-weight: 800;
-   color: var(--br);
-   letter-spacing: .14em;
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   width: fit-content;
+   padding: 6px 11px;
+   margin: 0 0 14px;
+   border: 1px solid rgba(0, 114, 188, .13);
+   border-radius: 999px;
+   background: rgba(232, 244, 253, .88);
+   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+   color: #0065a6;
+   font-size: 10px;
+   font-weight: 700;
+   line-height: 1.4;
+   letter-spacing: .12em;
    text-transform: uppercase;
-   margin-bottom: 12px
+}
+
+.ey::before {
+   content: "";
+   width: 5px;
+   height: 5px;
+   flex: 0 0 5px;
+   border-radius: 50%;
+   background: var(--br);
 }
 
 h2 {
@@ -4601,4 +4619,61 @@ section#hero {
    filter: blur(32px);
    pointer-events: none;
    animation: ani 16s ease-in-out infinite;
+}
+/* Keep service and industry interactions calm for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+   .service-glass-section *, .industry-showcase * {
+      animation: none !important;
+      transition: none !important;
+   }
+   .service-glass-section .group:hover > div {
+      transform: none !important;
+   }
+}
+
+/* A shared, quiet entrance for section labels, headings and descriptions. */
+.section-heading.rv,
+.section-heading.rv.in {
+   opacity: 1;
+   transform: none;
+   transition: none;
+   will-change: auto;
+}
+
+.section-heading > .ey,
+.section-heading > h2,
+.section-heading > p:not(.ey),
+.section-heading > div {
+   opacity: 0;
+   transform: translateY(12px);
+   transition: opacity 450ms ease-out, transform 600ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.section-heading.in > .ey,
+.section-heading.in > h2,
+.section-heading.in > p:not(.ey),
+.section-heading.in > div {
+   opacity: 1;
+   transform: translateY(0);
+}
+
+.section-heading > h2 { transition-delay: 70ms; }
+.section-heading > p:not(.ey) { transition-delay: 140ms; }
+
+#stats .rv-up {
+   transform: translateY(14px);
+   transition-duration: 550ms, 350ms;
+}
+#stats .rv-up.in { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+   .rv, .rv-up, .rv-left, .rv-right, .rv-zoom, .rv-flip,
+   .section-heading > .ey, .section-heading > h2,
+   .section-heading > p:not(.ey), .section-heading > div,
+   #stats .rv-up {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      transition-delay: 0ms !important;
+   }
 }

@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from "react";
 import { site } from "@/lib/site";
-import SalesTeamLeadership from "./SalesTeamLeadership";
 import {
   MapPin,
   Phone,
@@ -542,8 +541,6 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Speak Directly With Our Sales & Architecture Leadership */}
-        <SalesTeamLeadership />
       </div>
     </section>
   );
