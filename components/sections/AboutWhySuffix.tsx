@@ -24,7 +24,7 @@ export default function AboutWhySuffix() {
   return (
     <section id="why-suffix" className="bg-[#f7faff]" aria-labelledby="why-suffix-title">
       <div className={styles.container}>
-        <div className="mb-10 grid gap-6 lg:mb-14 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16" data-about-reveal="heading">
+        <div className="mb-6 grid gap-4 lg:mb-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12" data-about-reveal="heading">
           <div>
             <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#0072bc]"><span className="size-1.5 rounded-full bg-[#0072bc]" />Why Suffix IT</span>
             <h2 id="why-suffix-title" className="mt-5 max-w-[700px] text-[clamp(32px,4vw,56px)] font-medium leading-[1.1] tracking-[-1.7px] text-[#102a3b]">Built on expertise.<br />Driven by your needs.</h2>

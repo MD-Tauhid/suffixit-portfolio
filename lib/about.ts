@@ -40,7 +40,7 @@ export const practices = [
 ];
 
 export const recognition = [
-  { title: "ISO 9001", description: "Quality management", image: "/assets/img/iso-9001.png" },
-  { title: "ISO 27001", description: "Information security", image: "/assets/img/iso-27001.png" },
-  { title: "ISO 20000", description: "IT service management", image: "/assets/img/iso-20000.png" },
+  { title: "ISO 9001:2015", description: "Quality management", image: "/assets/img/iso-9001.png" },
+  { title: "ISO 27001:2022", description: "Information security", image: "/assets/img/iso-27001.png" },
+  { title: "ISO 20000-1:2018", description: "IT service management", image: "/assets/img/iso-20000.png" },
 ];
