@@ -514,9 +514,9 @@ export default function SpatialRebuildHero() {
             </div> */}
 
             {/* Monolithic Kinetic Headline with Two-Line Reserved Runway Typewriter */}
-            <h1 className="!m-0 text-[clamp(28px,3.3vw,48px)] font-black leading-[1.12] tracking-[-0.04em] text-[#0f172a]">
+            <h1 className="!m-0 text-[26px] sm:text-[clamp(28px,3.3vw,48px)] font-black leading-[1.14] tracking-[-0.03em] md:tracking-[-0.04em] text-[#0f172a]">
               We build software solutions that{" "}
-              <span className="block mt-1 h-[2.35em] overflow-visible leading-[1.14]">
+              <span className="block mt-1 min-h-[2.35em] overflow-visible leading-[1.14]">
                 <HeroTypewriter
                   words={[
                     "power your business.",
@@ -533,17 +533,17 @@ export default function SpatialRebuildHero() {
             </h1>
 
             {/* Authoritative Subtitle */}
-            <p className="mt-3.5 mb-5 text-sm sm:text-base leading-relaxed text-[#334155] max-w-[540px] font-bold text-justify">
+            <p className="mt-3 mb-5 text-[13.5px] sm:text-base leading-relaxed text-[#334155] max-w-[540px] font-semibold sm:font-bold text-left md:text-justify">
               Suffix IT is a premier enterprise software and ICT solutions company. We architect, develop, and support
               high-concurrency ERP, automated HR &amp; payroll, fintech payment integrations, mobile applications, and
               cloud microservices for leading corporations in Bangladesh and beyond.
             </p>
 
             {/* Dual Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <Link
-                href="#contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] hover:from-[#005a96] hover:to-[#0072bc] text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-lg shadow-[#0072bc]/25 hover:shadow-xl hover:shadow-[#0072bc]/35 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+                href="/contact"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] hover:from-[#005a96] hover:to-[#0072bc] text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-lg shadow-[#0072bc]/25 hover:shadow-xl hover:shadow-[#0072bc]/35 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
               >
                 <span>Get a Free Consultation</span>
                 <ArrowUpRight
@@ -554,7 +554,7 @@ export default function SpatialRebuildHero() {
 
               <Link
                 href="#products"
-                className="group inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white text-slate-800 hover:text-[#0072bc] border border-slate-200/90 hover:border-[#0072bc]/30 px-6 py-3 text-xs sm:text-sm font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 backdrop-blur-md transition-all duration-300 cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-white/95 hover:bg-white text-slate-800 hover:text-[#0072bc] border border-slate-200/90 hover:border-[#0072bc]/30 px-6 py-3 text-xs sm:text-sm font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 backdrop-blur-md transition-all duration-300 cursor-pointer"
               >
                 <Sparkles
                   size={14}
@@ -598,7 +598,7 @@ export default function SpatialRebuildHero() {
                 enableWheel={false}
                 onCardClick={handleCardClick}
                 ariaLabel="Suffix IT Spatial 3D Product Showcase"
-                className="!bg-transparent !shadow-none !border-0 !h-[500px] sm:!h-[560px] lg:!h-[600px] w-full overflow-visible"
+                className="!bg-transparent !shadow-none !border-0 !h-[380px] sm:!h-[520px] lg:!h-[600px] w-full overflow-visible"
               />
             </div>
           </div>

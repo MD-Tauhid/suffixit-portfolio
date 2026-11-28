@@ -219,7 +219,7 @@ export default function Models() {
                             {item.num}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
                               <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-tight">
                                 {item.name}
                               </h3>
@@ -261,8 +261,8 @@ export default function Models() {
                           {item.num}
                         </span>
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2">
-                            <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate">
+                          <div className="flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
+                            <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate max-w-full">
                               {item.name}
                             </h3>
                             <span className="text-[11px] tracking-wider uppercase font-semibold text-slate-400 shrink-0">
@@ -277,6 +277,29 @@ export default function Models() {
                     </div>
                   );
                 })}
+              </div>
+
+              {/* Mobile / Tablet Visual Preview (lg:hidden) */}
+              <div className="lg:hidden mt-1">
+                <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={engagementModels[activeIndex]?.image}
+                    alt={engagementModels[activeIndex]?.name || "Engagement model"}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-white">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                        {engagementModels[activeIndex]?.subtitle}
+                      </div>
+                      <div className="text-sm font-bold leading-tight">
+                        {engagementModels[activeIndex]?.name}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Right Column: 3D Isometric Illustration Wrapper */}

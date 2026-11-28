@@ -52,7 +52,41 @@ export default function Industries() {
             Built around <em>your industry</em>
           </SectionHeader>
         </div>
-        <div className="rv-up">
+        {/* Mobile: Clean 2-column visual card grid */}
+        <div className="grid grid-cols-2 gap-3 md:hidden rv-up">
+          {industries.map((item) => (
+            <a
+              key={item.id}
+              href={item.linkHref}
+              className="group relative flex flex-col justify-end overflow-hidden rounded-2xl border border-slate-200/80 bg-[#070e1c] p-3.5 min-h-[168px] shadow-sm"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.imgSrc}
+                alt={item.title}
+                className="absolute inset-0 size-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#031326]/95 via-[#031326]/55 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="relative z-10 flex flex-col gap-1.5">
+                <div className="inline-flex size-8 items-center justify-center rounded-xl bg-white/15 text-sky-300 backdrop-blur-md border border-white/20">
+                  {item.icon}
+                </div>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-sky-300">
+                  {item.badge}
+                </span>
+                <h3 className="m-0 text-sm font-bold text-white leading-tight">
+                  {item.title}
+                </h3>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        {/* Desktop: Original Expanding Cards Accordion */}
+        <div className="hidden md:block rv-up">
           <ExpandingCards items={industries} defaultActiveIndex={0} className="!h-[680px] md:!h-[440px] lg:!h-[460px]" />
         </div>
       </div>

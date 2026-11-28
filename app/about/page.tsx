@@ -50,8 +50,8 @@ export default function AboutPage() {
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-8 py-2 md:py-4">
               <div className="w-full lg:max-w-[62%] xl:max-w-[64%]">
                 <h1 id="about-title" className="m-0 text-[clamp(34px,5.2vw,66px)] lg:text-[58px] xl:text-[70px] 2xl:text-[76px] font-[650] leading-[1.06] tracking-[-1.8px] md:tracking-[-2.8px]">
-                  <span className={styles.line}><span data-about-title className="whitespace-nowrap">People. Purpose.</span></span>
-                  <span className={styles.line}><em data-about-title className="font-normal italic text-[var(--br)] [font-family:var(--font-serif),Georgia,serif] whitespace-nowrap">Practical technology.</em></span>
+                  <span className={styles.line}><span data-about-title className="whitespace-normal sm:whitespace-nowrap">People. Purpose.</span></span>
+                  <span className={styles.line}><em data-about-title className="font-normal italic text-[var(--br)] [font-family:var(--font-serif),Georgia,serif] whitespace-normal sm:whitespace-nowrap">Practical technology.</em></span>
                 </h1>
               </div>
 

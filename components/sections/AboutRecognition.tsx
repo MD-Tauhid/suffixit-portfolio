@@ -46,12 +46,13 @@ export default function AboutRecognition() {
 
     const impressions = Array.from(board.querySelectorAll<HTMLElement>("[data-impression]"));
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
     const completed = new Set<HTMLElement>();
     let dispose = () => {};
 
     const setup = () => {
       dispose();
-      if (preference.matches) return;
+      if (preference.matches || mobileQuery.matches) return;
 
       let cancelled = false;
       let busy = false;
@@ -171,6 +172,7 @@ export default function AboutRecognition() {
 
     setup();
     preference.addEventListener("change", setup);
+    mobileQuery.addEventListener("change", setup);
     // Reflow during an active press should reveal content at its new position.
     let previousWidth = window.innerWidth;
     const onResize = () => {
@@ -183,6 +185,7 @@ export default function AboutRecognition() {
     return () => {
       dispose();
       preference.removeEventListener("change", setup);
+      mobileQuery.removeEventListener("change", setup);
       window.removeEventListener("resize", onResize);
     };
   }, []);

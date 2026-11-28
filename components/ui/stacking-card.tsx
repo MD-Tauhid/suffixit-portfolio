@@ -1,6 +1,6 @@
 'use client';
 import { useTransform, motion, useScroll, useInView, MotionValue } from 'motion/react';
-import { useRef, useEffect, forwardRef } from 'react';
+import { useRef, useEffect, useState, forwardRef } from 'react';
 
 export interface ProjectItem {
   title: string;
@@ -64,6 +64,15 @@ export const Card = ({
   const container = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const isInView = useInView(container, { amount: 0.35 });
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     const videoEl = videoRef.current;
@@ -94,18 +103,18 @@ export const Card = ({
   return (
     <div
       ref={container}
-      className={`flex items-start justify-center sticky ${isLast ? 'min-h-0 h-auto pb-[20px]' : 'min-h-screen'
+      className={`flex items-start justify-center md:sticky ${isLast ? 'min-h-0 h-auto pb-4 md:pb-[20px]' : 'mb-5 md:mb-0 md:min-h-screen'
         }`}
-      style={{
+      style={isMobile ? undefined : {
         top: `calc(70px + ${i * 18}px)`,
       }}
     >
       <motion.div
         style={{
           backgroundColor: color,
-          scale,
+          ...(isMobile ? {} : { scale }),
         }}
-        className='flex flex-col relative w-full min-w-0 max-w-full h-auto min-h-[580px] lg:h-[calc(100vh-96px)] lg:max-h-[700px] lg:min-h-[540px] rounded-3xl p-6 md:p-10 origin-top border border-white/90 shadow-[0_24px_60px_-15px_rgba(0,60,140,0.08),0_4px_16px_rgba(0,0,0,0.02)] backdrop-blur-xl overflow-hidden'
+        className='flex flex-col relative w-full min-w-0 max-w-full h-auto min-h-0 md:min-h-[580px] lg:h-[calc(100vh-96px)] lg:max-h-[700px] lg:min-h-[540px] rounded-2xl md:rounded-3xl p-5 md:p-10 origin-top border border-white/90 shadow-[0_24px_60px_-15px_rgba(0,60,140,0.08),0_4px_16px_rgba(0,0,0,0.02)] backdrop-blur-xl overflow-hidden'
       >
         {/* Top brand gradient accent bar matching step accent */}
         <div
@@ -195,7 +204,7 @@ export const Card = ({
                   <span className='font-bold uppercase tracking-wider text-[10px]' style={{ color: activeAccent }}>
                     Output:
                   </span>
-                  <span className='min-w-0 flex-1 font-medium text-[#17162a] truncate'>{deliverable}</span>
+                  <span className='min-w-0 flex-1 font-medium text-[#17162a] line-clamp-2 sm:truncate'>{deliverable}</span>
                 </div>
               )}
             </div>
@@ -224,7 +233,7 @@ export const Card = ({
           </div>
 
           <div
-            className='relative w-full min-w-0 h-[300px] sm:h-[380px] lg:h-full rounded-2xl md:rounded-3xl overflow-hidden'
+            className='relative w-full min-w-0 h-[210px] sm:h-[320px] md:h-[380px] lg:h-full rounded-2xl md:rounded-3xl overflow-hidden'
             style={{ backgroundColor: color }}
           >
             {/* 1. Zooming Video / Image Layer (Plays strictly when card is in view) */}

@@ -296,6 +296,15 @@ export default function Products() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>("enterprise");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [translateX, setTranslateX] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // ─────────────────────────────────────────────────────────────
   // Products grouped in the category order from the website brief.
@@ -488,13 +497,19 @@ export default function Products() {
 
   // ─────────────────────────────────────────────────────────────
   // HORIZONTAL SCROLL ENGINE (PINNED STICKY SYNCHRONIZATION)
+  const needsHorizontalScroll = totalCards > 4;
+
   // ─────────────────────────────────────────────────────────────
-  // The outer container is tall enough to allow smooth vertical scrolling.
-  // When the section enters the screen, it stays pinned (sticky top-0 h-screen).
-  // Vertical scroll translates into horizontal translateX.
-  // When horizontal track finishes, vertical scroll naturally resumes!
+  // The outer container is tall enough to allow smooth vertical scrolling
+  // when there are more than 4 cards on desktop.
+  // When totalCards <= 4, render as a clean static grid without horizontal scroll.
   // ─────────────────────────────────────────────────────────────
   const updateScroll = useCallback(() => {
+    if (window.innerWidth < 768 || !needsHorizontalScroll) {
+      setTranslateX(0);
+      setScrollProgress(0);
+      return;
+    }
     const container = containerRef.current;
     const track = trackRef.current;
     if (!container || !track) return;
@@ -526,7 +541,7 @@ export default function Products() {
 
     setScrollProgress(progress);
     setTranslateX(horizontalProgress * maxTranslate);
-  }, []);
+  }, [needsHorizontalScroll]);
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -577,8 +592,13 @@ export default function Products() {
     });
   };
 
-  // Natural scroll height: ~50vh per card (no extra reveal zone needed)
-  const outerHeight = totalCards <= 1 ? "100svh" : totalCards > 3 ? "300vh" : "200vh";
+  // Natural scroll height on desktop only when > 4 cards; auto height when <= 4 cards or on mobile
+  const outerHeight = isMobile || !needsHorizontalScroll
+    ? "auto"
+    : "300vh";
+
+  const staticGridClass =
+    "flex flex-wrap justify-center items-stretch gap-6 max-w-[1440px] mx-auto px-4 sm:px-8 py-4";
 
   return (
     <section
@@ -587,8 +607,14 @@ export default function Products() {
       className="relative bg-[#fafcfe] scroll-mt-20"
       style={{ height: outerHeight }}
     >
-      {/* Pinned Viewport Container (Sticky top-0 h-screen with smart clearance for fixed/sticky navbar) */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-[72px] sm:pt-[76px] lg:pt-[82px] pb-4 sm:pb-4 lg:pb-5">
+      {/* Pinned Viewport Container on Desktop (when > 4 cards); Natural flow when <= 4 cards or Mobile */}
+      <div
+        className={
+          isMobile || !needsHorizontalScroll
+            ? "relative w-full overflow-hidden flex flex-col justify-between py-10 lg:py-14"
+            : "sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-[72px] sm:pt-[76px] lg:pt-[82px] pb-4 sm:pb-4 lg:pb-5"
+        }
+      >
         {/* Ambient background glows */}
         <div className="absolute top-1/4 left-1/3 w-[800px] h-[400px] bg-gradient-to-tr from-[#0072bc]/5 via-[#3cb4f0]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="absolute bottom-10 right-1/4 w-[600px] h-[350px] bg-gradient-to-tl from-[#0072bc]/5 via-[#38bdf8]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
@@ -674,7 +700,15 @@ export default function Products() {
         {/* ========================================================
             MIDDLE: HORIZONTAL SCROLL SHOWCASE TRACK
            ======================================================== */}
-        <div id="product-category-panel" role="tabpanel" aria-labelledby={`product-tab-${activeFilter}`} tabIndex={0} className="w-full overflow-hidden my-auto py-2 rv-zoom">
+        <div
+          id="product-category-panel"
+          role="tabpanel"
+          aria-labelledby={`product-tab-${activeFilter}`}
+          tabIndex={0}
+          className={`w-full my-auto py-2 rv-zoom ${
+            isMobile ? "overflow-x-auto snap-x snap-mandatory no-scrollbar" : "overflow-hidden"
+          }`}
+        >
           {totalCards === 0 && (
             <div className={styles.emptyState}>
               <Icon name="cpu" size={30} aria-hidden="true" />
@@ -685,11 +719,19 @@ export default function Products() {
           )}
           <div
             ref={trackRef}
-            className="flex items-stretch gap-5 sm:gap-6 pl-6 sm:pl-10 lg:pl-16 pr-12 sm:pr-20 py-4 will-change-transform"
-            style={{
-              transform: `translateX(-${translateX}px) translateZ(0)`,
-              transition: "transform 0.05s linear",
-            }}
+            className={
+              !isMobile && !needsHorizontalScroll
+                ? staticGridClass
+                : "flex items-stretch gap-4 sm:gap-6 px-4 sm:pl-10 lg:pl-16 sm:pr-20 py-4 will-change-transform w-max md:w-auto"
+            }
+            style={
+              isMobile || !needsHorizontalScroll
+                ? undefined
+                : {
+                    transform: `translateX(-${translateX}px) translateZ(0)`,
+                    transition: "transform 0.05s linear",
+                  }
+            }
           >
               {displayedProducts.map((prod, index) => {
                 const isCurrent = activeCardIndex === index;
@@ -697,7 +739,7 @@ export default function Products() {
                 return (
                   <div
                     key={prod.id}
-                    className={styles.cardShell}
+                    className={`${styles.cardShell} snap-center`}
                     style={{
                       "--card-accent": productTones[prod.category],
                       "--sphere-end": prod.category === "digital" ? "#ff0080" : prod.category === "iot" ? "#ec4899" : "#38bdf8",
@@ -756,6 +798,7 @@ export default function Products() {
         {/* ========================================================
             BOTTOM BAR: INTERACTIVE TIMELINE SCRUBBER & SCROLL HINT
            ======================================================== */}
+        {needsHorizontalScroll && !isMobile && (
         <div className="w-full px-4 sm:px-8 lg:px-12 shrink-0 rv-up">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#e5eef8]">
             {/* Progress Bar & Indicators */}
@@ -786,6 +829,7 @@ export default function Products() {
             </div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );
