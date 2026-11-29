@@ -103,18 +103,18 @@ export const Card = ({
   return (
     <div
       ref={container}
-      className={`flex items-start justify-center md:sticky ${isLast ? 'min-h-0 h-auto pb-4 md:pb-[20px]' : 'mb-5 md:mb-0 md:min-h-screen'
+      className={`flex items-start justify-center sticky ${isLast ? 'min-h-0 h-auto pb-4 md:pb-[20px]' : 'min-h-[82vh] md:min-h-screen'
         }`}
-      style={isMobile ? undefined : {
-        top: `calc(70px + ${i * 18}px)`,
+      style={{
+        top: isMobile ? `calc(62px + ${i * 10}px)` : `calc(70px + ${i * 18}px)`,
       }}
     >
       <motion.div
         style={{
           backgroundColor: color,
-          ...(isMobile ? {} : { scale }),
+          scale,
         }}
-        className='flex flex-col relative w-full min-w-0 max-w-full h-auto min-h-0 md:min-h-[580px] lg:h-[calc(100vh-96px)] lg:max-h-[700px] lg:min-h-[540px] rounded-2xl md:rounded-3xl p-5 md:p-10 origin-top border border-white/90 shadow-[0_24px_60px_-15px_rgba(0,60,140,0.08),0_4px_16px_rgba(0,0,0,0.02)] backdrop-blur-xl overflow-hidden'
+        className='flex flex-col relative w-full min-w-0 max-w-full h-auto min-h-0 md:min-h-[580px] lg:h-[calc(100vh-96px)] lg:max-h-[700px] lg:min-h-[540px] rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-10 origin-top border border-white/90 shadow-[0_24px_60px_-15px_rgba(0,60,140,0.08),0_4px_16px_rgba(0,0,0,0.02)] backdrop-blur-xl overflow-hidden'
       >
         {/* Top brand gradient accent bar matching step accent */}
         <div
@@ -135,10 +135,10 @@ export const Card = ({
         />
         <div className='absolute inset-0 bg-gradient-to-b from-white/50 via-transparent to-white/20 pointer-events-none' />
 
-        <div className='relative z-10 flex flex-col items-start sm:flex-row sm:items-center justify-between gap-3 border-b border-white/80 pb-4 mb-5'>
+        <div className='relative z-10 flex flex-row items-center justify-between gap-2 border-b border-white/80 pb-2.5 mb-3 md:pb-4 md:mb-5'>
           <div className='flex items-center gap-3'>
             <span
-              className='text-xs font-bold tracking-widest uppercase px-3.5 py-1.5 rounded-full shadow-sm'
+              className='text-[10px] md:text-xs font-bold tracking-widest uppercase px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full shadow-sm'
               style={{
                 color: activeAccent,
                 backgroundColor: `${activeAccent}15`,
@@ -153,17 +153,17 @@ export const Card = ({
               </span>
             )}
           </div>
-          <h2 className='text-2xl md:text-3xl font-extrabold tracking-tight text-[#17162a]'>{title}</h2>
+          <h2 className='text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-[#17162a]'>{title}</h2>
         </div>
 
-        <div className='relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)] flex-1 min-h-0 gap-8 md:gap-10 items-center'>
-          <div className='w-full min-w-0 flex flex-col justify-between lg:h-full py-1'>
+        <div className='relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)] flex-1 min-h-0 gap-3.5 md:gap-10 items-center'>
+          <div className='order-2 lg:order-1 w-full min-w-0 flex flex-col justify-between lg:h-full py-0.5 md:py-1'>
             <div>
-              <p className='text-[#515978] text-sm md:text-base leading-relaxed mb-5 font-normal'>
+              <p className='text-[#515978] text-xs sm:text-sm md:text-base leading-relaxed mb-2.5 md:mb-5 font-normal'>
                 {description}
               </p>
               {items && items.length > 0 && (
-                <ul className='space-y-2.5 mb-5'>
+                <ul className='space-y-1.5 md:space-y-2.5 mb-3 md:mb-5'>
                   {items.map((item, idx) => {
                     const isObj = typeof item === 'object' && item !== null;
                     const itemTitle = isObj ? item.title : item;
@@ -171,10 +171,10 @@ export const Card = ({
                     return (
                       <li
                         key={idx}
-                        className='flex items-start gap-3 text-sm text-[#17162a] bg-white/80 backdrop-blur-sm p-3 rounded-xl border border-white/90 shadow-[0_2px_8px_rgba(0,40,90,0.04)] transition-all duration-200 hover:bg-white hover:translate-x-1'
+                        className='flex items-start gap-2.5 md:gap-3 text-xs md:text-sm text-[#17162a] bg-white/80 backdrop-blur-sm p-2 md:p-3 rounded-xl border border-white/90 shadow-[0_2px_8px_rgba(0,40,90,0.04)] transition-all duration-200 hover:bg-white hover:translate-x-1'
                       >
                         <span
-                          className='w-5 h-5 mt-0.5 rounded-full flex items-center justify-center text-[11px] flex-shrink-0 font-bold shadow-sm'
+                          className='w-4 h-4 md:w-5 md:h-5 mt-0.5 rounded-full flex items-center justify-center text-[10px] md:text-[11px] flex-shrink-0 font-bold shadow-sm'
                           style={{
                             color: activeAccent,
                             backgroundColor: `${activeAccent}18`,
@@ -184,11 +184,11 @@ export const Card = ({
                           ✓
                         </span>
                         <div className='min-w-0 flex flex-col'>
-                          <span className='font-bold text-[#17162a] text-sm leading-tight'>
+                          <span className='font-bold text-[#17162a] text-xs md:text-sm leading-tight'>
                             {itemTitle}
                           </span>
                           {itemDesc && (
-                            <span className='text-xs text-[#6a6980] font-normal leading-relaxed mt-1'>
+                            <span className='text-[11px] md:text-xs text-[#6a6980] font-normal leading-snug md:leading-relaxed mt-0.5 md:mt-1'>
                               {itemDesc}
                             </span>
                           )}
@@ -200,19 +200,19 @@ export const Card = ({
               )}
 
               {deliverable && (
-                <div className='mb-4 py-2 px-3.5 rounded-xl bg-white/60 border border-white/80 flex items-center gap-2 text-xs text-[#515978] shadow-sm'>
-                  <span className='font-bold uppercase tracking-wider text-[10px]' style={{ color: activeAccent }}>
+                <div className='mb-2.5 md:mb-4 py-1.5 px-3 md:py-2 md:px-3.5 rounded-xl bg-white/60 border border-white/80 flex items-center gap-2 text-[11px] md:text-xs text-[#515978] shadow-sm'>
+                  <span className='font-bold uppercase tracking-wider text-[9px] md:text-[10px]' style={{ color: activeAccent }}>
                     Output:
                   </span>
-                  <span className='min-w-0 flex-1 font-medium text-[#17162a] line-clamp-2 sm:truncate'>{deliverable}</span>
+                  <span className='min-w-0 flex-1 font-medium text-[#17162a] line-clamp-1 md:truncate'>{deliverable}</span>
                 </div>
               )}
             </div>
 
-            <div className='pt-1'>
+            <div className='pt-0.5 md:pt-1'>
               <a
                 href='#contact'
-                className='inline-flex items-center gap-2.5 text-sm md:text-base font-bold text-white bg-[#0072bc] hover:bg-[#005c99] px-6 py-3.5 rounded-xl shadow-md shadow-[#0072bc]/25 transition-all group'
+                className='inline-flex items-center gap-2 md:gap-2.5 text-xs sm:text-sm md:text-base font-bold text-white bg-[#0072bc] hover:bg-[#005c99] px-4 py-2.5 md:px-6 md:py-3.5 rounded-xl shadow-md shadow-[#0072bc]/25 transition-all group'
               >
                 <span>Start with this step</span>
                 <svg
@@ -233,7 +233,7 @@ export const Card = ({
           </div>
 
           <div
-            className='relative w-full min-w-0 h-[210px] sm:h-[320px] md:h-[380px] lg:h-full rounded-2xl md:rounded-3xl overflow-hidden'
+            className='order-1 lg:order-2 relative w-full min-w-0 h-[175px] sm:h-[260px] md:h-[360px] lg:h-full rounded-xl md:rounded-3xl overflow-hidden'
             style={{ backgroundColor: color }}
           >
             {/* 1. Zooming Video / Image Layer (Plays strictly when card is in view) */}

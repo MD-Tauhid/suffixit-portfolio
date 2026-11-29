@@ -2553,6 +2553,14 @@ h1 em {
       gap: 10px;
    }
 
+   .client-marquee-box,
+   .tech-marquee-box {
+      min-width: 132px;
+      height: 54px;
+      padding: 8px 16px;
+      margin: 0 6px;
+   }
+
    .client-pill-icon {
       width: 36px;
       height: 36px;
@@ -4010,6 +4018,10 @@ h1 em {
    }
    .cert-wrapper {
       max-width: 100%
+   }
+   .ft-bottom-bar {
+      margin-top: 32px;
+      padding-top: 20px
    }
 }
 

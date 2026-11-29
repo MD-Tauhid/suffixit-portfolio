@@ -8,7 +8,6 @@ import {
   Sparkles,
   ExternalLink,
 } from "lucide-react";
-import Icon from "@/components/ui/Icon";
 import ShapeGrid from "@/components/ui/ShapeGrid";
 import HeroCurves from "@/components/ui/HeroCurves";
 import BentCircuit from "@/components/ui/BentCircuit";
@@ -495,26 +494,13 @@ export default function SpatialRebuildHero() {
       <div
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full overflow-visible"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.18fr] items-center gap-6 lg:gap-8 overflow-visible">
-          {/* Left Column: Monolithic Kinetic Typography & CTAs (Strictly relative z-30 so floating cards smoothly glide underneath) */}
+        <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.18fr] items-center gap-4 sm:gap-6 lg:gap-8 overflow-visible">
+          {/* Left Column on Desktop; uses display:contents on mobile so Title -> Carousel -> Subtitle -> Buttons */}
           <div
-            className="relative z-30 pointer-events-auto text-left"
+            className="contents lg:block lg:relative lg:z-30 lg:pointer-events-auto lg:text-left"
           >
-            {/* Live Eyebrow Tag */}
-            {/* <div className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-white/95 border border-sky-200/80 px-3.5 py-1 text-xs font-bold shadow-sm backdrop-blur-md">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-              </span>
-              <span className="text-slate-800 font-extrabold tracking-wide uppercase text-[11px]">
-                Software Company
-              </span>
-              <span className="text-slate-300">|</span>
-              <span className="text-[#0072bc] font-semibold text-[11px]">Dhaka, Bangladesh</span>
-            </div> */}
-
             {/* Monolithic Kinetic Headline with Two-Line Reserved Runway Typewriter */}
-            <h1 className="!m-0 text-[26px] sm:text-[clamp(28px,3.3vw,48px)] font-black leading-[1.14] tracking-[-0.03em] md:tracking-[-0.04em] text-[#0f172a]">
+            <h1 className="order-1 lg:order-none relative z-30 text-left !m-0 text-[26px] sm:text-[clamp(28px,3.3vw,48px)] font-black leading-[1.14] tracking-[-0.03em] md:tracking-[-0.04em] text-[#0f172a]">
               We build software solutions that{" "}
               <span className="block mt-1 min-h-[2.35em] overflow-visible leading-[1.14]">
                 <HeroTypewriter
@@ -533,14 +519,14 @@ export default function SpatialRebuildHero() {
             </h1>
 
             {/* Authoritative Subtitle */}
-            <p className="mt-3 mb-5 text-[13.5px] sm:text-base leading-relaxed text-[#334155] max-w-[540px] font-semibold sm:font-bold text-left md:text-justify">
+            <p className="order-3 lg:order-none relative z-30 mt-2 mb-4 sm:mt-3 sm:mb-5 text-[12px] sm:text-base leading-relaxed text-[#334155] max-w-[540px] font-medium sm:font-bold text-left md:text-justify">
               Suffix IT is a premier enterprise software and ICT solutions company. We architect, develop, and support
               high-concurrency ERP, automated HR &amp; payroll, fintech payment integrations, mobile applications, and
               cloud microservices for leading corporations in Bangladesh and beyond.
             </p>
 
             {/* Dual Action Buttons */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <div className="order-4 lg:order-none relative z-30 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <Link
                 href="/contact"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] hover:from-[#005a96] hover:to-[#0072bc] text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-lg shadow-[#0072bc]/25 hover:shadow-xl hover:shadow-[#0072bc]/35 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
@@ -563,29 +549,15 @@ export default function SpatialRebuildHero() {
                 <span>Explore Solutions</span>
               </Link>
             </div>
-
-            {/* Core Capabilities Chips */}
-            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/80 border border-slate-200/80 shadow-2xs">
-                <Icon name="settings" size={13} className="text-[#0072bc]" /> Custom Software
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/80 border border-slate-200/80 shadow-2xs">
-                <Icon name="layers" size={13} className="text-[#0072bc]" /> Ready Enterprise Products
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/80 border border-slate-200/80 shadow-2xs">
-                <Icon name="cloud" size={13} className="text-[#0072bc]" /> Cloud Hosting &amp; SLAs
-              </span>
-            </div>
-
           </div>
 
-          {/* Right Column: 3D Spatial Orbital Cards (Strictly relative z-10, overflow-visible, zero clipping) */}
+          {/* Right Column on Desktop; 2nd on Mobile (right after Title) */}
           <div
             onMouseEnter={() => setIsCardAreaHovered(true)}
             onMouseLeave={() => setIsCardAreaHovered(false)}
             onPointerEnter={() => setIsCardAreaHovered(true)}
             onPointerLeave={() => setIsCardAreaHovered(false)}
-            className="relative z-10 flex items-center justify-center w-full overflow-visible"
+            className="order-2 lg:order-none relative z-10 flex items-center justify-center w-full overflow-visible"
           >
             <div className="relative w-full overflow-visible flex items-center justify-center">
               <SpatialCardCarousel

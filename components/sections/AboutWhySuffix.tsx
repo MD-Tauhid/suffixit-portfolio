@@ -36,17 +36,17 @@ export default function AboutWhySuffix() {
             const detail = details[index];
             const Icon = detail.icon;
             return (
-              <article key={item.title} className={`group relative isolate flex min-h-[340px] flex-col overflow-hidden p-7 text-white md:min-h-[370px] md:p-9 xl:p-10 ${detail.tone}`}>
+              <article key={item.title} className={`group relative isolate flex min-h-[240px] flex-col overflow-hidden p-5 text-white md:min-h-[370px] md:p-9 xl:p-10 ${detail.tone}`}>
                 {cardImages[index] && <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
                   <Image src={cardImages[index]} alt="" fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]" />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,48,80,.72)_0%,rgba(4,40,68,.84)_50%,rgba(3,32,55,.94)_100%)]" />
                 </div>}
-                <div className="mb-10 flex items-center justify-between gap-4">
+                <div className="mb-5 md:mb-10 flex items-center justify-between gap-4">
                   <span className="flex items-center gap-2 text-[11px] font-medium leading-relaxed text-[#e0f2ff]"><span className="size-1 shrink-0 rounded-full bg-[#8ed9ff]" />{detail.category}</span>
                   <Icon size={23} strokeWidth={1.3} className="shrink-0 text-white/50 transition-colors duration-200 group-hover:text-[#8ed9ff]" aria-hidden="true" />
                 </div>
-                <h3 className="max-w-[310px] text-[25px] font-semibold leading-[1.23] tracking-[-.6px] xl:text-[28px]">{item.title}</h3>
-                <p className="mb-8 mt-5 max-w-[340px] text-[13px] leading-[1.85] text-[#e0eff9]">{item.text}</p>
+                <h3 className="max-w-[310px] text-[21px] md:text-[25px] font-semibold leading-[1.23] tracking-[-.6px] xl:text-[28px]">{item.title}</h3>
+                <p className="mb-5 mt-3 md:mb-8 md:mt-5 max-w-[340px] text-[13px] leading-[1.75] md:leading-[1.85] text-[#e0eff9]">{item.text}</p>
                 <Link href={detail.href} className="mt-auto inline-flex min-h-10 w-fit items-center gap-3 text-[13px] font-medium text-white underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8ed9ff]">
                   {detail.link}<ArrowUpRight size={17} className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
                 </Link>

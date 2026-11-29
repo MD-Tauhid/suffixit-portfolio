@@ -28,9 +28,9 @@ const certifications = recognition.map((item, index) => ({
   detail: standards[index],
 }));
 const groups = [
-  { label: "Certifications", items: certifications, gridClass: "grid-cols-1 sm:grid-cols-3", offset: 0, isStandard: true },
-  { label: "Memberships", items: memberships, gridClass: "grid-cols-1 sm:grid-cols-2 max-w-[680px] mx-auto", offset: 3, isStandard: false },
-  { label: "Partnerships", items: partnerships, gridClass: "grid-cols-1 sm:grid-cols-3", offset: 5, isStandard: false },
+  { label: "Certifications", items: certifications, gridClass: "grid-cols-3", offset: 0, isStandard: true },
+  { label: "Memberships", items: memberships, gridClass: "grid-cols-2 max-w-[680px] mx-auto", offset: 3, isStandard: false },
+  { label: "Partnerships", items: partnerships, gridClass: "grid-cols-3", offset: 5, isStandard: false },
 ];
 const angles = [-4, 3, -3, 4, 3, -4, 4, -3];
 const easeOut = "cubic-bezier(0.23, 1, 0.32, 1)";
