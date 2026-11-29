@@ -271,7 +271,7 @@ export default function ProductDetailWhyChooseNagorik({
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden !py-24 md:!py-32 bg-gradient-to-b from-[#f0f7ff] via-white to-[#f8fbff] text-slate-900 border-b border-sky-100"
+      className="relative overflow-hidden py-10 sm:py-12 md:py-14 bg-gradient-to-b from-[#f0f7ff] via-white to-[#f8fbff] text-slate-900 border-b border-sky-100"
     >
       {/* Background ambient accents with Parallax */}
       <motion.div
@@ -290,7 +290,7 @@ export default function ProductDetailWhyChooseNagorik({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-16 text-center max-w-2xl mx-auto"
+          className="mb-8 sm:mb-10 text-center max-w-2xl mx-auto"
         >
           <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3.5 py-1 text-xs font-bold text-[#0072bc] mb-3 shadow-xs">
             <Sparkles size={12} className="text-[#0072bc]" />

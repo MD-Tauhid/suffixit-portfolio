@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useCallback } from "react";
+import React, { useRef, useState, useCallback, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -50,6 +50,15 @@ export default function ServiceDetailHeroNagorik({
   const glareRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // 3D Perspective Tilt on Mouse Move
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
@@ -97,51 +106,14 @@ export default function ServiceDetailHeroNagorik({
       />
 
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        {/* Integrated Top Console: Breadcrumb Left, Category Tag Right */}
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500"
-          >
-            <Link href="/" className="hover:text-[#0072bc] transition-colors">
-              Home
-            </Link>
-            <ChevronRight size={11} className="text-slate-400" />
-            <Link
-              href="/services"
-              className="hover:text-[#0072bc] transition-colors"
-            >
-              Services
-            </Link>
-            <ChevronRight size={11} className="text-slate-400" />
-            <span aria-current="page" className="text-[#0072bc] font-bold">
-              {service.name}
-            </span>
-          </nav>
-
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 border border-sky-200/90 px-3 py-0.5 text-[10.5px] font-bold shadow-2xs backdrop-blur-md">
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#0072bc] opacity-75" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-[#0072bc]" />
-            </span>
-            <span className="text-slate-900 font-extrabold uppercase tracking-wider">
-              {mediaConfig.categoryTag || "ENTERPRISE SOLUTIONS"}
-            </span>
-            <span className="text-slate-300">|</span>
-            <span className="text-[#0072bc] font-semibold">
-              Dedicated Squad
-            </span>
-          </div>
-        </div>
-
         {/* ─────────────────────────────────────────────────────────────
             2. TWO-COLUMN HERO GRID (Typography Left, Living Glass Bento Right)
             ───────────────────────────────────────────────────────────── */}
         <div className="grid items-center gap-8 lg:grid-cols-[1.02fr_1.18fr] lg:gap-10">
-          {/* Left Column: Authoritative Service Typography & CTAs - Enters from Left */}
+          {/* Left Column: Authoritative Service Typography & CTAs - Enters from Left on Desktop, Up on Mobile */}
           <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={isMobile ? { opacity: 0, y: 20 } : { opacity: 0, x: -60 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
             {/* Monolithic Title clearly stating Service + Purpose */}
@@ -217,11 +189,11 @@ export default function ServiceDetailHeroNagorik({
 
           {/* ─────────────────────────────────────────────────────────────
               Right Column: CONCEPT 2 - THE LIVING GLASS BENTO CONTROL GRID
-              (4 Interconnected Live Bento Glass Widgets + Animated Spheres) - Enters from Right
+              (4 Interconnected Live Bento Glass Widgets + Animated Spheres) - Enters from Right on Desktop, Up on Mobile
               ───────────────────────────────────────────────────────────── */}
           <motion.div
-            initial={{ opacity: 0, x: 60, scale: 0.95 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
+            initial={isMobile ? { opacity: 0, y: 20, scale: 0.98 } : { opacity: 0, x: 60, scale: 0.95 }}
+            animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
             className="relative"
           >

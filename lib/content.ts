@@ -129,7 +129,7 @@ export const socials = [
 ];
 
 export const featureHeading = {
-  eyebrow: "Core product",
-  title: ["Field Force Management, ", "web and mobile", " in sync"],
-  text: "Your office team watches everything on the web dashboard while field staff work from a simple mobile app.",
+  eyebrow: "Core products",
+  title: ["Mission-critical platforms, ", "web and mobile", " in sync"],
+  text: "Explore our flagship systems — from field force telemetry and industrial energy monitoring to omnichannel call center operations.",
 };

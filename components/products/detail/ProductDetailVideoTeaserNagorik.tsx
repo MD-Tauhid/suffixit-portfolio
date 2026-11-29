@@ -25,7 +25,7 @@ export default function ProductDetailVideoTeaserNagorik({
   return (
     <section
       ref={sectionRef}
-      className="relative !py-20 md:!py-24 bg-white border-b border-slate-100 overflow-hidden"
+      className="relative py-10 sm:py-12 md:py-14 bg-white border-b border-slate-100 overflow-hidden"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
@@ -53,7 +53,7 @@ export default function ProductDetailVideoTeaserNagorik({
           whileInView={{ opacity: 1, scaleX: 1, scaleY: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 relative origin-center aspect-[21/9] w-full overflow-hidden rounded-[30px] border border-sky-200/80 bg-gradient-to-br from-[#004e82] via-[#0072bc] to-sky-600 shadow-2xl shadow-sky-900/15 group cursor-pointer will-change-transform"
+          className="mt-6 sm:mt-8 relative origin-center aspect-[21/9] w-full overflow-hidden rounded-[30px] border border-sky-200/80 bg-gradient-to-br from-[#004e82] via-[#0072bc] to-sky-600 shadow-2xl shadow-sky-900/15 group cursor-pointer will-change-transform"
           onClick={() => setOpen(true)}
         >
           <Image

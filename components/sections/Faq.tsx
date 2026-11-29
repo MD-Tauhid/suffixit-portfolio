@@ -9,7 +9,7 @@ export default function Faq() {
   }));
 
   return (
-    <section id="faq" className="py-20 md:py-28 relative bg-[#f8fbfe] overflow-hidden">
+    <section id="faq" className="py-10 md:py-28 relative bg-[#f8fbfe] overflow-hidden">
       {/* Soft Ambient Glow */}
       <div className="absolute top-1/4 right-1/4 w-[700px] h-[450px] bg-gradient-to-br from-[#0072bc]/5 to-[#7c3aed]/5 rounded-full blur-3xl pointer-events-none" />
 

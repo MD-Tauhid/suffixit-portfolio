@@ -49,7 +49,7 @@ export default function ProductDetailStepsNagorik({
   return (
     <section
       ref={sectionRef}
-      className="relative !py-20 md:!py-28 bg-[#f8fafc] border-b border-slate-200/70 overflow-hidden"
+      className="relative py-10 sm:py-12 md:py-14 bg-[#f8fafc] border-b border-slate-200/70 overflow-hidden"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -57,7 +57,7 @@ export default function ProductDetailStepsNagorik({
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 max-w-2xl"
+          className="mb-8 sm:mb-10 max-w-2xl"
         >
           <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3.5 py-1 text-xs font-bold text-[#0072bc] mb-3 shadow-2xs">
             <Workflow size={12} className="text-[#0072bc]" />

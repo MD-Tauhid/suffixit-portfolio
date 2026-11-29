@@ -317,7 +317,9 @@ export const StaggerTestimonials: React.FC = () => {
     const updateSize = () => {
       const { matches } = window.matchMedia("(min-width: 640px)");
       setDimensions(
-        matches ? { width: 380, height: 340 } : { width: 300, height: 305 }
+        matches
+          ? { width: 380, height: 340 }
+          : { width: Math.min(320, window.innerWidth - 48), height: 295 }
       );
     };
 
@@ -332,8 +334,7 @@ export const StaggerTestimonials: React.FC = () => {
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={() => setIsHovered(true)}
       onTouchEnd={() => setIsHovered(false)}
-      className="relative w-full overflow-hidden bg-gradient-to-b from-sky-50/40 via-white/60 to-sky-50/40 py-6"
-      style={{ height: 580 }}
+      className="relative w-full overflow-hidden bg-gradient-to-b from-sky-50/40 via-white/60 to-sky-50/40 py-6 h-[430px] sm:h-[580px]"
     >
       {testimonialsList.map((testimonial, index) => {
         const position =

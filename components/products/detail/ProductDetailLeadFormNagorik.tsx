@@ -1,9 +1,22 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, CheckCircle2, Sparkles, Send } from "lucide-react";
+import {
+  Sparkles,
+  CheckCircle2,
+  Send,
+  ShieldCheck,
+  Clock,
+  Lock,
+  User,
+  Building2,
+  Mail,
+  Phone,
+  FileText,
+  Headphones,
+  Check,
+} from "lucide-react";
 
 export default function ProductDetailLeadFormNagorik({
   productName,
@@ -25,8 +38,8 @@ export default function ProductDetailLeadFormNagorik({
     offset: ["start end", "end start"],
   });
 
-  const formY = useTransform(scrollYProgress, [0.1, 0.5, 0.9], [40, 0, -25]);
-  const formScale = useTransform(scrollYProgress, [0.1, 0.5, 0.9], [0.95, 1, 0.98]);
+  const formY = useTransform(scrollYProgress, [0.1, 0.5, 0.9], [30, 0, -20]);
+  const formScale = useTransform(scrollYProgress, [0.1, 0.5, 0.9], [0.96, 1, 0.98]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,176 +50,259 @@ export default function ProductDetailLeadFormNagorik({
     <section
       id="consultation-form"
       ref={sectionRef}
-      className="relative !py-24 md:!py-32 bg-[#f8fbff] text-[#0f172a] overflow-hidden scroll-mt-12 border-b border-sky-100"
+      className="relative py-10 sm:py-12 md:py-14 bg-gradient-to-b from-[#f8fcff] via-[#f0f7fe] to-[#f8fcff] text-[#0f172a] overflow-hidden scroll-mt-12 border-b border-sky-100"
     >
-      {/* Radiant ambient glow */}
+      {/* Radiant ambient atmospheric lights */}
       <div
-        className="pointer-events-none absolute -top-40 right-10 size-[600px] rounded-full bg-gradient-to-br from-sky-200/40 via-blue-100/20 to-transparent blur-[130px] -z-10"
+        className="pointer-events-none absolute -top-40 right-10 size-[650px] rounded-full bg-gradient-to-br from-sky-200/35 via-blue-100/20 to-transparent blur-[140px] -z-10"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-40 left-10 size-[500px] rounded-full bg-gradient-to-tr from-sky-100/50 to-transparent blur-[120px] -z-10"
+        className="pointer-events-none absolute -bottom-40 left-10 size-[550px] rounded-full bg-gradient-to-tr from-sky-100/50 via-[#0072bc]/5 to-transparent blur-[130px] -z-10"
+        aria-hidden="true"
+      />
+
+      {/* Subtle modern dot-grid background texture */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.35] -z-10"
+        style={{
+          backgroundImage: "radial-gradient(#0072bc 0.75px, transparent 0.75px)",
+          backgroundSize: "28px 28px",
+        }}
         aria-hidden="true"
       />
 
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16 items-center">
-          {/* Left Column: Enters from Left Side (2-side pinch entry) */}
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 items-center">
+          {/* Left Column: Premium Value Proposition & Corporate Trust */}
           <motion.div
-            initial={{ opacity: 0, x: -85 }}
+            initial={{ opacity: 0, x: -70 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-sky-200/80 px-3.5 py-1 text-xs font-bold text-[#0072bc] mb-5 shadow-xs">
-              <Sparkles size={13} className="text-[#0072bc]" />
-              <span>Book a Free Consultation</span>
+            {/* Pill Badge */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/95 border border-sky-200/90 px-3.5 py-1.5 text-xs font-bold text-[#0072bc] mb-5 shadow-xs backdrop-blur-md">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#0072bc] opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-[#0072bc]" />
+              </span>
+              <span>Enterprise Software Advisory</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0f172a] tracking-tight leading-[1.12]">
-              Have an Idea?
+            {/* Headline */}
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0f172a] tracking-tight leading-[1.14]">
+              Have a Project in Mind?
               <br />
-              <span className="text-[#0072bc]">Let&apos;s Make it Happen.</span>
+              <span className="bg-gradient-to-r from-[#0072bc] via-[#0284c7] to-[#0ea5e9] bg-clip-text text-transparent">
+                Let&apos;s Build It Right.
+              </span>
             </h2>
 
-            <p className="mt-4 text-base text-[#475569] leading-relaxed max-w-lg">
-              Strategic, Senior-Led Engagements. We analyze your company&apos;s existing software, data sources, and workforce requirements to design the optimal rollout.
+            {/* Subtitle */}
+            <p className="mt-4 text-sm sm:text-base text-[#475569] leading-relaxed max-w-lg">
+              Direct access to Suffix IT principal engineers and enterprise architects. We analyze your workforce scale, data security, and existing workflows to formulate an executable rollout.
             </p>
 
-            <div className="mt-8 space-y-3">
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
-                <CheckCircle2 size={16} className="text-[#0072bc] shrink-0" />
-                <span>Tailored Solutions for Your Specific Business Structure</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
-                <CheckCircle2 size={16} className="text-[#0072bc] shrink-0" />
-                <span>End-to-End Ownership, Implementation &amp; Transparency</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
-                <CheckCircle2 size={16} className="text-[#0072bc] shrink-0" />
-                <span>Proven Production Track Record with Global &amp; Local Clients</span>
-              </div>
+            {/* Value Highlights */}
+            <div className="mt-7 space-y-3 max-w-lg">
+              {[
+                {
+                  title: "Tailored Architecture & Scoping",
+                  desc: "Customized technical blueprint aligned with your specific business infrastructure.",
+                },
+                {
+                  title: "End-to-End Delivery & SLA Ownership",
+                  desc: "Direct principal oversight with transparent sprint milestones and high-availability guarantees.",
+                },
+                {
+                  title: "Enterprise Grade Compliance & Scale",
+                  desc: "Proven production engines handling millions of daily records across Bangladesh and global markets.",
+                },
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  className="group flex items-start gap-3.5 p-3 rounded-2xl bg-white/80 hover:bg-white border border-sky-100/90 hover:border-sky-200 shadow-2xs hover:shadow-sm transition-all duration-200"
+                >
+                  <div className="flex size-7 shrink-0 items-center justify-center rounded-xl bg-[#f0f7fe] text-[#0072bc] group-hover:bg-[#0072bc] group-hover:text-white transition-colors mt-0.5">
+                    <CheckCircle2 size={16} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-xs sm:text-sm font-extrabold text-[#0f172a]">
+                      {item.title}
+                    </h4>
+                    <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed mt-0.5 font-normal">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Advisor Profile */}
-            <div className="mt-10 flex items-center gap-4 rounded-2xl border border-sky-100 bg-white p-4 max-w-md shadow-[0_10px_30px_-10px_rgba(0,114,188,0.08)]">
-              <div className="relative size-13 overflow-hidden rounded-full ring-2 ring-sky-100 shrink-0 bg-slate-100 shadow-sm">
-                <Image
-                  src="/assets/about/executive-consultant.jpg"
-                  alt="Enterprise Lead"
-                  fill
-                  className="object-cover object-center"
-                />
+            {/* Corporate Enterprise Desk Trust Card (No Personal Names) */}
+            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-sky-100/90 bg-white/95 backdrop-blur-md p-4 sm:p-4.5 max-w-lg shadow-[0_12px_32px_-10px_rgba(0,114,188,0.08)]">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0072bc] to-[#0ea5e9] text-white shadow-md shadow-[#0072bc]/25">
+                <ShieldCheck size={24} />
               </div>
-              <div>
-                <div className="text-sm font-bold text-[#0f172a]">Md. Ashik Siddike</div>
-                <div className="text-xs text-[#0072bc] font-bold">VP International Solutions</div>
-                <div className="text-[11px] text-slate-400 font-medium">solutions@suffixit.com • Dhaka, Bangladesh</div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-sm font-extrabold text-[#0f172a]">
+                    Suffix IT Solutions Desk
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200/60">
+                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Senior Led
+                  </span>
+                </div>
+                <div className="mt-0.5 text-xs text-[#0072bc] font-semibold">
+                  solutions@suffixit.com • Corporate HQ, Dhaka
+                </div>
+                <div className="mt-1 flex items-center gap-2.5 text-[11px] text-slate-400 font-medium flex-wrap">
+                  <span className="flex items-center gap-1">
+                    <Clock size={12} className="text-[#0072bc]" />
+                    Review within 24 business hours
+                  </span>
+                  <span>•</span>
+                  <span>Strict NDA Protected</span>
+                </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Enters from Right Side (2-side pinch entry) */}
+          {/* Right Column: High-Converting Enterprise Lead Capture Form */}
           <motion.div
             style={{ y: formY, scale: formScale }}
-            initial={{ opacity: 0, x: 85, scale: 0.94 }}
+            initial={{ opacity: 0, x: 70, scale: 0.95 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-[28px] sm:rounded-[34px] bg-white p-7 sm:p-10 text-slate-900 border border-sky-100 shadow-[0_20px_60px_-15px_rgba(0,114,188,0.16)] relative overflow-hidden will-change-transform"
+            className="rounded-[28px] sm:rounded-[32px] bg-white p-6 sm:p-9 text-slate-900 border border-sky-100 shadow-[0_25px_65px_-15px_rgba(0,114,188,0.14)] relative overflow-hidden will-change-transform"
           >
-            {/* Top accent bar */}
-            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#0072bc] via-[#0ea5e9] to-[#38bdf8]" />
+            {/* Top Glowing Gradient Accent Ribbon */}
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#0072bc] via-[#0284c7] to-[#38bdf8]" />
+
             {submitted ? (
-              <div className="py-10 text-center">
-                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-4">
-                  <CheckCircle2 size={32} />
+              <div className="py-12 text-center">
+                <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 mb-4 shadow-sm">
+                  <Check size={34} strokeWidth={2.5} />
                 </div>
-                <h3 className="text-2xl font-black text-slate-900">Consultation Requested!</h3>
-                <p className="mt-2 text-sm text-slate-600">
-                  Our Senior Enterprise Architect will review your requirements and reach out within 24 business hours.
+                <h3 className="text-2xl font-black text-slate-900">Consultation Scheduled!</h3>
+                <p className="mt-2 text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
+                  Thank you! Our Senior Enterprise Solutions team will review your {productName} requirements and connect within 24 business hours.
                 </p>
+                <div className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-600 border border-slate-200/80">
+                  <ShieldCheck size={14} className="text-[#0072bc]" />
+                  <span>Confirmation logged to solutions@suffixit.com</span>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Your Name"
-                    className="w-full rounded-xl border border-slate-200 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
-                  />
+              <div>
+                {/* Form Card Header */}
+                <div className="mb-6 pb-4 border-b border-slate-100">
+                  <h3 className="text-xl sm:text-2xl font-black text-[#0f172a] tracking-tight">
+                    Request a Strategy Session
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Fill out the form below to receive a personalized architecture proposal for {productName}.
+                  </p>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1">
-                    Company Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="Your Company"
-                    className="w-full rounded-xl border border-slate-200 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Full Name */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-900 mb-1">
-                      Business Email *
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                      <User size={13} className="text-[#0072bc]" />
+                      <span>Full Name *</span>
                     </label>
                     <input
-                      type="email"
+                      type="text"
                       required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="name@company.com"
-                      className="w-full rounded-xl border border-slate-200 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Tanvir Ahmed"
+                      className="w-full rounded-xl border border-slate-200/90 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-4 focus:ring-sky-100 focus:outline-none transition-all"
                     />
                   </div>
+
+                  {/* Company Name */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-900 mb-1">
-                      Phone Number *
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                      <Building2 size={13} className="text-[#0072bc]" />
+                      <span>Company Name *</span>
                     </label>
                     <input
-                      type="tel"
+                      type="text"
                       required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+880 1XXX-XXXXXX"
-                      className="w-full rounded-xl border border-slate-200 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      placeholder="e.g. Apex Holdings Ltd."
+                      className="w-full rounded-xl border border-slate-200/90 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-4 focus:ring-sky-100 focus:outline-none transition-all"
                     />
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-1">
-                    Project Scope &amp; Workforce Scale
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={formData.details}
-                    onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                    placeholder={`Tell us about your ${productName} requirements, employee count, or current software challenges...`}
-                    className="w-full rounded-xl border border-slate-200 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
-                  />
-                </div>
+                  {/* Email & Phone Dual Row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                        <Mail size={13} className="text-[#0072bc]" />
+                        <span>Business Email *</span>
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="name@company.com"
+                        className="w-full rounded-xl border border-slate-200/90 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-4 focus:ring-sky-100 focus:outline-none transition-all"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                        <Phone size={13} className="text-[#0072bc]" />
+                        <span>Phone / WhatsApp *</span>
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="+880 1711-XXXXXX"
+                        className="w-full rounded-xl border border-slate-200/90 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-4 focus:ring-sky-100 focus:outline-none transition-all"
+                      />
+                    </div>
+                  </div>
 
-                <button
-                  type="submit"
-                  className="w-full group mt-2 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0072bc] to-[#0ea5e9] hover:from-[#005a96] hover:to-[#0284c7] py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#0072bc]/25 hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer"
-                >
-                  <span>Request Strategy Session</span>
-                  <Send size={15} className="group-hover:translate-x-1 transition-transform" />
-                </button>
-              </form>
+                  {/* Project Scope & Workforce Scale */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                      <FileText size={13} className="text-[#0072bc]" />
+                      <span>Project Scope &amp; Requirements</span>
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={formData.details}
+                      onChange={(e) => setFormData({ ...formData, details: e.target.value })}
+                      placeholder={`Tell us about your ${productName} timeline, expected users/outlets, or integration needs...`}
+                      className="w-full rounded-xl border border-slate-200/90 bg-[#f8fbff] px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0072bc] focus:ring-4 focus:ring-sky-100 focus:outline-none transition-all resize-none"
+                    />
+                  </div>
+
+                  {/* Submit Button */}
+                  <button
+                    type="submit"
+                    className="w-full group mt-3 flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#0072bc] via-[#0284c7] to-[#0ea5e9] hover:from-[#005a96] hover:to-[#0284c7] py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-[#0072bc]/25 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                  >
+                    <span>Request Strategy Session</span>
+                    <Send size={15} className="group-hover:translate-x-1 transition-transform" />
+                  </button>
+
+                  {/* Privacy & Guarantee note */}
+                  <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-slate-400 font-medium">
+                    <Lock size={12} className="text-[#0072bc]" />
+                    <span>100% Confidential • Non-Disclosure Protected • No Spam</span>
+                  </div>
+                </form>
+              </div>
             )}
           </motion.div>
         </div>

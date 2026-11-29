@@ -657,13 +657,31 @@ section {
 }
 
 .ey {
-   display: inline-block;
-   font-size: 12.5px;
-   font-weight: 800;
-   color: var(--br);
-   letter-spacing: .14em;
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   width: fit-content;
+   padding: 6px 11px;
+   margin: 0 0 14px;
+   border: 1px solid rgba(0, 114, 188, .13);
+   border-radius: 999px;
+   background: rgba(232, 244, 253, .88);
+   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+   color: #0065a6;
+   font-size: 10px;
+   font-weight: 700;
+   line-height: 1.4;
+   letter-spacing: .12em;
    text-transform: uppercase;
-   margin-bottom: 12px
+}
+
+.ey::before {
+   content: "";
+   width: 5px;
+   height: 5px;
+   flex: 0 0 5px;
+   border-radius: 50%;
+   background: var(--br);
 }
 
 h2 {
@@ -2536,6 +2554,14 @@ h1 em {
       gap: 10px;
    }
 
+   .client-marquee-box,
+   .tech-marquee-box {
+      min-width: 132px;
+      height: 54px;
+      padding: 8px 16px;
+      margin: 0 6px;
+   }
+
    .client-pill-icon {
       width: 36px;
       height: 36px;
@@ -2683,14 +2709,50 @@ h1 em {
    }
 }
 
+.ff .sh {
+   margin-bottom: 18px
+}
+
 .fxs {
    position: relative;
-   height: 560px
+   height: 525px
+}
+
+@media(max-width:767px) {
+   .fxs {
+      height: auto;
+      min-height: 360px
+   }
+
+   .fxs.mobile-show-web .fxp {
+      display: none
+   }
+
+   .fxs.mobile-show-web .fxw {
+      position: relative;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 380px
+   }
+
+   .fxs.mobile-show-phone .fxw {
+      display: none
+   }
+
+   .fxs.mobile-show-phone .fxp {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      margin: 0 auto;
+      transform: none;
+      animation: none
+   }
 }
 
 @media(max-width:560px) {
    .fxs {
-      height: 520px
+      height: auto
    }
 }
 
@@ -3934,22 +3996,33 @@ h1 em {
 
 .ft-main-grid {
    display: grid;
-   grid-template-columns: 1.25fr 1.35fr .75fr 1.15fr;
-   gap: 36px;
+   grid-template-columns: 1.45fr 0.85fr 0.95fr 0.65fr 1.25fr;
+   gap: 28px;
    align-items: start
 }
 
-@media(max-width:1080px) {
+@media(max-width:1120px) {
    .ft-main-grid {
       grid-template-columns: 1fr 1fr;
-      gap: 36px
+      gap: 32px
    }
 }
 
 @media(max-width:640px) {
    .ft-main-grid {
-      grid-template-columns: 1fr;
-      gap: 30px
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 20px
+   }
+   .ft-col-brand,
+   .ft-col-badges {
+      grid-column: 1 / -1
+   }
+   .cert-wrapper {
+      max-width: 100%
+   }
+   .ft-bottom-bar {
+      margin-top: 32px;
+      padding-top: 20px
    }
 }
 
@@ -4602,4 +4675,70 @@ section#hero {
    filter: blur(32px);
    pointer-events: none;
    animation: ani 16s ease-in-out infinite;
+}
+/* Keep service and industry interactions calm for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+   .service-glass-section *, .industry-showcase * {
+      animation: none !important;
+      transition: none !important;
+   }
+   .service-glass-section .group:hover > div {
+      transform: none !important;
+   }
+}
+
+/* A shared, quiet entrance for section labels, headings and descriptions. */
+.section-heading.rv,
+.section-heading.rv.in {
+   opacity: 1;
+   transform: none;
+   transition: none;
+   will-change: auto;
+}
+
+.section-heading > .ey,
+.section-heading > h2,
+.section-heading > p:not(.ey),
+.section-heading > div {
+   opacity: 0;
+   transform: translateY(12px);
+   transition: opacity 450ms ease-out, transform 600ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.section-heading.in > .ey,
+.section-heading.in > h2,
+.section-heading.in > p:not(.ey),
+.section-heading.in > div {
+   opacity: 1;
+   transform: translateY(0);
+}
+
+.section-heading > h2 { transition-delay: 70ms; }
+.section-heading > p:not(.ey) { transition-delay: 140ms; }
+
+#stats .rv-up {
+   transform: translateY(14px);
+   transition-duration: 550ms, 350ms;
+}
+#stats .rv-up.in { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+   .rv, .rv-up, .rv-left, .rv-right, .rv-zoom, .rv-flip,
+   .section-heading > .ey, .section-heading > h2,
+   .section-heading > p:not(.ey), .section-heading > div,
+   #stats .rv-up {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      transition-delay: 0ms !important;
+   }
+}
+
+.no-scrollbar {
+   scrollbar-width: none;
+   -ms-overflow-style: none;
+   -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+   display: none;
 }
