@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
@@ -12,7 +12,7 @@ interface SwarmRebuildRevealProps {
 // Multi-agent collaborative cursors resembling Swarm Rebuild / Figma multiplayer
 const SWARM_AGENTS = [
   {
-    name: "Ashik · Architect",
+    name: "Lead · Architect",
     role: "System Design",
     color: "#0072bc",
     x: "15%",

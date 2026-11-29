@@ -62,7 +62,7 @@ export default function ProductDetailFAQNagorik({
   return (
     <section
       ref={sectionRef}
-      className="relative !py-20 md:!py-28 bg-[#f8fafc] border-b border-slate-200/70 overflow-hidden"
+      className="relative py-10 sm:py-12 md:py-14 bg-[#f8fafc] border-b border-slate-200/70 overflow-hidden"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -71,7 +71,7 @@ export default function ProductDetailFAQNagorik({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14"
+          className="mb-8 sm:mb-10"
         >
           <div className="inline-flex items-center gap-2 rounded-full bg-slate-200/60 px-3.5 py-1 text-xs font-semibold text-slate-700 mb-3">
             <HelpCircle size={14} className="text-[#0072bc]" />

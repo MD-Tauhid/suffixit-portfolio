@@ -243,7 +243,7 @@ export default function ProductDetailPortfolioNagorik({
   ];
 
   return (
-    <section ref={containerRef} className="relative !py-20 md:!py-28 bg-white border-b border-slate-100">
+    <section ref={containerRef} className="relative py-10 sm:py-12 md:py-14 bg-white border-b border-slate-100">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -251,7 +251,7 @@ export default function ProductDetailPortfolioNagorik({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 text-center max-w-2xl mx-auto"
+          className="mb-8 sm:mb-10 text-center max-w-2xl mx-auto"
         >
           <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1 text-xs font-bold text-[#0072bc] mb-3 shadow-xs">
             <Sparkles size={12} className="text-[#0072bc]" />
@@ -266,7 +266,7 @@ export default function ProductDetailPortfolioNagorik({
         </motion.div>
 
         {/* Sticky Stacking Cards Container with Scroll-Morphing Deck */}
-        <div className="relative pt-2 pb-16">
+        <div className="relative pt-2 pb-8 sm:pb-10">
           {cards.map((c, i) => (
             <PortfolioStackedCard
               key={c.title}

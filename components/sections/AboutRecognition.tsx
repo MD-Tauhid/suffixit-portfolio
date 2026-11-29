@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
@@ -11,16 +11,26 @@ const standards = [
   "A framework for managing information security and related risks.",
   "A structured approach to delivering and improving IT services.",
 ];
-const connections = [
-  { name: "BASIS", image: "/assets/img/basis.png", description: "Software & IT industry", category: "Industry organisation" },
-  { name: "BACCO", image: "/assets/img/bacco.png", description: "Contact center & outsourcing", category: "Industry organisation" },
-  { name: "Cisco", image: "/assets/img/cisco.png", description: "Networking technology", category: "Technology" },
-  { name: "Fortinet", image: "/assets/img/fortinet.png", description: "Cybersecurity technology", category: "Technology" },
-  { name: "Sophos", image: "/assets/img/sophos.png", description: "Cybersecurity technology", category: "Technology" },
+const memberships = [
+  { name: "BASIS", image: "/assets/img/basis.png", description: "Software & IT industry", category: "Membership", detail: "" },
+  { name: "BACCO", image: "/assets/img/bacco.png", description: "Contact center & outsourcing", category: "Membership", detail: "" },
 ];
-const items = [
-  ...recognition.map((item, index) => ({ name: item.title, image: item.image, description: item.description, category: "Management standard", detail: standards[index] })),
-  ...connections.map((item) => ({ ...item, detail: "" })),
+const partnerships = [
+  { name: "Cisco", image: "/assets/img/cisco.png", description: "Networking technology", category: "Partnership", detail: "" },
+  { name: "Fortinet", image: "/assets/img/fortinet.png", description: "Cybersecurity technology", category: "Partnership", detail: "" },
+  { name: "Sophos", image: "/assets/img/sophos.png", description: "Cybersecurity technology", category: "Partnership", detail: "" },
+];
+const certifications = recognition.map((item, index) => ({
+  name: item.title,
+  image: item.image,
+  description: item.description,
+  category: "Certification",
+  detail: standards[index],
+}));
+const groups = [
+  { label: "Certifications", items: certifications, gridClass: "grid-cols-3", offset: 0, isStandard: true },
+  { label: "Memberships", items: memberships, gridClass: "grid-cols-2 max-w-[680px] mx-auto", offset: 3, isStandard: false },
+  { label: "Partnerships", items: partnerships, gridClass: "grid-cols-3", offset: 5, isStandard: false },
 ];
 const angles = [-4, 3, -3, 4, 3, -4, 4, -3];
 const easeOut = "cubic-bezier(0.23, 1, 0.32, 1)";
@@ -36,12 +46,13 @@ export default function AboutRecognition() {
 
     const impressions = Array.from(board.querySelectorAll<HTMLElement>("[data-impression]"));
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
     const completed = new Set<HTMLElement>();
     let dispose = () => {};
 
     const setup = () => {
       dispose();
-      if (preference.matches) return;
+      if (preference.matches || mobileQuery.matches) return;
 
       let cancelled = false;
       let busy = false;
@@ -84,9 +95,9 @@ export default function AboutRecognition() {
 
             const surface = board.getBoundingClientRect();
             const x = bounds.left - surface.left + bounds.width / 2 - stamp.offsetWidth / 2;
-            const y = bounds.top - surface.top + bounds.height / 2 - stamp.offsetHeight + 28;
+            const y = bounds.top - surface.top + bounds.height / 2 - stamp.offsetHeight + 20;
             const angle = angles[impressions.indexOf(impression)];
-            const hover = `translate3d(${x}px,${y - 68}px,0) rotate(${angle - 8}deg)`;
+            const hover = `translate3d(${x}px,${y - 50}px,0) rotate(${angle - 8}deg)`;
             const contact = `translate3d(${x}px,${y}px,0) rotate(${angle}deg)`;
 
             stamp.style.opacity = "1";
@@ -161,6 +172,7 @@ export default function AboutRecognition() {
 
     setup();
     preference.addEventListener("change", setup);
+    mobileQuery.addEventListener("change", setup);
     // Reflow during an active press should reveal content at its new position.
     let previousWidth = window.innerWidth;
     const onResize = () => {
@@ -173,6 +185,7 @@ export default function AboutRecognition() {
     return () => {
       dispose();
       preference.removeEventListener("change", setup);
+      mobileQuery.removeEventListener("change", setup);
       window.removeEventListener("resize", onResize);
     };
   }, []);
@@ -188,21 +201,43 @@ export default function AboutRecognition() {
           <p>Explore the management standards and industry connections featured by Suffix IT, bringing quality, information security and IT service management into focus.</p>
         </div>
         <div ref={boardRef} className={stampStyles.paper}>
-          <div className={stampStyles.grid}>
-            {items.map((item, index) => (
-              <article key={item.name} className={stampStyles.item}>
-                <div className={stampStyles.sealSpace}>
-                  <div data-impression className={stampStyles.impression}>
-                    <div className={stampStyles.seal} style={{ "--seal-angle": `${angles[index]}deg` } as CSSProperties}>
-                      <span className={stampStyles.sealCategory} aria-hidden="true">{item.category}</span>
-                      <Image src={item.image} alt={item.name} width={150} height={100} sizes="150px" className={`${stampStyles.logo} ${index < 3 ? stampStyles.standardLogo : ""} ${index === 1 || index === 2 ? stampStyles.originalLogo : ""}`} />
-                    </div>
-                  </div>
+          <div className="space-y-2">
+            {groups.map((group, groupIdx) => (
+              <div key={group.label} className={groupIdx > 0 ? "border-t border-[#d7e2e8] pt-2.5" : ""}>
+                <div className="flex items-center gap-3 px-3 pt-0.5 pb-1">
+                  <span className="inline-flex items-center rounded-full bg-[#0072bc] px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-xs">
+                    {group.label}
+                  </span>
+                  <span className="h-px flex-1 bg-[#d7e2e8]" />
                 </div>
-                <h3>{item.name}</h3>
-                <p className={stampStyles.description}>{item.description}</p>
-                {item.detail && <p className={stampStyles.detail}>{item.detail}</p>}
-              </article>
+                <div className={`grid ${group.gridClass}`}>
+                  {group.items.map((item, idx) => {
+                    const globalIndex = group.offset + idx;
+                    return (
+                      <article key={item.name} className={stampStyles.item}>
+                        <div className={stampStyles.sealSpace}>
+                          <div data-impression className={stampStyles.impression}>
+                            <div className={stampStyles.seal} style={{ "--seal-angle": `${angles[globalIndex]}deg` } as CSSProperties}>
+                              <span className={stampStyles.sealCategory} aria-hidden="true">{item.category}</span>
+                              <Image
+                                src={item.image}
+                                alt={item.name}
+                                width={150}
+                                height={100}
+                                sizes="150px"
+                                className={`${stampStyles.logo} ${group.isStandard ? stampStyles.standardLogo : ""} ${globalIndex === 1 || globalIndex === 2 ? stampStyles.originalLogo : ""}`}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <h3>{item.name}</h3>
+                        <p className={stampStyles.description}>{item.description}</p>
+                        {item.detail && <p className={stampStyles.detail}>{item.detail}</p>}
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
             ))}
           </div>
           <div ref={stampRef} className={stampStyles.stamp} aria-hidden="true">

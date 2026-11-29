@@ -73,7 +73,7 @@ export default function ProductDetailEcosystemNagorik({
   return (
     <section
       ref={sectionRef}
-      className="relative !py-20 md:!py-28 bg-white border-b border-slate-100 overflow-hidden"
+      className="relative py-10 sm:py-12 md:py-14 bg-white border-b border-slate-100 overflow-hidden"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -82,7 +82,7 @@ export default function ProductDetailEcosystemNagorik({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 text-center max-w-2xl mx-auto"
+          className="mb-8 sm:mb-10 text-center max-w-2xl mx-auto"
         >
           <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3.5 py-1 text-xs font-bold text-[#0072bc] mb-3 shadow-2xs">
             <Sparkles size={12} className="text-[#0072bc]" />
@@ -96,7 +96,7 @@ export default function ProductDetailEcosystemNagorik({
           </p>
 
           {/* Perspective Switcher */}
-          <div className="mt-8 inline-flex items-center rounded-full bg-slate-100 p-1.5 border border-slate-200/90 shadow-inner">
+          <div className="mt-6 inline-flex items-center rounded-full bg-slate-100 p-1.5 border border-slate-200/90 shadow-inner">
             <button
               onClick={() => setActiveTab("hr")}
               className={`relative flex items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${activeTab === "hr"

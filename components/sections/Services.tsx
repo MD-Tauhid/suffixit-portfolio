@@ -1,189 +1,200 @@
-"use client";
-
-import React from "react";
 import SectionHeader from "./SectionHeader";
-import { ExpandingCards, type CardItem } from "@/components/ui/expanding-cards";
-import {
-  Code2,
-  Smartphone,
-  Globe,
-  Cpu,
-  CloudCog,
-  Database,
-  Layers,
-  Megaphone,
-  Handshake,
-  ShieldCheck,
-  Clock,
-  Award,
-  Sparkles,
-} from "lucide-react";
+import Icon from "@/components/ui/Icon";
 
-const allServices: CardItem[] = [
+const services = [
   {
-    id: "custom-software",
-    title: "Custom Software",
-    badge: "Enterprise Architecture",
-    description:
-      "Bespoke business platforms, web applications, and scalable core engines engineered around your organization's precise operating workflows.",
-    imgSrc: "/assets/services/custom-software.jpg",
-    icon: <Code2 size={22} />,
-    linkHref: "/services/custom-software",
-    ctaText: "Explore service",
+    "icon": "code",
+    "title": "Custom Software",
+    "desc": "Bespoke business platforms, web applications, and scalable core engines engineered around your organization's precise operating workflows.",
+    "tags": [
+      "Enterprise Architecture"
+    ],
+    "gradientFrom": "#0284c7",
+    "gradientTo": "#0072bc",
+    "href": "/services/custom-software"
   },
   {
-    id: "mobile-apps",
-    title: "Mobile Apps",
-    badge: "iOS & Android",
-    description:
-      "High-performance native and Flutter mobile apps with offline-first local SQLite sync, push notifications, and biometric authentication.",
-    imgSrc: "/assets/services/mobile-apps.jpg",
-    icon: <Smartphone size={22} />,
-    linkHref: "/services/mobile-apps",
-    ctaText: "Explore service",
+    "icon": "smartphone",
+    "title": "Mobile Apps",
+    "desc": "High-performance native and Flutter mobile apps with offline-first local SQLite sync, push notifications, and biometric authentication.",
+    "tags": [
+      "iOS & Android"
+    ],
+    "gradientFrom": "#8b5cf6",
+    "gradientTo": "#6366f1",
+    "href": "/services/mobile-apps"
   },
   {
-    id: "web-ecommerce",
-    title: "Web & E-Commerce",
-    badge: "High-Conversion",
-    description:
-      "Blazing-fast digital storefronts, member portals, and headless commerce platforms with automated checkout and real-time inventory.",
-    imgSrc: "/assets/services/web-ecommerce.jpg",
-    icon: <Globe size={22} />,
-    linkHref: "/services/web-ecommerce",
-    ctaText: "Explore service",
+    "icon": "globe",
+    "title": "Web & E-Commerce",
+    "desc": "Blazing-fast digital storefronts, member portals, and headless commerce platforms with automated checkout and real-time inventory.",
+    "tags": [
+      "High-Conversion"
+    ],
+    "gradientFrom": "#f59e0b",
+    "gradientTo": "#ea580c",
+    "href": "/services/web-ecommerce"
   },
   {
-    id: "iot-solutions",
-    title: "IoT Solutions",
-    badge: "Smart Telemetry",
-    description:
-      "Connected hardware sensors, GPS vehicle tracking telematics, and real-time operational telemetry streams directly into live dashboards.",
-    imgSrc: "/assets/services/iot-solutions.jpg",
-    icon: <Cpu size={22} />,
-    linkHref: "/services/iot-solutions",
-    ctaText: "Explore service",
+    "icon": "cpu",
+    "title": "IoT Solutions",
+    "desc": "Connected hardware sensors, GPS vehicle tracking telematics, and real-time operational telemetry streams directly into live dashboards.",
+    "tags": [
+      "Smart Telemetry"
+    ],
+    "gradientFrom": "#06b6d4",
+    "gradientTo": "#0284c7",
+    "href": "/services/iot-solutions"
   },
   {
-    id: "cloud-hosting",
-    title: "Hosting & Cloud",
-    badge: "99.9% Uptime SLA",
-    description:
-      "Reliable enterprise domain registration, high-speed managed cloud hosting, automated SSL, AWS cloud infrastructure, and 24/7 server monitoring.",
-    imgSrc: "/assets/services/cloud-hosting.jpg",
-    icon: <CloudCog size={22} />,
-    linkHref: "/services/cloud-hosting",
-    ctaText: "Explore service",
+    "icon": "cloud",
+    "title": "Hosting & Cloud",
+    "desc": "Reliable enterprise domain registration, high-speed managed cloud hosting, automated SSL, AWS cloud infrastructure, and 24/7 server monitoring.",
+    "tags": [
+      "99.9% Uptime SLA"
+    ],
+    "gradientFrom": "#10b981",
+    "gradientTo": "#059669",
+    "href": "/services/cloud-hosting"
   },
   {
-    id: "storage-backup",
-    title: "Storage & Backup",
-    badge: "Disaster Recovery",
-    description:
-      "Keep enterprise databases safe, encrypted, and backed up with automated daily snapshots and rapid point-in-time recovery protocols.",
-    imgSrc: "/assets/services/storage-backup.jpg",
-    icon: <Database size={22} />,
-    linkHref: "/services/storage-backup",
-    ctaText: "Explore service",
+    "icon": "database",
+    "title": "Storage & Backup",
+    "desc": "Keep enterprise databases safe, encrypted, and backed up with automated daily snapshots and rapid point-in-time recovery protocols.",
+    "tags": [
+      "Disaster Recovery"
+    ],
+    "gradientFrom": "#3b82f6",
+    "gradientTo": "#4f46e5",
+    "href": "/services/storage-backup"
   },
   {
-    id: "erp-consulting",
-    title: "ERP Consulting",
-    badge: "Digital Transformation",
-    description:
-      "Expert guidance to select, configure, and scale ERP and HCM suites across your entire supply chain, accounting, and multi-branch operations.",
-    imgSrc: "/assets/services/erp-consulting.jpg",
-    icon: <Layers size={22} />,
-    linkHref: "/services/erp-consulting",
-    ctaText: "Explore service",
+    "icon": "layers",
+    "title": "ERP Consulting",
+    "desc": "Expert guidance to select, configure, and scale ERP and HCM suites across your entire supply chain, accounting, and multi-branch operations.",
+    "tags": [
+      "Digital Transformation"
+    ],
+    "gradientFrom": "#ec4899",
+    "gradientTo": "#8b5cf6",
+    "href": "/services/erp-consulting"
   },
   {
-    id: "seo",
-    title: "SEO",
-    badge: "Organic Growth",
-    description:
-      "Data-driven technical SEO, search engine ranking, and conversion rate optimization that elevate your digital visibility.",
-    imgSrc: "/assets/services/seo.jpg",
-    icon: <Megaphone size={22} />,
-    linkHref: "/services/seo",
-    ctaText: "Explore service",
-  },
-  {
-    id: "bpo-freelancing",
-    title: "BPO & Staffing",
-    badge: "Dedicated Tech Talent",
-    description:
-      "Extend your workforce with dedicated Suffix developers, QA specialists, and support engineers working seamlessly as part of your team.",
-    imgSrc: "/assets/services/bpo-staffing.jpg",
-    icon: <Handshake size={22} />,
-    linkHref: "/services/dedicated-teams",
-    ctaText: "Explore service",
-  },
+    "icon": "handshake",
+    "title": "BPO & Staffing",
+    "desc": "Extend your workforce with dedicated Suffix developers, QA specialists, and support engineers working seamlessly as part of your team.",
+    "tags": [
+      "Dedicated Tech Talent"
+    ],
+    "gradientFrom": "#0284c7",
+    "gradientTo": "#0072bc",
+    "href": "/services/dedicated-teams"
+  }
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="py-2 md:py-20 lg:py-24 relative bg-[#f7fafe] overflow-hidden">
-      {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[950px] h-[550px] bg-gradient-to-tr from-[#0072bc]/5 via-[#7c3aed]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+    <section id="services" className="service-glass-section py-10 sm:py-12 relative bg-[#f8fbfe] overflow-hidden scroll-mt-20" aria-label="Our services">
+      {/* Ambient soft background glow */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-gradient-to-tr from-[#0072bc]/5 to-[#3cb4f0]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="w max-w-7xl mx-auto relative z-10 px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-12 text-center max-w-3xl mx-auto">
+        <div className="mb-8 md:mb-10 text-center max-w-3xl mx-auto">
           <SectionHeader
             eyebrow="Services"
-            text="Hover or tap any card to explore our specialized engineering capabilities across all 9 practice areas."
+            text="Software, infrastructure and specialist teams to support your business from planning to everyday operation."
           >
             Everything to <em>build and run</em> your digital business
           </SectionHeader>
         </div>
 
-        {/* Interactive Expanding Cards Accordion (All 9 Services) */}
-        <div className="flex justify-center rv-zoom">
-          <ExpandingCards items={allServices} defaultActiveIndex={0} />
-        </div>
+        {/* ========================================================
+            SKEWED GRADIENT GLASS CARD SHOWCASE GRID (LIGHT LUXURY)
+            Mobile: Smooth Horizontal Snap Carousel | Desktop: 2/4-Col Grid
+           ======================================================== */}
+        <div
+          className="mx-auto flex max-w-7xl overflow-x-auto snap-x snap-mandatory gap-6 py-6 px-4 no-scrollbar md:mx-auto md:px-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:justify-items-center md:py-8 rv-stagger"
+          style={{
+            rowGap: "clamp(28px, 3vw, 40px)",
+            columnGap: "clamp(24px, 2.5vw, 36px)",
+          }}
+        >
+          {services.map((item, index) => (
+            <div
+              key={item.title}
+              className={`group relative w-[80vw] max-w-[295px] shrink-0 snap-center md:w-full md:max-w-none md:shrink min-h-[280px] md:min-h-[330px] transition-all duration-500 rv-up stagger-${(index % 4) + 1}`}
+            >
+              {/* Skewed gradient panel 1 */}
+              <span
+                className="block absolute top-0 left-[35px] w-1/2 h-full rounded-2xl transform skew-x-[15deg] transition-all duration-500 group-hover:skew-x-0 group-hover:left-[15px] group-hover:w-[calc(100%-30px)] pointer-events-none"
+                style={{
+                  background: `linear-gradient(315deg, ${item.gradientFrom}, ${item.gradientTo})`,
+                }}
+              />
 
-        {/* Bottom Trust & Assurance Badges */}
-        <div className="mt-14 max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 rv-up rv-stagger gap-4 p-5 rounded-2xl bg-white border border-[#dce8f5] shadow-[0_8px_25px_rgba(0,114,188,0.06)]">
-          <div className="flex items-center gap-3 rv-up stagger-1">
-            <div className="w-10 h-10 rounded-xl bg-[#0072bc]/10 text-[#0072bc] flex items-center justify-center shrink-0">
-              <ShieldCheck size={20} />
-            </div>
-            <div>
-              <div className="text-xs font-bold text-[#17162a]">ISO 27001 Certified</div>
-              <div className="text-[11px] text-[#6b7794]">Bank-grade security</div>
-            </div>
-          </div>
+              {/* Skewed gradient panel 2 */}
+              <span
+                className="block absolute top-0 left-[35px] w-1/2 h-full rounded-2xl transform skew-x-[15deg] blur-[28px] opacity-40 transition-all duration-500 group-hover:skew-x-0 group-hover:left-[15px] group-hover:w-[calc(100%-30px)] group-hover:opacity-70 pointer-events-none"
+                style={{
+                  background: `linear-gradient(315deg, ${item.gradientFrom}, ${item.gradientTo})`,
+                }}
+              />
 
-          <div className="flex items-center gap-3 rv-up stagger-2">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0">
-              <Clock size={20} />
-            </div>
-            <div>
-              <div className="text-xs font-bold text-[#17162a]">99.9% Uptime SLA</div>
-              <div className="text-[11px] text-[#6b7794]">Guaranteed availability</div>
-            </div>
-          </div>
+              {/* Animated Floating Glossy Glass Blobs */}
+              <span className="pointer-events-none absolute inset-0 z-10">
+                <span className="absolute top-0 left-0 w-0 h-0 rounded-2xl opacity-0 bg-white/85 backdrop-blur-[10px] shadow-[0_8px_20px_rgba(0,0,0,0.08)] border border-white transition-all duration-300 animate-blob group-hover:top-[-26px] group-hover:left-[18px] group-hover:w-[65px] group-hover:h-[65px] group-hover:opacity-100" />
+                <span className="absolute bottom-0 right-0 w-0 h-0 rounded-2xl opacity-0 bg-white/85 backdrop-blur-[10px] shadow-[0_8px_20px_rgba(0,0,0,0.08)] border border-white transition-all duration-500 animate-blob animation-delay-1000 group-hover:bottom-[-26px] group-hover:right-[18px] group-hover:w-[65px] group-hover:h-[65px] group-hover:opacity-100" />
+              </span>
 
-          <div className="flex items-center gap-3 rv-up stagger-3">
-            <div className="w-10 h-10 rounded-xl bg-[#7c3aed]/10 text-[#7c3aed] flex items-center justify-center shrink-0">
-              <Award size={20} />
-            </div>
-            <div>
-              <div className="text-xs font-bold text-[#17162a]">100% IP Ownership</div>
-              <div className="text-[11px] text-[#6b7794]">Complete code rights</div>
-            </div>
-          </div>
+              {/* Frosted Glass Content Card (Light Luxury) */}
+              <div className="relative z-20 h-full p-5 sm:p-6 md:p-7 bg-white/90 backdrop-blur-[16px] border border-white/80 rounded-2xl text-[#17162a] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] flex flex-col justify-between transition-all duration-500 group-hover:translate-x-[-10px] group-hover:-translate-y-2 group-focus-within:-translate-y-2 group-hover:border-white group-hover:bg-white/95 group-hover:shadow-[0_22px_45px_-10px_rgba(0,0,0,0.12)]">
+                <div>
+                  {/* Top: Icon + Tags */}
+                  <div className="flex items-center justify-between gap-2 mb-5">
+                    <div
+                      className="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center text-white shadow-md transition-transform duration-300 group-hover:scale-110"
+                      style={{
+                        background: `linear-gradient(135deg, ${item.gradientFrom}, ${item.gradientTo})`,
+                      }}
+                    >
+                      <Icon name={item.icon} size={22} />
+                    </div>
+                    <div className="flex gap-1.5 flex-wrap justify-end">
+                      {item.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#f0f6fd] text-[#0072bc] border border-[#d2e4f7]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
-          <div className="flex items-center gap-3 rv-up stagger-4">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center shrink-0">
-              <Sparkles size={20} />
+                  {/* Title & Description */}
+                  <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#17162a] mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#515978] text-sm leading-relaxed mb-6 font-normal">
+                    {item.desc}
+                  </p>
+                </div>
+
+                {/* Bottom Action CTA */}
+                <div className="pt-4 border-t border-[#f0f4f9] flex items-center justify-between">
+                  <a
+                    href={item.href}
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[#0072bc] bg-[#f0f6fd] hover:bg-[#0072bc] hover:text-white px-4 py-2 rounded-xl border border-[#d2e4f7] transition-all duration-300 shadow-sm group-hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0072bc]"
+                  >
+                    <span>Explore service</span>
+                    <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  </a>
+                  
+                </div>
+              </div>
             </div>
-            <div>
-              <div className="text-xs font-bold text-[#17162a]">Agile Sprints</div>
-              <div className="text-[11px] text-[#6b7794]">Bi-weekly live releases</div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

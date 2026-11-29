@@ -58,7 +58,7 @@ export default function ProductDetailPillarsNagorik({
   return (
     <section
       ref={sectionRef}
-      className="relative !py-20 md:!py-28 bg-[#f8fafc] border-b border-slate-200/70 overflow-hidden"
+      className="relative py-10 sm:py-12 md:py-14 bg-[#f8fafc] border-b border-slate-200/70 overflow-hidden"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">

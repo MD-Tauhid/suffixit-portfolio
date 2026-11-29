@@ -24,11 +24,44 @@ export default function AboutValues() {
       </div>)}
       <span className={styles.sceneMark} aria-hidden="true"><ArrowUpRight /></span>
     </div>
-    <Accordion.Root type="single" value={active} onValueChange={setActive} className={styles.valueList} data-about-stagger>
-      {values.map((value, index) => <Accordion.Item key={value.title} value={`value-${index}`} className={styles.valueItem}>
-        <Accordion.Header><Accordion.Trigger className={styles.valueTrigger}><span className={styles.valueDot} /><span>{value.title}</span><Plus size={22} /></Accordion.Trigger></Accordion.Header>
-        <Accordion.Content className={styles.valueContent}><div className={styles.valueBody}><p>{value.text}</p><span>{value.tag}</span></div></Accordion.Content>
-      </Accordion.Item>)}
+    <Accordion.Root
+      type="single"
+      collapsible={false}
+      value={active}
+      onValueChange={(val) => {
+        if (val) setActive(val);
+      }}
+      className={styles.valueList}
+      data-about-stagger
+    >
+      {values.map((value, index) => {
+        const itemVal = `value-${index}`;
+        return (
+          <Accordion.Item
+            key={value.title}
+            value={itemVal}
+            className={styles.valueItem}
+            onMouseEnter={() => setActive(itemVal)}
+          >
+            <Accordion.Header>
+              <Accordion.Trigger
+                className={styles.valueTrigger}
+                onFocus={() => setActive(itemVal)}
+              >
+                <span className={styles.valueDot} />
+                <span>{value.title}</span>
+                <Plus size={22} />
+              </Accordion.Trigger>
+            </Accordion.Header>
+            <Accordion.Content className={styles.valueContent}>
+              <div className={styles.valueBody}>
+                <p>{value.text}</p>
+                <span>{value.tag}</span>
+              </div>
+            </Accordion.Content>
+          </Accordion.Item>
+        );
+      })}
     </Accordion.Root>
   </div>;
 }

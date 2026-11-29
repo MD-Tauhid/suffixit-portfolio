@@ -84,70 +84,94 @@ const partnerRow: BadgeItem[] = [
 
 export default function FooterBadges() {
   return (
-    <div className="cert-wrapper">
-      {/* Row 1: ISO Standards (3 items - Identical 82px) */}
-      <div className="iso-grid grid-3">
-        {isoRow.map((item) => (
-          <div key={item.alt} className="iso-item" style={{ height: "84px" }}>
-            <img
-              src={item.src}
-              alt={item.alt}
-              className={`ft-badge-img ${item.className || ""}`}
-              style={{
-                width: `${item.width}px`,
-                height: `${item.height}px`,
-                maxWidth: "100%",
-                objectFit: "contain",
-                display: "block",
-              }}
-            />
-          </div>
-        ))}
+    <div className="cert-wrapper !gap-3.5">
+      {/* Category 1: Certifications */}
+      <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 backdrop-blur-xs">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="inline-block rounded-full  px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white shadow-xs">
+            Certifications
+          </span>
+          <span className="h-px flex-1 bg-white/10" />
+        </div>
+        <div className="iso-grid grid-3">
+          {isoRow.map((item) => (
+            <div key={item.alt} className="iso-item" style={{ height: "64px" }}>
+              <img
+                src={item.src}
+                alt={item.alt}
+                className={`ft-badge-img ${item.className || ""}`}
+                style={{
+                  width: `${Math.round(item.width * 0.85)}px`,
+                  height: `${Math.round(item.height * 0.85)}px`,
+                  maxWidth: "100%",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Row 2: BASIS & BACCO (2 items - Uniform 38px height) */}
-      <div className="iso-grid grid-2">
-        {assocRow.map((item) => (
-          <div key={item.alt} className="iso-item" style={{ height: "46px" }}>
-            <img
-              src={item.src}
-              alt={item.alt}
-              className={`ft-badge-img ${item.className || ""}`}
-              style={{
-                width: `${item.width}px`,
-                height: `${item.height}px`,
-                maxWidth: "100%",
-                objectFit: "contain",
-                display: "block",
-              }}
-            />
-          </div>
-        ))}
+      {/* Category 2: Memberships */}
+      <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 backdrop-blur-xs">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="inline-block rounded-full  px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white shadow-xs">
+            Memberships
+          </span>
+          <span className="h-px flex-1 bg-white/10" />
+        </div>
+        <div className="iso-grid grid-2">
+          {assocRow.map((item) => (
+            <div key={item.alt} className="iso-item" style={{ height: "42px" }}>
+              <img
+                src={item.src}
+                alt={item.alt}
+                className={`ft-badge-img ${item.className || ""}`}
+                style={{
+                  width: `${Math.round(item.width * 0.9)}px`,
+                  height: `${Math.round(item.height * 0.9)}px`,
+                  maxWidth: "100%",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Row 3: Cisco, Fortinet, Sophos (3 items - Equal optical visual mass) */}
-      <div
-        className="iso-grid grid-3 mt-2"
-        style={{
-          gridTemplateColumns: "1fr 0.85fr 1.45fr",
-        }}
-      >
-        {partnerRow.map((item) => (
-          <div key={item.alt} className="iso-item" style={{ height: "50px" }}>
-            <img
-              src={item.src}
-              alt={item.alt}
-              className={`ft-badge-img ${item.className || ""}`}
-              style={{
-                width: `${item.width}px`,
-                height: `${item.height}px`,
-                maxWidth: "100%",
-                objectFit: "contain",
-                display: "block",
-              }}
-            />
-          </div>
-        ))}
+      {/* Category 3: Partnerships */}
+      <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 backdrop-blur-xs">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="inline-block rounded-full  px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-white shadow-xs">
+            Partnerships
+          </span>
+          <span className="h-px flex-1 bg-white/10" />
+        </div>
+        <div
+          className="iso-grid grid-3"
+          style={{
+            gridTemplateColumns: "1fr 0.85fr 1.45fr",
+          }}
+        >
+          {partnerRow.map((item) => (
+            <div key={item.alt} className="iso-item" style={{ height: "42px" }}>
+              <img
+                src={item.src}
+                alt={item.alt}
+                className={`ft-badge-img ${item.className || ""}`}
+                style={{
+                  width: `${Math.round(item.width * 0.9)}px`,
+                  height: `${Math.round(item.height * 0.9)}px`,
+                  maxWidth: "100%",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

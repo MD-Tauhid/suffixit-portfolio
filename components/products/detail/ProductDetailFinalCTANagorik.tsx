@@ -25,7 +25,7 @@ export default function ProductDetailFinalCTANagorik({
   return (
     <section
       ref={sectionRef}
-      className="relative !py-20 md:!py-28 bg-[#f8fafc] border-b border-slate-200/70 overflow-hidden"
+      className="relative py-10 sm:py-12 md:py-14 bg-[#f8fafc] border-b border-slate-200/70 overflow-hidden"
     >
       {/* Background ambient accents */}
       <div
@@ -44,7 +44,7 @@ export default function ProductDetailFinalCTANagorik({
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative origin-center rounded-[32px] border border-slate-200 bg-white p-8 sm:p-12 lg:p-16 shadow-2xl shadow-slate-200/50 overflow-hidden will-change-transform"
+          className="relative origin-center rounded-[32px] border border-slate-200 bg-white p-6 sm:p-10 lg:p-12 shadow-2xl shadow-slate-200/50 overflow-hidden will-change-transform"
         >
           <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
             {/* Left Content: Spreads outward to Left */}

@@ -122,13 +122,13 @@ const processCards: ProjectData[] = [
 export default function Process() {
   return (
     <section id="process" className="py-2 md:py-14 lg:py-16 relative overflow-visible">
-      <div className="w max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 ">
+      <div className="w">
         <SectionHeader eyebrow="How we work">
           From idea to <em>launch</em>, step by step
         </SectionHeader>
       </div>
 
-      <div className="w-full">
+      <div className="w">
         <StackingCard projects={processCards} />
       </div>
     </section>

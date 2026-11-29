@@ -51,24 +51,6 @@ export default function ProductDetailHero({
       />
 
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb Navigation */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-8 flex items-center gap-2 text-xs font-semibold text-[#17162a]/60"
-        >
-          <Link href="/" className="hover:text-[#0072bc] transition-colors">
-            Home
-          </Link>
-          <span className="text-slate-400">/</span>
-          <Link href="/products" className="hover:text-[#0072bc] transition-colors">
-            Products
-          </Link>
-          <span className="text-slate-400">/</span>
-          <span aria-current="page" className="text-[#0072bc] font-bold">
-            {product.name}
-          </span>
-        </nav>
-
         {/* Hero 2-Column Grid */}
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1.15fr] lg:gap-14">
           {/* Left Column: SaaS Value Proposition */}
@@ -157,9 +139,9 @@ export default function ProductDetailHero({
                   <span className="size-3 rounded-full bg-[#ffbd2e]" />
                   <span className="size-3 rounded-full bg-[#27c93f]" />
                 </div>
-                <div className="flex items-center gap-2 rounded-full bg-slate-100/80 px-3 py-1 text-[11px] font-medium text-slate-600">
-                  <Shield size={11} className="text-emerald-600" />
-                  <span>https://app.suffixit.com/{product.slug}</span>
+                <div className="flex items-center gap-2 rounded-full bg-slate-100/80 px-3 py-1 text-[11px] font-medium text-slate-600 min-w-0">
+                  <Shield size={11} className="text-emerald-600 shrink-0" />
+                  <span className="truncate max-w-[140px] sm:max-w-none">https://app.suffixit.com/{product.slug}</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#0072bc]">
                   <span className="size-1.5 rounded-full bg-[#0072bc] animate-pulse" />
@@ -182,13 +164,13 @@ export default function ProductDetailHero({
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
 
                 {/* Floating Telemetry Pill 1 (Top Right) */}
-                <div className="absolute top-4 right-4 rounded-xl border border-white/30 bg-slate-950/75 px-3.5 py-2 text-white shadow-xl backdrop-blur-md">
+                <div className="hidden sm:block absolute top-4 right-4 rounded-xl border border-white/30 bg-slate-950/75 px-3.5 py-2 text-white shadow-xl backdrop-blur-md">
                   <div className="text-[10px] font-semibold text-sky-300">1-Click Disbursement</div>
                   <div className="text-xs font-bold text-white">BEFTN Bank Advice Validated</div>
                 </div>
 
                 {/* Floating Telemetry Pill 2 (Bottom Left) */}
-                <div className="absolute bottom-4 left-4 rounded-xl border border-white/30 bg-white/90 px-3.5 py-2 text-slate-800 shadow-xl backdrop-blur-md">
+                <div className="hidden sm:block absolute bottom-4 left-4 rounded-xl border border-white/30 bg-white/90 px-3.5 py-2 text-slate-800 shadow-xl backdrop-blur-md">
                   <div className="flex items-center gap-1.5">
                     <span className="size-2 rounded-full bg-emerald-500 animate-ping" />
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">

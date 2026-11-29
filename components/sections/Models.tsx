@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { cn } from "@/lib/utils";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -72,13 +71,13 @@ export default function Models() {
   const [activeIndex, setActiveIndex] = useState(1); // Default to '02 Custom Development'
   const trackRef = useRef<HTMLDivElement>(null);
   const portalRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
 
   const imageRef = useRef<SVGImageElement>(null);
+  const fullImageRef = useRef<SVGImageElement>(null);
   const mainGroupRef = useRef<SVGGElement>(null);
   const masterTl = useRef<gsap.core.Timeline | null>(null);
 
-  // SVG Shapes Morph Loop
+  // Reveal through the SVG shapes, then keep the complete image visible.
   const createLoop = (index: number) => {
     const item = engagementModels[index];
     if (!item) return;
@@ -87,35 +86,30 @@ export default function Models() {
     if (masterTl.current) masterTl.current.kill();
 
     if (imageRef.current) imageRef.current.setAttribute("href", item.image);
+    if (fullImageRef.current) fullImageRef.current.setAttribute("href", item.image);
     if (mainGroupRef.current) mainGroupRef.current.setAttribute("clip-path", `url(#${item.clipId})`);
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(fullImageRef.current, { opacity: 1 });
+      gsap.set(selector, { scale: 1, transformOrigin: "50% 50%" });
+      return;
+    }
+
+    gsap.set(fullImageRef.current, { opacity: 0 });
     gsap.set(selector, { scale: 0, transformOrigin: "50% 50%" });
 
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
+    const tl = gsap.timeline();
 
-    // 1. IN
     tl.to(selector, {
       scale: 1,
       duration: 0.85,
       stagger: { amount: 0.35, from: "random" },
-      ease: "expo.out",
-    })
-      // 2. IDLE
-      .to(selector, {
-        scale: 1.04,
-        duration: 1.6,
-        yoyo: true,
-        repeat: 1,
-        ease: "sine.inOut",
-        stagger: { amount: 0.2, from: "center" },
-      })
-      // 3. OUT
-      .to(selector, {
-        scale: 0,
-        duration: 0.55,
-        stagger: { amount: 0.25, from: "edges" },
-        ease: "expo.in",
-      });
+      ease: "power3.out",
+    }).to(fullImageRef.current, {
+      opacity: 1,
+      duration: 0.7,
+      ease: "sine.inOut",
+    }, 0.35);
 
     masterTl.current = tl;
   };
@@ -130,29 +124,24 @@ export default function Models() {
     const ctx = gsap.context(() => {
       createLoop(1);
 
-      // Check if mobile (< 768px)
       const isMobile = window.innerWidth < 768;
-      if (isMobile) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (isMobile || reduceMotion) {
         if (portalRef.current) {
           portalRef.current.style.clipPath = "circle(150% at 50% 50%)";
-        }
-        if (contentRef.current) {
-          contentRef.current.style.transform = "scale(1)";
         }
         return;
       }
 
       // Initial state for desktop circular portal reveal from exact center (50% 50%)
       gsap.set(portalRef.current, { clipPath: "circle(0% at 50% 50%)" });
-      gsap.set(contentRef.current, { scale: 0.94 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: trackRef.current,
-          start: "top 60%", // Triggers as soon as the section's center enters the viewport/display
-          end: "bottom bottom",
-          scrub: 0.3,
-          pin: false, // Prevents scroll sticking & DOM wrapper bugs
+          start: "top 60%",
+          once: true,
+          toggleActions: "play none none none",
         },
       });
 
@@ -162,7 +151,7 @@ export default function Models() {
         ease: "power1.out",
         duration: 0.45,
       })
-        // Step 2: Full circular burst to 150% and scale to 1 from center
+        // Complete the circular reveal; content stays at its natural size.
         .to(
           portalRef.current,
           {
@@ -171,15 +160,6 @@ export default function Models() {
             duration: 0.55,
           },
           ">"
-        )
-        .to(
-          contentRef.current,
-          {
-            scale: 1,
-            ease: "power2.out",
-            duration: 0.55,
-          },
-          "<"
         );
     }, trackRef);
 
@@ -190,10 +170,10 @@ export default function Models() {
   }, []);
 
   return (
-    <section id="models" ref={trackRef} className="relative w-full md:h-[240vh] p-0 bg-[#03152E]">
-      {/* Sticky Viewport Stage (Native CSS sticky - No GSAP pin) */}
+    <section id="models" ref={trackRef} className="relative w-full p-0 bg-[#03152E]">
+      {/* Natural-height stage; only the circular mask animates. */}
       <div
-        className="relative md:sticky md:top-0 h-auto md:h-dvh w-full overflow-hidden flex items-center justify-center py-2 md:py-0"
+        className="relative w-full overflow-hidden flex items-center justify-center"
         style={{
           background: "radial-gradient(circle at 50% 50%, #0068B5 0%, #03152E 100%)",
         }}
@@ -201,12 +181,11 @@ export default function Models() {
         {/* Circular Reveal Layer */}
         <div
           ref={portalRef}
-          className="relative z-10 w-full h-full flex items-center justify-center bg-[#e2edf7] will-change-[clip-path]"
+          className="relative z-10 w-full h-full flex items-center justify-center bg-[#e2edf7] py-10 md:py-12 will-change-[clip-path]"
         >
           {/* Inner Content Container - Viewport Fitted, Balanced & Slightly More Spacious */}
           <div
-            ref={contentRef}
-            className="w-full max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6 flex flex-col justify-center h-full max-h-[890px]"
+            className="w-full max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center"
           >
             {/* Compact Section Header */}
             <div className="mb-6 lg:mb-7 text-center shrink-0">
@@ -240,7 +219,7 @@ export default function Models() {
                             {item.num}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
                               <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-tight">
                                 {item.name}
                               </h3>
@@ -282,8 +261,8 @@ export default function Models() {
                           {item.num}
                         </span>
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2">
-                            <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate">
+                          <div className="flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
+                            <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate max-w-full">
                               {item.name}
                             </h3>
                             <span className="text-[11px] tracking-wider uppercase font-semibold text-slate-400 shrink-0">
@@ -298,6 +277,29 @@ export default function Models() {
                     </div>
                   );
                 })}
+              </div>
+
+              {/* Mobile / Tablet Visual Preview (lg:hidden) */}
+              <div className="lg:hidden mt-1">
+                <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={engagementModels[activeIndex]?.image}
+                    alt={engagementModels[activeIndex]?.name || "Engagement model"}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-white">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                        {engagementModels[activeIndex]?.subtitle}
+                      </div>
+                      <div className="text-sm font-bold leading-tight">
+                        {engagementModels[activeIndex]?.name}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Right Column: 3D Isometric Illustration Wrapper */}
@@ -360,13 +362,22 @@ export default function Models() {
                       </clipPath>
                     </defs>
 
+                    {/* The full image fades in beneath the animated shapes without removing their mask. */}
+                    <image
+                      ref={fullImageRef}
+                      href={engagementModels[activeIndex]?.image}
+                      width="500"
+                      height="500"
+                      preserveAspectRatio="xMidYMid meet"
+                      opacity="0"
+                    />
                     <g ref={mainGroupRef} clipPath={`url(#${engagementModels[activeIndex]?.clipId || "clip-hexagons"})`}>
                       <image
                         ref={imageRef}
                         href={engagementModels[activeIndex]?.image}
                         width="500"
                         height="500"
-                        preserveAspectRatio="xMidYMid slice"
+                        preserveAspectRatio="xMidYMid meet"
                       />
                     </g>
                   </svg>
