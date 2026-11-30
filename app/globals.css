@@ -656,42 +656,56 @@ section {
 }
 
 .ey {
+   position: relative;
    display: inline-flex;
    align-items: center;
-   gap: 8px;
+   gap: 10px;
    width: fit-content;
-   padding: 7px 14px;
-   margin: 0 0 14px;
-   border: 1px solid rgba(0, 114, 188, .16);
-   border-radius: 999px;
-   background: rgba(232, 244, 253, .92);
-   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 4px 14px -6px rgba(0, 114, 188, .18);
-   color: #0065a6;
-   font-size: 11.5px;
-   font-weight: 700;
-   line-height: 1.4;
-   letter-spacing: .13em;
+   padding: 4px 0 8px;
+   margin: 0 0 12px;
+   border: none;
+   border-radius: 0;
+   background: transparent;
+   box-shadow: none;
+   color: #0068B5;
+   font-size: clamp(13px, 1.2vw, 15px);
+   font-weight: 800;
+   line-height: 1.25;
+   letter-spacing: .16em;
    text-transform: uppercase;
 }
 
 .ey::before {
    content: "";
-   width: 5px;
-   height: 5px;
-   flex: 0 0 5px;
-   border-radius: 50%;
-   background: var(--br);
+   width: 4px;
+   height: 1.1em;
+   flex: 0 0 4px;
+   border-radius: 999px;
+   transform: none;
+   background: linear-gradient(180deg, #38bdf8 0%, #0072bc 100%);
+   box-shadow: 0 0 10px rgba(0, 114, 188, .5);
+}
+
+.ey::after {
+   content: "";
+   position: absolute;
+   left: 14px;
+   right: 0;
+   bottom: 0;
+   height: 2px;
+   border-radius: 999px;
+   background: linear-gradient(90deg, #0072bc 0%, rgba(14, 165, 233, .35) 65%, transparent 100%);
 }
 
 h2 {
-   font-size: clamp(32px, 4.4vw, 50px);
-   line-height: 1.1;
-   letter-spacing: -1.3px;
-   font-weight: 800
+   font-size: clamp(26px, 2.8vw, 36px);
+   line-height: 1.18;
+   letter-spacing: -0.9px;
+   font-weight: 800;
 }
 
 h2 em {
-   font-size: 1.1em
+   font-size: 1.06em;
 }
 
 .sh p {

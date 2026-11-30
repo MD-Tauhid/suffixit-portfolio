@@ -216,11 +216,10 @@ export default function Models() {
           >
             {/* Compact Section Header */}
             <div className="mb-6 lg:mb-7 text-center shrink-0">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#0072bc]/15 bg-[#e8f4fd]/90 px-3.5 py-1.5 text-[11.5px] font-bold tracking-[0.13em] text-[#0068B5] uppercase mb-2.5">
-                <span className="size-1.5 rounded-full bg-[#0072bc]" aria-hidden="true" />
+              <span className="ey">
                 WHY WORK WITH SUFFIX IT
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[48px] leading-tight font-black text-slate-900 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-[36px] leading-tight font-extrabold text-slate-900 tracking-tight">
                 Four models, <span className="font-serif italic font-normal text-[#0068B5]">one</span> trusted partner
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto">

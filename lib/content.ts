@@ -37,12 +37,42 @@ export const mobileMenu: Link[] = [
 ];
 
 export const stats = [
-  { value: 2017, suffix: "", label: "Building Software Since" },
-  { value: 50, suffix: "+", label: "Skilled Engineers & Team" },
-  { value: 10, suffix: "+", label: "Ready-Made Products" },
-  { value: 50, suffix: "+", label: "Enterprise & Gov Clients" },
-  { value: 40, suffix: "+", label: "Satisfied Companies" },
-  { value: 99, suffix: "%", label: "Client Retention Rate" },
+  {
+    value: 2017,
+    suffix: "",
+    label: "Journey Since",
+    detail: "Enterprise software & ICT innovation",
+  },
+  {
+    value: 50,
+    suffix: "+",
+    label: "Software Engineers",
+    detail: "Dedicated full-stack & cloud team",
+  },
+  {
+    value: 500,
+    suffix: " sq ft",
+    label: "Office Space",
+    detail: "Collaborative tech workspace in Dhaka",
+  },
+  {
+    value: 10,
+    suffix: "+",
+    label: "Ready-Made Products",
+    detail: "ERP, HCM, FFMS & FinTech suites",
+  },
+  {
+    value: 100,
+    suffix: "+",
+    label: "Completed Projects",
+    detail: "Mission-critical web, mobile & cloud",
+  },
+  {
+    value: 50,
+    suffix: "+",
+    label: "Satisfied Clients",
+    detail: "Leading enterprises & gov bodies",
+  },
 ];
 
 export const whyPoints = [

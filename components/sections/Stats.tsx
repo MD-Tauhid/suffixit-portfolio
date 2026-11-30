@@ -1,21 +1,21 @@
 import { stats } from "@/lib/content";
 import {
   CalendarDays,
-  UsersRound,
-  Layers3,
+  Code2,
   Building2,
+  Layers3,
+  CheckCircle2,
   Handshake,
-  ShieldCheck,
 } from "lucide-react";
 import styles from "./Stats.module.css";
 
 const milestoneIcons = [
   CalendarDays,
-  UsersRound,
-  Layers3,
+  Code2,
   Building2,
+  Layers3,
+  CheckCircle2,
   Handshake,
-  ShieldCheck,
 ];
 const milestoneThemes = [
   {
@@ -102,6 +102,7 @@ export default function Stats() {
                   {stat.value}{stat.suffix}
                 </b>
                 <span className={styles.label}>{stat.label}</span>
+                <span className={styles.detail}>{stat.detail}</span>
               </div>
             );
           })}

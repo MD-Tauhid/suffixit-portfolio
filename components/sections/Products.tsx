@@ -642,7 +642,7 @@ export default function Products() {
                   OUR PRODUCTS
                 </span>
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-black tracking-tight text-[#17162a]">
+              <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-tight text-[#17162a]">
                 Ready-made software
               </h2>
             </div>

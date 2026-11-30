@@ -9,6 +9,7 @@ import {
   ShoppingBasket,
   Shirt,
   Zap,
+  Building2,
   ArrowUpRight,
 } from "lucide-react";
 import SectionHeader from "./SectionHeader";
@@ -55,6 +56,32 @@ const industryTiles: IndustryTile[] = [
     glow: "rgba(139, 92, 246, 0.36)",
   },
   {
+    id: "power",
+    title: "Power",
+    subtitle: "Connected monitoring",
+    href: "/services/industrial-energy-monitoring",
+    icon: <Zap size={26} strokeWidth={2} />,
+    from: "#ec4899",
+    to: "#8b5cf6",
+    tintBg: "#fdf2f8",
+    border: "rgba(236, 72, 153, 0.30)",
+    glowSoft: "rgba(236, 72, 153, 0.16)",
+    glow: "rgba(236, 72, 153, 0.36)",
+  },
+  {
+    id: "enterprise",
+    title: "Enterprise",
+    subtitle: "ERP, HCM & operations",
+    href: "/products/rupantar-erp",
+    icon: <Building2 size={26} strokeWidth={2} />,
+    from: "#3b82f6",
+    to: "#4f46e5",
+    tintBg: "#eff6ff",
+    border: "rgba(59, 130, 246, 0.30)",
+    glowSoft: "rgba(59, 130, 246, 0.16)",
+    glow: "rgba(59, 130, 246, 0.36)",
+  },
+  {
     id: "hospitality",
     title: "Hospitality",
     subtitle: "Guest operations",
@@ -92,19 +119,6 @@ const industryTiles: IndustryTile[] = [
     border: "rgba(16, 185, 129, 0.30)",
     glowSoft: "rgba(16, 185, 129, 0.16)",
     glow: "rgba(16, 185, 129, 0.36)",
-  },
-  {
-    id: "power",
-    title: "Power",
-    subtitle: "Connected monitoring",
-    href: "/services/industrial-energy-monitoring",
-    icon: <Zap size={26} strokeWidth={2} />,
-    from: "#ec4899",
-    to: "#8b5cf6",
-    tintBg: "#fdf2f8",
-    border: "rgba(236, 72, 153, 0.30)",
-    glowSoft: "rgba(236, 72, 153, 0.16)",
-    glow: "rgba(236, 72, 153, 0.36)",
   },
 ];
 
@@ -246,8 +260,8 @@ export default function IndustriesShowcase() {
           </SectionHeader>
         </div>
 
-        {/* Clean 6-tile grid matching white elevated tile style */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 max-w-7xl mx-auto">
+        {/* Clean 7-tile grid matching white elevated tile style */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5 xl:gap-4 max-w-7xl mx-auto">
           {industryTiles.map((item, idx) => (
             <IndustryCard key={item.id} item={item} index={idx} />
           ))}
