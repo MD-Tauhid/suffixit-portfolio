@@ -55,87 +55,91 @@ export default function ProductHero() {
 
       <div className={serviceContainer}>
         {/* Main 2-Column Split: Editorial Left, Interactive 3D Glass Stage Right */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10">
-          {/* Left Column: Headline, Description & CTAs */}
-          <div className="w-full lg:w-[54%] text-center lg:text-left">
-            {/* Top Eyebrow Tag */}
-            <div className="mb-6 flex w-fit items-center gap-2 rounded-full border border-[#0072bc]/[.15] bg-white/90 px-4 py-1.5 shadow-[0_2px_12px_rgba(0,114,188,0.06)] backdrop-blur-md mx-auto lg:mx-0">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--br)] opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-[var(--br)]" />
-              </span>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--br)]">
-                Suffix IT Software Suite
-              </span>
-              <span className="text-gray-300">|</span>
-              <span className="text-[11px] font-medium text-[#17162a]/70">
-                Awwwards-Grade Architecture
-              </span>
+        <div className="grid grid-cols-1 lg:flex lg:flex-row items-center justify-between gap-6 lg:gap-10">
+          {/* Left Column on Desktop; display:contents on mobile so Eyebrow+Headline -> Visual -> Description -> Chips -> CTAs */}
+          <div className="contents lg:block lg:w-[54%] text-center lg:text-left">
+            <div className="order-1 lg:order-none text-center lg:text-left">
+              {/* Top Eyebrow Tag */}
+              <div className="mb-4 sm:mb-6 flex w-fit items-center gap-2 rounded-full border border-[#0072bc]/[.15] bg-white/90 px-3.5 py-1.5 shadow-[0_2px_12px_rgba(0,114,188,0.06)] backdrop-blur-md mx-auto lg:mx-0">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--br)] opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-[var(--br)]" />
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--br)]">
+                  Suffix IT Software Suite
+                </span>
+                <span className="hidden sm:inline text-gray-300">|</span>
+                <span className="hidden sm:inline text-[11px] font-medium text-[#17162a]/70">
+                  Awwwards-Grade Architecture
+                </span>
+              </div>
+
+              {/* Hero Headline - Editorial Typography */}
+              <h1 className="text-[30px] sm:text-[clamp(34px,4.6vw,70px)] font-extrabold leading-[1.08] tracking-[-1.2px] sm:tracking-[-2px] text-[#17162a]">
+                Software products.
+                <br />
+                <span className="font-light italic text-[var(--br)]">
+                  Engineered for enterprise scale.
+                </span>
+              </h1>
             </div>
 
-            {/* Hero Headline - Editorial Typography */}
-            <h1 className="text-[clamp(34px,4.6vw,70px)] font-extrabold leading-[1.08] tracking-[-2px] text-[#17162a]">
-              Software products.
-              <br />
-              <span className="font-light italic text-[var(--br)]">
-                Engineered for enterprise scale.
-              </span>
-            </h1>
+            <div className="order-3 lg:order-none text-center lg:text-left">
+              <p className="mt-1 sm:mt-5 max-w-[580px] text-[13.5px] sm:text-[15px] leading-[1.7] sm:leading-[1.8] text-[#17162a]/75 md:text-[16px] mx-auto lg:mx-0">
+                Eliminate operational friction with production-tested business systems. From multi-warehouse
+                ERP accounting and real-time GPS field force tracking to statutory HR payroll and retail POS—ready
+                to deploy and customize.
+              </p>
 
-            <p className="mt-5 max-w-[580px] text-[15px] leading-[1.8] text-[#17162a]/75 md:text-[16px] mx-auto lg:mx-0">
-              Eliminate operational friction with production-tested business systems. From multi-warehouse
-              ERP accounting and real-time GPS field force tracking to statutory HR payroll and retail POS—ready
-              to deploy and customize.
-            </p>
+              {/* Floating Flagship Quick-Jump Chips */}
+              <div className="mt-5 sm:mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#17162a]/60">
+                  Flagship Platforms:
+                </span>
+                {flagshipChips.map((chip) => (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    onClick={() => scrollTo(chip.anchor)}
+                    className="group inline-flex items-center gap-2 rounded-full border border-[#0072bc]/15 bg-white px-3 py-1.5 text-xs font-semibold text-[#17162a]/80 shadow-sm transition-all duration-200 hover:border-[var(--br)] hover:bg-[var(--br)] hover:text-white"
+                  >
+                    <span>{chip.label}</span>
+                    <span className="hidden sm:inline text-[9px] opacity-60 group-hover:opacity-90">({chip.tag})</span>
+                  </button>
+                ))}
+              </div>
 
-            {/* Floating Flagship Quick-Jump Chips */}
-            <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#17162a]/60">
-                Flagship Platforms:
-              </span>
-              {flagshipChips.map((chip) => (
+              {/* Action CTAs */}
+              <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3">
                 <button
-                  key={chip.label}
                   type="button"
-                  onClick={() => scrollTo(chip.anchor)}
-                  className="group inline-flex items-center gap-2 rounded-full border border-[#0072bc]/15 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#17162a]/80 shadow-sm transition-all duration-200 hover:border-[var(--br)] hover:bg-[var(--br)] hover:text-white"
+                  onClick={() => scrollTo("#flagship-showcase")}
+                  className={`${serviceButton} justify-center`}
                 >
-                  <span>{chip.label}</span>
-                  <span className="text-[9px] opacity-60 group-hover:opacity-90">({chip.tag})</span>
+                  Explore Flagship Suite
+                  <ArrowDown size={17} className="transition-transform group-hover:translate-y-0.5" />
                 </button>
-              ))}
-            </div>
 
-            {/* Action CTAs */}
-            <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-              <button
-                type="button"
-                onClick={() => scrollTo("#flagship-showcase")}
-                className={serviceButton}
-              >
-                Explore Flagship Suite
-                <ArrowDown size={17} className="transition-transform group-hover:translate-y-0.5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollTo("#product-library")}
-                className="group inline-flex min-h-[52px] items-center gap-3 rounded-full border border-[#0072bc]/20 bg-white/80 px-6 py-3 text-[13px] font-semibold text-[#17162a] shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-[var(--br)] hover:bg-white"
-              >
-                <span>Browse All 12 Products</span>
-                <ArrowUpRight size={17} className="text-[var(--br)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTo("#product-library")}
+                  className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full border border-[#0072bc]/20 bg-white/80 px-6 py-3 text-[13px] font-semibold text-[#17162a] shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-[var(--br)] hover:bg-white"
+                >
+                  <span>Browse All 12 Products</span>
+                  <ArrowUpRight size={17} className="text-[var(--br)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: 3D Frosted Liquid Glass Product Suite Visual */}
-          <div className="w-full lg:w-[46%] flex items-center justify-center">
+          {/* Right Column on Desktop; 2nd on Mobile (right after Headline) */}
+          <div className="order-2 lg:order-none w-full lg:w-[46%] flex items-center justify-center">
             <ProductGlassStageVisual />
           </div>
         </div>
 
         {/* Highlights / Performance Credentials Bar */}
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 md:mt-16 md:gap-5">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 md:mt-16 md:gap-5">
           {highlights.map((item) => {
             const Icon = item.icon;
             return (

@@ -55,6 +55,9 @@ export default function AboutValues() {
             </Accordion.Header>
             <Accordion.Content className={styles.valueContent}>
               <div className={styles.valueBody}>
+                <div className="md:hidden relative aspect-[16/9] w-full overflow-hidden rounded-xl mb-3">
+                  <Image src={scenes[index].image} alt={scenes[index].line} fill sizes="100vw" className="object-cover" />
+                </div>
                 <p>{value.text}</p>
                 <span>{value.tag}</span>
               </div>

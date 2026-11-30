@@ -84,14 +84,14 @@ export default function HeroTypewriter({
       className={`inline align-baseline ${className}`}
       aria-label={words.join(", ")}
     >
-      <span className="bg-gradient-to-r from-[#0072bc] via-[#0284c7] to-[#38bdf8] bg-clip-text text-transparent">
+      <span className="bg-gradient-to-r from-[#004e89] via-[#0068B5] to-[#0284c7] bg-clip-text text-transparent [text-shadow:none]">
         {displayText}
       </span>
-      {/* Blinking Cyan Cursor */}
+      {/* Blinking Royal-Blue Cursor */}
       <motion.span
         animate={{ opacity: [1, 0, 1] }}
         transition={{ repeat: Infinity, duration: 0.82, ease: "linear" }}
-        className={`inline-block w-[3px] sm:w-[3.5px] lg:w-[4px] h-[0.82em] bg-gradient-to-b from-[#38bdf8] to-[#0072bc] ml-1.5 align-middle rounded-full shadow-[0_0_10px_rgba(56,189,248,0.9)] ${cursorClassName}`}
+        className={`inline-block w-[3px] sm:w-[3.5px] lg:w-[4px] h-[0.82em] bg-gradient-to-b from-[#0284c7] to-[#004e89] ml-1.5 align-middle rounded-full shadow-[0_0_8px_rgba(0,114,188,0.5)] ${cursorClassName}`}
         aria-hidden="true"
       />
     </span>

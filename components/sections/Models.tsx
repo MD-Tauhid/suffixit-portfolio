@@ -71,6 +71,7 @@ export default function Models() {
   const [activeIndex, setActiveIndex] = useState(1); // Default to '02 Custom Development'
   const trackRef = useRef<HTMLDivElement>(null);
   const portalRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const imageRef = useRef<SVGImageElement>(null);
   const fullImageRef = useRef<SVGImageElement>(null);
@@ -139,34 +140,60 @@ export default function Models() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: trackRef.current,
-          start: "top 60%",
-          once: true,
-          toggleActions: "play none none none",
+          start: "top 50%",
+          end: "top 10%",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
         },
       });
 
-      // Step 1: Expand portal outwards from exact center as it scrolls into display
-      tl.to(portalRef.current, {
-        clipPath: "circle(50% at 50% 50%)",
-        ease: "power1.out",
-        duration: 0.45,
-      })
-        // Complete the circular reveal; content stays at its natural size.
-        .to(
-          portalRef.current,
-          {
-            clipPath: "circle(150% at 50% 50%)",
-            ease: "power2.out",
-            duration: 0.55,
-          },
-          ">"
-        );
+      // Expand portal outwards smoothly as the section scrolls into view
+      tl.fromTo(
+        portalRef.current,
+        { clipPath: "circle(0% at 50% 50%)" },
+        {
+          clipPath: "circle(150% at 50% 50%)",
+          ease: "power2.out",
+          duration: 1,
+        }
+      );
     }, trackRef);
 
+    const refreshId = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 450);
+
     return () => {
+      clearTimeout(refreshId);
       if (masterTl.current) masterTl.current.kill();
       ctx.revert();
     };
+  }, []);
+
+  // Mobile scroll-position activation: whichever card enters the center band becomes active
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    if (!mq.matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number((entry.target as HTMLElement).dataset.modelIndex);
+            if (!Number.isNaN(idx)) {
+              setActiveIndex(idx);
+            }
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -35% 0px", threshold: 0.1 }
+    );
+
+    cardRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -189,10 +216,11 @@ export default function Models() {
           >
             {/* Compact Section Header */}
             <div className="mb-6 lg:mb-7 text-center shrink-0">
-              <span className="text-xs font-bold tracking-[0.16em] text-[#0068B5] uppercase mb-1.5 block">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#0072bc]/15 bg-[#e8f4fd]/90 px-3.5 py-1.5 text-[11.5px] font-bold tracking-[0.13em] text-[#0068B5] uppercase mb-2.5">
+                <span className="size-1.5 rounded-full bg-[#0072bc]" aria-hidden="true" />
                 WHY WORK WITH SUFFIX IT
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl leading-tight font-black text-slate-900 tracking-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-[48px] leading-tight font-black text-slate-900 tracking-tight">
                 Four models, <span className="font-serif italic font-normal text-[#0068B5]">one</span> trusted partner
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto">
@@ -211,6 +239,8 @@ export default function Models() {
                     return (
                       <div
                         key={item.num}
+                        ref={(el) => { cardRefs.current[index] = el; }}
+                        data-model-index={index}
                         onClick={() => handleItemClick(index)}
                         className="py-4 px-5 rounded-2xl bg-white border-l-4 border-l-[#0068B5] border border-slate-200/90 shadow-[0_10px_30px_rgba(0,104,181,0.08)] transition-all cursor-pointer"
                       >
@@ -244,6 +274,20 @@ export default function Models() {
                             )}
                           </div>
                         </div>
+
+                        {/* Inline Visual Preview inside Active Card on Mobile / Tablet */}
+                        <div className="lg:hidden mt-3.5 relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="h-full w-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
+                          <span className="absolute bottom-2.5 left-3 text-[10px] font-bold uppercase tracking-wider text-white bg-[#0068B5]/90 px-2.5 py-1 rounded-full">
+                            {item.subtitle}
+                          </span>
+                        </div>
                       </div>
                     );
                   }
@@ -252,6 +296,8 @@ export default function Models() {
                   return (
                     <div
                       key={item.num}
+                      ref={(el) => { cardRefs.current[index] = el; }}
+                      data-model-index={index}
                       onClick={() => handleItemClick(index)}
                       onMouseEnter={() => handleItemClick(index)}
                       className="py-3 sm:py-3.5 px-5 rounded-2xl bg-white/85 border border-slate-200/80 transition-all cursor-pointer hover:bg-white hover:border-[#0068B5]/40 hover:shadow-xs"
@@ -277,29 +323,6 @@ export default function Models() {
                     </div>
                   );
                 })}
-              </div>
-
-              {/* Mobile / Tablet Visual Preview (lg:hidden) */}
-              <div className="lg:hidden mt-1">
-                <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={engagementModels[activeIndex]?.image}
-                    alt={engagementModels[activeIndex]?.name || "Engagement model"}
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-white">
-                    <div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
-                        {engagementModels[activeIndex]?.subtitle}
-                      </div>
-                      <div className="text-sm font-bold leading-tight">
-                        {engagementModels[activeIndex]?.name}
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </div>
 
               {/* Right Column: 3D Isometric Illustration Wrapper */}

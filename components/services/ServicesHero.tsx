@@ -117,95 +117,98 @@ export default function ServicesHero() {
       </div>
 
       <div className={serviceContainer}>
-        <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 xl:gap-12">
+        <div className="grid items-center gap-5 sm:gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 xl:gap-12">
           {/* ────────────────────────────────────────────────────────
-              LEFT COLUMN: EXECUTIVE HEADLINE & ULTRA-CLEAN LUXURY HERO
+              LEFT COLUMN ON DESKTOP; display:contents on mobile so Headline -> 3D Visual -> Copy/CTAs
              ──────────────────────────────────────────────────────── */}
-          <div className="z-10">
-            {/* Top Eyebrow Badge with Pulsing Green Indicator */}
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#0072bc35] bg-white/80 px-3.5 py-1 shadow-xs backdrop-blur-md">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-600" />
-              </span>
-              <span className="text-[10.5px] font-extrabold tracking-wider uppercase text-[#0072bc]">
-                Enterprise Software &amp; IT Engineering Capabilities
-              </span>
-            </div>
-
-            {/* Cinematic Main Headline */}
-            <h1 className="text-[clamp(28px,3.4vw,46px)] font-black leading-[1.12] tracking-[-1.5px] text-[#05263d] md:tracking-[-2px]">
-              Enterprise Software &amp;{" "}
-              <span className="block text-[#062b43]">IT Engineering Services.</span>
-              <em className="mt-0.5 block font-serif font-normal italic text-transparent bg-clip-text bg-gradient-to-r from-[#0072bc] via-[#0284c7] to-[#059669]">
-                Built For Mission-Critical Scale.
-              </em>
-            </h1>
-
-            {/* Authoritative Lead Description */}
-            <p className="mt-3.5 max-w-[510px] text-[13.5px] sm:text-[14px] leading-[1.68] text-[#425d74]">
-              From custom enterprise web platforms and 60fps native mobile apps to zero-trust defensive cybersecurity, resilient cloud storage, and ERP business transformation—we engineer dependable software and IT infrastructure for Bangladesh&apos;s leading institutions and global enterprises.
-            </p>
-
-            {/* High-Converting Action CTAs */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href="#our-services"
-                className="group relative inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] px-6 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-[0_10px_24px_-4px_rgba(0,114,188,0.38)] transition-all duration-300 hover:from-[#005a96] hover:to-[#0072bc] hover:shadow-[0_14px_28px_-4px_rgba(0,114,188,0.48)] hover:-translate-y-0.5 cursor-pointer"
-              >
-                <span>Explore Practice Areas</span>
-                <span className="grid size-5 place-items-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-y-0.5">
-                  <ArrowDown size={12} />
+          <div className="contents lg:block lg:z-10">
+            <div className="order-1 lg:order-none z-10 text-center lg:text-left">
+              {/* Top Eyebrow Badge with Pulsing Green Indicator */}
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#0072bc35] bg-white/80 px-3.5 py-1 shadow-xs backdrop-blur-md">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-600" />
                 </span>
-              </a>
+                <span className="text-[10.5px] font-extrabold tracking-wider uppercase text-[#0072bc]">
+                  Enterprise Software &amp; IT Engineering Capabilities
+                </span>
+              </div>
 
-              <Link
-                href="/contact"
-                className="group inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#cbdce9] bg-white/95 px-5 py-2.5 text-xs sm:text-[13px] font-bold text-[#062b43] shadow-xs backdrop-blur-md transition-all duration-300 hover:border-[#0072bc] hover:bg-white hover:text-[#0072bc] hover:shadow-xs cursor-pointer"
-              >
-                <span>Book Technical Consultation</span>
-                <ArrowUpRight size={14} className="text-[#0072bc] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              {/* Cinematic Main Headline */}
+              <h1 className="text-[26px] sm:text-[clamp(28px,3.4vw,46px)] font-black leading-[1.12] tracking-[-1px] sm:tracking-[-1.5px] text-[#05263d] md:tracking-[-2px]">
+                Enterprise Software &amp;{" "}
+                <span className="block text-[#062b43]">IT Engineering Services.</span>
+                <em className="mt-0.5 block font-serif font-normal italic text-transparent bg-clip-text bg-gradient-to-r from-[#0072bc] via-[#0284c7] to-[#059669]">
+                  Built For Mission-Critical Scale.
+                </em>
+              </h1>
             </div>
 
-            {/* Enterprise Engineering Guarantees Trust Strip (Ultra-Clean Luxury Design) */}
-            <div className="mt-7 border-t border-[#dce8f5] pt-5">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[11.5px] sm:text-xs font-semibold text-[#486379]">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
-                  <span>100% Source Code &amp; IP Ownership</span>
-                </div>
-                <div className="hidden sm:block size-1 rounded-full bg-slate-300" />
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-[#0072bc] shrink-0" />
-                  <span>Sub-28ms p99 Latency Architecture</span>
-                </div>
-                <div className="hidden sm:block size-1 rounded-full bg-slate-300" />
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-purple-600 shrink-0" />
-                  <span>ISO 27001 Zero-Trust Governed</span>
-                </div>
-                <div className="hidden sm:block size-1 rounded-full bg-slate-300" />
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                  <span>99.98% High Availability SLA</span>
+            <div className="order-3 lg:order-none z-10 text-center lg:text-left">
+              {/* Authoritative Lead Description */}
+              <p className="mt-1 sm:mt-3.5 max-w-[510px] mx-auto lg:mx-0 text-[13px] sm:text-[14px] leading-[1.68] text-[#425d74]">
+                From custom enterprise web platforms and 60fps native mobile apps to zero-trust defensive cybersecurity, resilient cloud storage, and ERP business transformation—we engineer dependable software and IT infrastructure for Bangladesh&apos;s leading institutions and global enterprises.
+              </p>
+
+              {/* High-Converting Action CTAs */}
+              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3">
+                <a
+                  href="#our-services"
+                  className="group relative inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] px-6 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-[0_10px_24px_-4px_rgba(0,114,188,0.38)] transition-all duration-300 hover:from-[#005a96] hover:to-[#0072bc] hover:shadow-[0_14px_28px_-4px_rgba(0,114,188,0.48)] hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <span>Explore Practice Areas</span>
+                  <span className="grid size-5 place-items-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-y-0.5">
+                    <ArrowDown size={12} />
+                  </span>
+                </a>
+
+                <Link
+                  href="/contact"
+                  className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#cbdce9] bg-white/95 px-5 py-2.5 text-xs sm:text-[13px] font-bold text-[#062b43] shadow-xs backdrop-blur-md transition-all duration-300 hover:border-[#0072bc] hover:bg-white hover:text-[#0072bc] hover:shadow-xs cursor-pointer"
+                >
+                  <span>Book Technical Consultation</span>
+                  <ArrowUpRight size={14} className="text-[#0072bc] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </div>
+
+              {/* Enterprise Engineering Guarantees Trust Strip (Ultra-Clean Luxury Design) */}
+              <div className="mt-6 sm:mt-7 border-t border-[#dce8f5] pt-4 sm:pt-5">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-[11px] sm:text-xs font-semibold text-[#486379]">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
+                    <span>100% Source Code &amp; IP Ownership</span>
+                  </div>
+                  <div className="hidden sm:block size-1 rounded-full bg-slate-300" />
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 size={14} className="text-[#0072bc] shrink-0" />
+                    <span>Sub-28ms p99 Latency Architecture</span>
+                  </div>
+                  <div className="hidden sm:block size-1 rounded-full bg-slate-300" />
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 size={14} className="text-purple-600 shrink-0" />
+                    <span>ISO 27001 Zero-Trust Governed</span>
+                  </div>
+                  <div className="hidden sm:block size-1 rounded-full bg-slate-300" />
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                    <span>99.98% High Availability SLA</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* ────────────────────────────────────────────────────────
-              RIGHT COLUMN: 3D HOLOGRAPHIC OPERATIONS CONSOLE
-              With Multi-Plane Depth Floating HUD Cards
+              RIGHT COLUMN ON DESKTOP; 2nd on Mobile: 3D HOLOGRAPHIC OPERATIONS CONSOLE
              ──────────────────────────────────────────────────────── */}
-          <div className="relative flex items-center justify-center py-2 sm:py-4">
+          <div className="order-2 lg:order-none relative flex items-center justify-center py-1 sm:py-4">
             {/* Spinning Ambient HeroOrb in background with gentle parallax */}
             <div
               data-parallax-speed="0.4"
               className="parallax-item pointer-events-none absolute inset-0 -z-10 flex items-center justify-center opacity-80"
               aria-hidden="true"
             >
-              <div className="size-[320px] md:size-[360px]">
+              <div className="size-[240px] sm:size-[320px] md:size-[360px]">
                 <HeroOrb />
               </div>
             </div>
@@ -213,7 +216,7 @@ export default function ServicesHero() {
             {/* 3D Tech Orbit Ring Around 3D Glass Sculpture */}
             <div
               data-parallax-speed="0.6"
-              className="parallax-item pointer-events-none absolute size-[340px] sm:size-[390px] md:size-[430px] -z-10 rounded-full border border-[#0072bc]/15 border-dashed animate-[spin_120s_linear_infinite]"
+              className="parallax-item pointer-events-none absolute size-[260px] sm:size-[390px] md:size-[430px] -z-10 rounded-full border border-[#0072bc]/15 border-dashed animate-[spin_120s_linear_infinite]"
               aria-hidden="true"
             />
 
@@ -269,7 +272,7 @@ export default function ServicesHero() {
                 AUTONOMOUS 3D FLOATING GLASS SCULPTURE (MUSEMIND STYLE)
                ======================================================== */}
             <div
-              className="relative w-full max-w-[520px] h-[400px] sm:h-[440px] md:h-[480px] flex items-center justify-center"
+              className="relative w-full max-w-[520px] h-[270px] sm:h-[400px] md:h-[480px] flex items-center justify-center"
             >
               {/* 3D Stackable Glass Architecture (Pure Spline Physics Replica) */}
               <StackableGlassVisual />

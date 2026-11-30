@@ -109,93 +109,95 @@ export default function ServiceDetailHeroNagorik({
         {/* ─────────────────────────────────────────────────────────────
             2. TWO-COLUMN HERO GRID (Typography Left, Living Glass Bento Right)
             ───────────────────────────────────────────────────────────── */}
-        <div className="grid items-center gap-8 lg:grid-cols-[1.02fr_1.18fr] lg:gap-10">
-          {/* Left Column: Authoritative Service Typography & CTAs - Enters from Left on Desktop, Up on Mobile */}
+        <div className="grid items-center gap-5 sm:gap-8 lg:grid-cols-[1.02fr_1.18fr] lg:gap-10">
+          {/* Left Column on Desktop; display:contents on mobile so Title -> Bento Visual -> Subtitle/Tags/CTAs */}
           <motion.div
             initial={isMobile ? { opacity: 0, y: 20 } : { opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="contents lg:block"
           >
             {/* Monolithic Title clearly stating Service + Purpose */}
-            <h1 className="!m-0 text-[clamp(24px,3vw,40px)] font-black leading-[1.08] tracking-[-0.035em] text-[#0f172a]">
+            <h1 className="order-1 lg:order-none !m-0 text-[24px] sm:text-[clamp(24px,3vw,40px)] font-black leading-[1.1] tracking-[-0.035em] text-[#0f172a]">
               {displayTitle}
               <span className="block mt-1 bg-gradient-to-r from-[#0072bc] via-[#0284c7] to-[#38bdf8] bg-clip-text text-transparent">
                 {service.headline[0]} {service.headline[1]}
               </span>
             </h1>
 
-            {/* Authoritative Subtitle */}
-            <p className="mt-2 mb-3 max-w-[490px] text-xs sm:text-[13.5px] leading-relaxed text-[#334155] font-normal">
-              {service.summary} Engineered by senior specialists with guaranteed enterprise SLAs and 100% intellectual property ownership.
-            </p>
+            <div className="order-3 lg:order-none">
+              {/* Authoritative Subtitle */}
+              <p className="mt-1 sm:mt-2 mb-3 max-w-[490px] text-xs sm:text-[13.5px] leading-relaxed text-[#334155] font-normal">
+                {service.summary} Engineered by senior specialists with guaranteed enterprise SLAs and 100% intellectual property ownership.
+              </p>
 
-            {/* Tech Stack Tag Cloud */}
-            <div className="mb-4 flex flex-wrap gap-1.5 max-w-[490px]">
-              {(mediaConfig.techStack?.length
-                ? mediaConfig.techStack
-                : ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Docker", "AWS"]
-              ).map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shadow-2xs backdrop-blur-xs"
+              {/* Tech Stack Tag Cloud */}
+              <div className="mb-4 flex flex-wrap gap-1.5 max-w-[490px]">
+                {(mediaConfig.techStack?.length
+                  ? mediaConfig.techStack
+                  : ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Docker", "AWS"]
+                ).map((tech) => (
+                  <span
+                    key={tech}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shadow-2xs backdrop-blur-xs"
+                  >
+                    <span className="size-1 rounded-full bg-[#0072bc]" />
+                    <span>{tech}</span>
+                  </span>
+                ))}
+              </div>
+
+              {/* Dual Action Buttons (Zero Yellow - 100% Royal Blue Luxury) */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] hover:from-[#005a96] hover:to-[#0072bc] text-white px-5 py-2.5 text-xs sm:text-[13px] font-bold shadow-md shadow-[#0072bc]/25 hover:shadow-lg hover:shadow-[#0072bc]/35 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
                 >
-                  <span className="size-1 rounded-full bg-[#0072bc]" />
-                  <span>{tech}</span>
-                </span>
-              ))}
-            </div>
+                  <span>Request Project Proposal</span>
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </Link>
 
-            {/* Dual Action Buttons (Zero Yellow - 100% Royal Blue Luxury) */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] hover:from-[#005a96] hover:to-[#0072bc] text-white px-5 py-2.5 text-xs sm:text-[13px] font-bold shadow-md shadow-[#0072bc]/25 hover:shadow-lg hover:shadow-[#0072bc]/35 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
-              >
-                <span>Request Project Proposal</span>
-                <ArrowUpRight
-                  size={14}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-
-              <a
-                href="#tech"
-                className="group inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white text-slate-800 hover:text-[#0072bc] border border-slate-200/90 hover:border-[#0072bc]/30 px-5 py-2.5 text-xs sm:text-[13px] font-bold shadow-2xs hover:shadow-sm hover:-translate-y-0.5 backdrop-blur-md transition-all duration-300 cursor-pointer"
-              >
-                <Sparkles
-                  size={13}
-                  className="text-[#0072bc] transition-transform duration-300 group-hover:rotate-12"
-                />
-                <span>Explore Architecture</span>
-              </a>
-            </div>
-
-            {/* Key Trust Indicators Bar */}
-            <div className="mt-3.5 flex flex-wrap items-center gap-4 text-[11px] font-semibold text-slate-600 pt-2.5 border-t border-slate-200/70">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
-                <span>Senior Full-Stack Engineers</span>
+                <a
+                  href="#tech"
+                  className="group inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white text-slate-800 hover:text-[#0072bc] border border-slate-200/90 hover:border-[#0072bc]/30 px-5 py-2.5 text-xs sm:text-[13px] font-bold shadow-2xs hover:shadow-sm hover:-translate-y-0.5 backdrop-blur-md transition-all duration-300 cursor-pointer"
+                >
+                  <Sparkles
+                    size={13}
+                    className="text-[#0072bc] transition-transform duration-300 group-hover:rotate-12"
+                  />
+                  <span>Explore Architecture</span>
+                </a>
               </div>
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-[#0072bc] shrink-0" />
-                <span>Enterprise SLA</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                <span>100% Code IP Rights</span>
+
+              {/* Key Trust Indicators Bar */}
+              <div className="mt-3.5 flex flex-wrap items-center gap-4 text-[11px] font-semibold text-slate-600 pt-2.5 border-t border-slate-200/70">
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
+                  <span>Senior Full-Stack Engineers</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck size={13} className="text-[#0072bc] shrink-0" />
+                  <span>Enterprise SLA</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                  <span>100% Code IP Rights</span>
+                </div>
               </div>
             </div>
           </motion.div>
 
           {/* ─────────────────────────────────────────────────────────────
-              Right Column: CONCEPT 2 - THE LIVING GLASS BENTO CONTROL GRID
-              (4 Interconnected Live Bento Glass Widgets + Animated Spheres) - Enters from Right on Desktop, Up on Mobile
+              Right Column on Desktop; 2nd on Mobile: THE LIVING GLASS BENTO CONTROL GRID
               ───────────────────────────────────────────────────────────── */}
           <motion.div
             initial={isMobile ? { opacity: 0, y: 20, scale: 0.98 } : { opacity: 0, x: 60, scale: 0.95 }}
             animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            className="relative"
+            className="order-2 lg:order-none relative"
           >
             {/* ─── 3D Sphere 1: Top-Right Gradient Orb ─── */}
             <div

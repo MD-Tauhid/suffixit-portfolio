@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Layers,
   CheckCircle,
@@ -27,6 +27,30 @@ export default function ProductFeatureBento({
   modules: ProductModule[];
 }) {
   const [activeModule, setActiveModule] = useState(0);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    if (!mq.matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number((entry.target as HTMLElement).dataset.moduleIdx);
+            if (!Number.isNaN(idx)) setActiveModule(idx);
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -35% 0px", threshold: 0.1 }
+    );
+
+    cardRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="product-modules" className="relative !py-20 md:!py-28 bg-[#f8fbfe] scroll-mt-12">
@@ -58,28 +82,41 @@ export default function ProductFeatureBento({
           {modules.map((mod, idx) => {
             const Icon = moduleIcons[idx % moduleIcons.length];
             const isFeatured = idx === 0;
+            const isMobileActive = activeModule === idx;
 
             return (
               <div
                 key={mod.title}
+                ref={(el) => { cardRefs.current[idx] = el; }}
+                data-module-idx={idx}
                 onMouseEnter={() => setActiveModule(idx)}
-                className={`group relative flex flex-col justify-between rounded-[24px] border border-slate-200/80 bg-white p-7 sm:p-8 transition-all duration-300 hover:border-[#0072bc]/40 hover:shadow-xl hover:-translate-y-1 ${
+                className={`group relative flex flex-col justify-between rounded-[24px] border bg-white p-7 sm:p-8 transition-all duration-300 hover:border-[#0072bc]/40 hover:shadow-xl hover:-translate-y-1 ${
+                  isMobileActive
+                    ? "max-md:border-[#0072bc]/50 max-md:shadow-lg max-md:shadow-sky-100/80"
+                    : "border-slate-200/80"
+                } ${
                   isFeatured ? "md:col-span-2 lg:col-span-2 bg-gradient-to-br from-white via-sky-50/20 to-blue-50/30" : ""
                 }`}
               >
                 <div>
                   {/* Top Header with Icon & Index */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className="flex size-12 items-center justify-center rounded-2xl bg-sky-100/70 text-[#0072bc] shadow-xs group-hover:bg-[#0072bc] group-hover:text-white transition-colors duration-300">
+                    <div className={`flex size-12 items-center justify-center rounded-2xl shadow-xs transition-colors duration-300 group-hover:bg-[#0072bc] group-hover:text-white ${
+                      isMobileActive ? "max-md:bg-[#0072bc] max-md:text-white bg-sky-100/70 text-[#0072bc]" : "bg-sky-100/70 text-[#0072bc]"
+                    }`}>
                       <Icon size={22} strokeWidth={2} />
                     </div>
-                    <span className="text-xs font-extrabold text-slate-300 group-hover:text-[#0072bc] transition-colors">
+                    <span className={`text-xs font-extrabold transition-colors group-hover:text-[#0072bc] ${
+                      isMobileActive ? "max-md:text-[#0072bc] text-slate-300" : "text-slate-300"
+                    }`}>
                       0{idx + 1}
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#062033] tracking-tight group-hover:text-[#0072bc] transition-colors">
+                  <h3 className={`text-xl sm:text-2xl font-bold tracking-tight transition-colors group-hover:text-[#0072bc] ${
+                    isMobileActive ? "max-md:text-[#0072bc] text-[#062033]" : "text-[#062033]"
+                  }`}>
                     {mod.title}
                   </h3>
 

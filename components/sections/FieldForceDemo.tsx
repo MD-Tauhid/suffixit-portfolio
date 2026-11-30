@@ -55,9 +55,9 @@ export default function FieldForceDemo() {
   return (
     <div>
       {/* Core Products Capsule Switcher */}
-      <div className="mb-5 md:mb-6 flex justify-center">
+      <div className="mb-6 md:mb-7 flex justify-center">
         <div
-          className="inline-flex flex-wrap justify-center items-center gap-1.5 rounded-2xl sm:rounded-full border border-[#0072bc]/15 bg-gradient-to-b from-white to-[#f4f9ff] p-1.5 shadow-[0_10px_32px_-8px_rgba(0,114,188,0.16),0_2px_8px_rgba(15,23,42,0.04)] backdrop-blur-md"
+          className="inline-flex flex-wrap justify-center items-center gap-1.5 rounded-2xl sm:rounded-full border-[1.5px] border-[#0072bc]/25 bg-gradient-to-b from-[#eaf3fc] to-[#f4f9ff] p-1.5 shadow-[0_12px_32px_-8px_rgba(0,114,188,0.22),0_0_0_4px_rgba(0,114,188,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md"
           role="tablist"
           aria-label="Core Products"
         >
@@ -70,26 +70,26 @@ export default function FieldForceDemo() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleProductSelect(idx)}
-                className={`group relative inline-flex items-center gap-2 rounded-xl sm:rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-[13px] font-semibold transition-all duration-200 cursor-pointer ${
+                className={`group relative inline-flex items-center gap-2 rounded-xl sm:rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-[13px] font-bold transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? "text-white"
-                    : "text-slate-700 hover:text-[#0072bc] hover:bg-[#0072bc]/[0.05]"
+                    : "text-[#1e3a5f] bg-white/75 border border-[#0072bc]/10 hover:text-[#005a96] hover:bg-white hover:border-[#0072bc]/30 hover:shadow-[0_4px_12px_-4px_rgba(0,114,188,0.18)]"
                 }`}
               >
                 {isSelected && (
                   <motion.span
                     layoutId="coreProductActivePill"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl sm:rounded-full bg-gradient-to-r from-[#0072bc] via-[#0284c7] to-[#0ea5e9] shadow-[0_6px_18px_-4px_rgba(0,114,188,0.5)] ring-1 ring-inset ring-white/25"
+                    className="absolute inset-0 rounded-xl sm:rounded-full bg-gradient-to-r from-[#004e89] via-[#0072bc] to-[#0284c7] shadow-[0_8px_22px_-4px_rgba(0,114,188,0.55),0_2px_6px_rgba(0,78,137,0.28)] ring-1 ring-inset ring-white/35"
                     aria-hidden="true"
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-2">
                   <span
-                    className={`transition-colors duration-200 ${
+                    className={`inline-flex items-center justify-center w-6 h-6 rounded-full transition-colors duration-200 ${
                       isSelected
-                        ? "text-white"
-                        : "text-[#0072bc]/75 group-hover:text-[#0072bc]"
+                        ? "bg-white/25 text-white"
+                        : "bg-[#0072bc]/12 text-[#0072bc] group-hover:bg-[#0072bc]/18"
                     }`}
                   >
                     {productIcons[prod.id]}
@@ -103,7 +103,7 @@ export default function FieldForceDemo() {
       </div>
 
       <div className="ffl" ref={root}>
-        <div className="rv-left">
+        <div>
           <div className="tabs" id="tabs" style={{ marginTop: 0 }}>
             {featureTabs.map(([title, text], i) => (
               <button
@@ -153,7 +153,7 @@ export default function FieldForceDemo() {
           </div>
 
           <div
-            className={`fxs rv-right ${
+            className={`fxs ${
               mobileView === "web" ? "mobile-show-web" : "mobile-show-phone"
             }`}
             aria-hidden="true"

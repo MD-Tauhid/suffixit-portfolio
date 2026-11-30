@@ -115,7 +115,7 @@ export default function CareerPage() {
     <ServiceShell>
       {/* 1. Hero Section */}
       <section
-        className="relative overflow-hidden border-b border-[#0072bc]/10 !pt-20 !pb-16 md:!pt-24 md:!pb-20"
+        className="relative overflow-hidden border-b border-[#0072bc]/10 !pt-16 !pb-10 md:!pt-24 md:!pb-20"
         style={{ backgroundColor: servicePalette.blue }}
       >
         <div
@@ -129,14 +129,14 @@ export default function CareerPage() {
 
         <div className={serviceContainer}>
           <div className="mx-auto max-w-[850px] text-center" data-service-stagger>
-            <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#0072bc]/15 bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur-md">
+            <div className="mx-auto mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-[#0072bc]/15 bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur-md">
               <span className="size-2 rounded-full bg-[var(--br)] animate-pulse" />
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--br)]">
                 Careers at Suffix IT
               </span>
             </div>
 
-            <h1 className="text-[clamp(36px,5.5vw,72px)] font-extrabold leading-[1.08] tracking-[-2px] text-[#062b43]">
+            <h1 className="text-[32px] sm:text-[clamp(36px,5.5vw,72px)] font-extrabold leading-[1.08] tracking-[-1.2px] sm:tracking-[-2px] text-[#062b43]">
               Build software.
               <br />
               Solve real problems.
@@ -146,19 +146,19 @@ export default function CareerPage() {
               </em>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-[620px] text-[15px] leading-[1.85] text-[#17162a]/75 md:text-base">
+            <p className="mx-auto mt-4 sm:mt-6 max-w-[620px] text-[13.5px] sm:text-[15px] leading-[1.75] sm:leading-[1.85] text-[#17162a]/75 md:text-base">
               Put your technical craft, curiosity, and product mindset to work on mission-critical business
               applications, high-impact IoT hardware, and digital infrastructure across Bangladesh and beyond.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a href="#openings" className={serviceButton}>
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+              <a href="#openings" className={`${serviceButton} justify-center`}>
                 <span>Explore Open Positions</span>
                 <ArrowRight size={17} />
               </a>
               <a
                 href={`mailto:${site.email}?subject=General%20Career%20Application`}
-                className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-[#0072bc]/20 bg-white px-6 py-3 text-[13px] font-semibold text-[#062b43] transition-all hover:border-[var(--br)] hover:text-[var(--br)]"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#0072bc]/20 bg-white px-6 py-3 text-[13px] font-semibold text-[#062b43] transition-all hover:border-[var(--br)] hover:text-[var(--br)]"
               >
                 <Mail size={16} />
                 <span>Send Open CV</span>

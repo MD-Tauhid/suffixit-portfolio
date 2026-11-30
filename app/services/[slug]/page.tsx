@@ -12,7 +12,7 @@ import ServiceDetailWhyChooseNagorik from "@/components/services/detail/ServiceD
 import ServiceDetailTestimonialsNagorik from "@/components/services/detail/ServiceDetailTestimonialsNagorik";
 import ServiceDetailValueBentoNagorik from "@/components/services/detail/ServiceDetailValueBentoNagorik";
 import Tech from "@/components/sections/Tech";
-import ServiceDetailEngagementNagorik from "@/components/services/detail/ServiceDetailEngagementNagorik";
+// import ServiceDetailEngagementNagorik from "@/components/services/detail/ServiceDetailEngagementNagorik";
 import ServiceDetailFAQNagorik from "@/components/services/detail/ServiceDetailFAQNagorik";
 import ServiceDetailLeadFormNagorik from "@/components/services/detail/ServiceDetailLeadFormNagorik";
 import ServiceDetailRelatedNagorik from "@/components/services/detail/ServiceDetailRelatedNagorik";
@@ -80,8 +80,8 @@ export default async function ServiceDetailPage({
       {/* 7. TECH WE USE: Modern stack dual marquee with colored tech logos (from Homepage) */}
       <Tech />
 
-      {/* 8. 4 FLEXIBLE ENGAGEMENT MODELS: Dedicated Pod, Staff Augmentation, Turnkey, SLA Retainer */}
-      <ServiceDetailEngagementNagorik />
+      {/* 8. 4 FLEXIBLE ENGAGEMENT MODELS: Commented out to keep service detail pages focused */}
+      {/* <ServiceDetailEngagementNagorik /> */}
 
       {/* 9. FREQUENTLY ASKED QUESTIONS: Advisor profile on left + expandable FAQ accordion on right */}
       <ServiceDetailFAQNagorik service={service} />

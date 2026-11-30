@@ -57,19 +57,19 @@ export default function AboutPage() {
 
               {/* Clean, Elegant 3D Liquid Glass S-Logo Visual Stage (Enlarged with Gentle Floating Motion) */}
               <div
-                className="relative w-full sm:w-[380px] md:w-[420px] lg:w-[450px] xl:w-[480px] h-[310px] sm:h-[350px] md:h-[390px] xl:h-[420px] flex items-center justify-center mx-auto lg:mx-0 shrink-0 select-none animate-float-gentle"
+                className="relative w-full sm:w-[380px] md:w-[420px] lg:w-[450px] xl:w-[480px] h-[240px] sm:h-[350px] md:h-[390px] xl:h-[420px] flex items-center justify-center mx-auto lg:mx-0 shrink-0 select-none animate-float-gentle"
                 data-about-intro
               >
                 {/* Luminous Ambient Glow Aura */}
                 <div
-                  className="pointer-events-none absolute size-[340px] sm:size-[380px] md:size-[410px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.36)_0%,rgba(0,114,188,0.24)_45%,transparent_70%)] blur-3xl opacity-90 transition-all duration-700"
+                  className="pointer-events-none absolute size-[240px] sm:size-[380px] md:size-[410px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.36)_0%,rgba(0,114,188,0.24)_45%,transparent_70%)] blur-3xl opacity-90 transition-all duration-700"
                   aria-hidden="true"
                 />
 
                 {/* Subtle Orbital Tech Ring */}
                 <div
                   data-about-orbit
-                  className="pointer-events-none absolute size-[340px] sm:size-[380px] md:size-[410px] rounded-full border border-[#0072bc]/25 border-dashed animate-[spin_100s_linear_infinite]"
+                  className="pointer-events-none absolute size-[240px] sm:size-[380px] md:size-[410px] rounded-full border border-[#0072bc]/25 border-dashed animate-[spin_100s_linear_infinite]"
                   aria-hidden="true"
                 />
 
@@ -165,7 +165,7 @@ export default function AboutPage() {
 
         {/* <section id="people" className={styles.people} aria-labelledby="people-title"><div className={styles.container}><div className={styles.peopleHeading} data-about-reveal="heading"><div><span className={styles.eyebrow}>Our people</span><h2 className={styles.heading} id="people-title">Different expertise.<br /><em>One team behind you.</em></h2></div><p>Our solutions draw on expertise across software development, digital commerce, mobile applications, infrastructure and connected technology.</p></div><div className={styles.peopleGrid} data-about-stagger>{practices.map((practice) => <article key={practice.title} className={styles.personCard}><div className={styles.portrait}><Image src={practice.image} alt={`Placeholder portrait for ${practice.name}; not an employee photograph`} fill sizes="(max-width: 760px) 45vw, 30vw" /><span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[40%] bg-gradient-to-t from-black/95 via-black/60 to-transparent" /><div className={styles.portraitCaption}><h3>{practice.name || "Employee name"}</h3></div></div><div className="mt-3 text-[13px] font-semibold leading-[1.4] text-[#102a3b] md:mt-4 md:text-[17px]">{practice.title}</div><p>{practice.description}</p></article>)}</div><div className={styles.teamFoot}><p>Employee names and photographs are placeholders until team details are provided.</p><Link href="/#services" className={styles.textLink}>Explore our expertise <ArrowUpRight size={17} /></Link></div></div></section> */}
 
-        <section id="careers" className={styles.careers} aria-labelledby="careers-title"><div className={`${styles.container} ${styles.careerGrid}`}><div className={styles.careerVisual}><Photo src={about.images.culture} label="Your next chapter could start here." /><div className={styles.careerSeal} data-about-seal aria-hidden="true"><span>Learn together.</span><MoveUpRight /><span>Build together.</span></div></div><div className={styles.careerCopy} data-about-reveal="heading"><span className={styles.eyebrow}>Careers at Suffix IT</span><h2 className={styles.heading} id="careers-title">Build software.<br />Solve real problems.<br /><em>Grow with us.</em></h2><p>Put your technical skills and curiosity to work on business applications, digital experiences and ICT solutions. Explore career opportunities with Suffix IT.</p><a href="https://www.suffixit.com/career" className={styles.primaryLink} target="_blank" rel="noopener noreferrer">View career opportunities <span><ArrowUpRight size={20} /></span></a><a href={`mailto:${site.email}?subject=Career%20enquiry`} className={styles.careerEmail}>Send a career enquiry <ArrowUpRight size={15} /></a></div></div></section>
+        <section id="careers" className={styles.careers} aria-labelledby="careers-title"><div className={`${styles.container} ${styles.careerGrid}`}><div className={styles.careerVisual}><Photo src={about.images.culture} label="Your next chapter could start here." /><div className={styles.careerSeal} data-about-seal aria-hidden="true"><span>Learn together.</span><MoveUpRight /><span>Build together.</span></div></div><div className={styles.careerCopy} data-about-reveal="heading"><span className={styles.eyebrow}>Careers at Suffix IT</span><h2 className={styles.heading} id="careers-title">Build software.<br />Solve real problems.<br /><em>Grow with us.</em></h2><p>Put your technical skills and curiosity to work on business applications, digital experiences and ICT solutions. Explore career opportunities with Suffix IT.</p><Link href="/career" className={styles.primaryLink}>View career opportunities <span><ArrowUpRight size={20} /></span></Link><a href={`mailto:${site.email}?subject=Career%20enquiry`} className={styles.careerEmail}>Send a career enquiry <ArrowUpRight size={15} /></a></div></div></section>
 
         <AboutProjectBanner />
       </main>

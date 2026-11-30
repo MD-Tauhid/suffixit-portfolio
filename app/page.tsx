@@ -7,7 +7,8 @@ import Hero, { VideoHero, SpatialHero, EditorialHero } from "@/components/sectio
 import Stats from "@/components/sections/Stats";
 import Clients from "@/components/sections/Clients";
 import Products from "@/components/sections/Products";
-import Industries from "@/components/sections/Industries";
+// import Industries from "@/components/sections/Industries";
+import IndustriesShowcase from "@/components/sections/IndustriesShowcase";
 import Services from "@/components/sections/Services";
 import FieldForce from "@/components/sections/FieldForce";
 import Process from "@/components/sections/Process";
@@ -17,7 +18,7 @@ import Tech from "@/components/sections/Tech";
 // import Testimonials3DSection from "@/components/ui/3d-testimonials";
 import { StaggerTestimonialsSection } from "@/components/ui/stagger-testimonials";
 // import ConnectedStoriesSection from "@/components/sections/ConnectedStories";
-import Contact from "@/components/sections/Contact";
+// import Contact from "@/components/sections/Contact";
 
 export default function HomePage() {
   return (
@@ -45,8 +46,9 @@ export default function HomePage() {
         {/* 5. Field Force Section */}
         <FieldForce />
 
-        {/* The six industries from the website brief. */}
-        <Industries />
+        {/* The six industries from the website brief - previous expanding cards commented out */}
+        {/* <Industries /> */}
+        <IndustriesShowcase />
 
         {/* 6. How We Work Section */}
         <Process />
@@ -65,11 +67,11 @@ export default function HomePage() {
         {/* 10. Stagger Testimonials Interactive Carousel Section */}
         <StaggerTestimonialsSection />
 
-        {/* 11. Contact Section */}
-        <Contact />
+        {/* 11. Contact Section moved to /contact page per meeting notes */}
+        {/* <Contact /> */}
       </main>
       <Footer />
-      <a className="btn p fab" href="/contact">Get Free Consultancy</a>
+      <a className="btn p fab" href="/contact">Book A Demo</a>
       <PageEffects />
       <JsonLd />
     </>

@@ -290,7 +290,7 @@ export default function Contact() {
               {/* Action Buttons */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
-                  className="group relative inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+                  className="btn-demo-reflect group relative inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
                     background:
                       "linear-gradient(135deg, #0068B5 0%, #0284c7 100%)",
@@ -298,7 +298,7 @@ export default function Contact() {
                   }}
                   href={`mailto:${site.email}?subject=Project%20Consultation%20Request%20—%20Suffix%20IT`}
                 >
-                  <span>Get Free Consultancy</span>
+                  <span>Book A Demo</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
 

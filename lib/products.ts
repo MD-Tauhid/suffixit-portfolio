@@ -113,7 +113,7 @@ export const productDetails: Product[] = [
     category: "Communication",
     kind: "cloud",
     tone: "sky",
-    image: "/assets/products/card-interconnect-billing.jpg",
+    image: "/assets/products/product-icx-billing-light.jpg",
     badge: "CDR Rating Engine",
     version: "v3.5 High-Load",
     highlightMetric: { label: "Processing Speed", value: "10M CDR/hr" },

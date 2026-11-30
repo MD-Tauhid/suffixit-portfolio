@@ -37,10 +37,12 @@ export const mobileMenu: Link[] = [
 ];
 
 export const stats = [
-  { value: 2017, suffix: "", label: "Building software since" },
-  { value: 50, suffix: "+", label: "Professionals on the team" },
-  { value: 10, suffix: "+", label: "Ready-made products" },
-  { value: 20, suffix: "+", label: "Notable clients" },
+  { value: 2017, suffix: "", label: "Building Software Since" },
+  { value: 50, suffix: "+", label: "Skilled Engineers & Team" },
+  { value: 10, suffix: "+", label: "Ready-Made Products" },
+  { value: 50, suffix: "+", label: "Enterprise & Gov Clients" },
+  { value: 40, suffix: "+", label: "Satisfied Companies" },
+  { value: 99, suffix: "%", label: "Client Retention Rate" },
 ];
 
 export const whyPoints = [

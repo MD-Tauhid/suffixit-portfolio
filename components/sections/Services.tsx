@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import SectionHeader from "./SectionHeader";
 import Icon from "@/components/ui/Icon";
 
@@ -93,6 +96,33 @@ const services = [
 ];
 
 export default function Services() {
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [activeMobileIndex, setActiveMobileIndex] = useState(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    if (!mq.matches || !carouselRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number((entry.target as HTMLElement).dataset.serviceIdx);
+            if (!Number.isNaN(idx)) setActiveMobileIndex(idx);
+          }
+        });
+      },
+      { root: carouselRef.current, threshold: 0.65 }
+    );
+
+    cardRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="services" className="service-glass-section py-10 sm:py-12 relative bg-[#f8fbfe] overflow-hidden scroll-mt-20" aria-label="Our services">
       {/* Ambient soft background glow */}
@@ -114,20 +144,27 @@ export default function Services() {
             Mobile: Smooth Horizontal Snap Carousel | Desktop: 2/4-Col Grid
            ======================================================== */}
         <div
+          ref={carouselRef}
           className="mx-auto flex max-w-7xl overflow-x-auto snap-x snap-mandatory gap-6 py-6 px-4 no-scrollbar md:mx-auto md:px-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:justify-items-center md:py-8 rv-stagger"
           style={{
             rowGap: "clamp(28px, 3vw, 40px)",
             columnGap: "clamp(24px, 2.5vw, 36px)",
           }}
         >
-          {services.map((item, index) => (
+          {services.map((item, index) => {
+            const isMobileFocused = index === activeMobileIndex;
+            return (
             <div
               key={item.title}
+              ref={(el) => { cardRefs.current[index] = el; }}
+              data-service-idx={index}
               className={`group relative w-[80vw] max-w-[295px] shrink-0 snap-center md:w-full md:max-w-none md:shrink min-h-[280px] md:min-h-[330px] transition-all duration-500 rv-up stagger-${(index % 4) + 1}`}
             >
               {/* Skewed gradient panel 1 */}
               <span
-                className="block absolute top-0 left-[35px] w-1/2 h-full rounded-2xl transform skew-x-[15deg] transition-all duration-500 group-hover:skew-x-0 group-hover:left-[15px] group-hover:w-[calc(100%-30px)] pointer-events-none"
+                className={`block absolute top-0 left-[35px] w-1/2 h-full rounded-2xl transform skew-x-[15deg] transition-all duration-500 group-hover:skew-x-0 group-hover:left-[15px] group-hover:w-[calc(100%-30px)] pointer-events-none ${
+                  isMobileFocused ? "max-md:skew-x-0 max-md:left-[15px] max-md:w-[calc(100%-30px)]" : ""
+                }`}
                 style={{
                   background: `linear-gradient(315deg, ${item.gradientFrom}, ${item.gradientTo})`,
                 }}
@@ -135,7 +172,9 @@ export default function Services() {
 
               {/* Skewed gradient panel 2 */}
               <span
-                className="block absolute top-0 left-[35px] w-1/2 h-full rounded-2xl transform skew-x-[15deg] blur-[28px] opacity-40 transition-all duration-500 group-hover:skew-x-0 group-hover:left-[15px] group-hover:w-[calc(100%-30px)] group-hover:opacity-70 pointer-events-none"
+                className={`block absolute top-0 left-[35px] w-1/2 h-full rounded-2xl transform skew-x-[15deg] blur-[28px] opacity-40 transition-all duration-500 group-hover:skew-x-0 group-hover:left-[15px] group-hover:w-[calc(100%-30px)] group-hover:opacity-70 pointer-events-none ${
+                  isMobileFocused ? "max-md:skew-x-0 max-md:left-[15px] max-md:w-[calc(100%-30px)] max-md:opacity-70" : ""
+                }`}
                 style={{
                   background: `linear-gradient(315deg, ${item.gradientFrom}, ${item.gradientTo})`,
                 }}
@@ -148,7 +187,9 @@ export default function Services() {
               </span>
 
               {/* Frosted Glass Content Card (Light Luxury) */}
-              <div className="relative z-20 h-full p-5 sm:p-6 md:p-7 bg-white/90 backdrop-blur-[16px] border border-white/80 rounded-2xl text-[#17162a] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] flex flex-col justify-between transition-all duration-500 group-hover:translate-x-[-10px] group-hover:-translate-y-2 group-focus-within:-translate-y-2 group-hover:border-white group-hover:bg-white/95 group-hover:shadow-[0_22px_45px_-10px_rgba(0,0,0,0.12)]">
+              <div className={`relative z-20 h-full p-5 sm:p-6 md:p-7 bg-white/90 backdrop-blur-[16px] border border-white/80 rounded-2xl text-[#17162a] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] flex flex-col justify-between transition-all duration-500 group-hover:translate-x-[-10px] group-hover:-translate-y-2 group-focus-within:-translate-y-2 group-hover:border-white group-hover:bg-white/95 group-hover:shadow-[0_22px_45px_-10px_rgba(0,0,0,0.12)] ${
+                isMobileFocused ? "max-md:-translate-y-1.5 max-md:bg-white/95 max-md:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.12)]" : ""
+              }`}>
                 <div>
                   {/* Top: Icon + Tags */}
                   <div className="flex items-center justify-between gap-2 mb-5">
@@ -194,7 +235,8 @@ export default function Services() {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -208,7 +208,7 @@ export default function ProductDetailHeroNagorik({
             {product.name}
           </h1>
 
-          <p className="mt-1.5 max-w-4xl text-xs sm:text-sm md:text-[15px] leading-normal text-[#475569] font-normal truncate">
+          <p className="mt-1.5 max-w-4xl text-xs sm:text-sm md:text-[15px] leading-normal text-[#475569] font-normal line-clamp-2 md:truncate">
             {taglineInfo.sub}
           </p>
         </div>
@@ -232,7 +232,7 @@ export default function ProductDetailHeroNagorik({
             }}
           >
             {/* ─── LEFT: BIG CINEMATIC IMAGE STAGE WITH PARALLAX ─── */}
-            <div className="relative isolate h-[340px] sm:h-[390px] md:h-[440px] lg:h-[475px] xl:h-[505px] overflow-hidden bg-slate-900 group">
+            <div className="relative isolate h-[250px] sm:h-[390px] md:h-[440px] lg:h-[475px] xl:h-[505px] overflow-hidden bg-slate-900 group">
               {/* Grand Panoramic 3D Image with Smooth Scroll & Mouse Parallax */}
               <div
                 className="absolute inset-0 size-full transition-transform duration-150 ease-out will-change-transform"
@@ -287,7 +287,7 @@ export default function ProductDetailHeroNagorik({
               {/* Bottom Right Floating Action Pill */}
               <Link
                 href="/contact"
-                className="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/95 hover:bg-white text-slate-900 hover:text-[#0072bc] border border-white/60 px-4 py-1.5 text-[11px] font-bold shadow-xl backdrop-blur-md transition-all duration-300 hover:scale-105 cursor-pointer"
+                className="hidden sm:inline-flex absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-20 items-center gap-1.5 rounded-full bg-white/95 hover:bg-white text-slate-900 hover:text-[#0072bc] border border-white/60 px-4 py-1.5 text-[11px] font-bold shadow-xl backdrop-blur-md transition-all duration-300 hover:scale-105 cursor-pointer"
               >
                 <span>Live Walkthrough</span>
                 <ArrowUpRight size={13} />

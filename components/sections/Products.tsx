@@ -19,12 +19,23 @@ type FilterCategory = (typeof productTabs)[number]["id"];
 
 const productTones: Record<FilterCategory, string> = {
   enterprise: "#0072bc",
-  telecom: "#0891b2",
-  sales: "#059669",
-  iot: "#7c3aed",
-  digital: "#d97706",
-  ai: "#6366f1",
+  telecom: "#0068B5",
+  sales: "#0284c7",
+  iot: "#005a96",
+  digital: "#0072bc",
+  ai: "#004e89",
 };
+
+// Color shades derived directly from Services.tsx cards
+const serviceCardShades = [
+  { from: "#0284c7", to: "#0072bc", bg: "linear-gradient(145deg, #ffffff 0%, #f0f8ff 55%, #e2f1fd 100%)", border: "rgba(2, 132, 199, 0.24)" },
+  { from: "#8b5cf6", to: "#6366f1", bg: "linear-gradient(145deg, #ffffff 0%, #f5f3ff 55%, #ebe7ff 100%)", border: "rgba(139, 92, 246, 0.24)" },
+  { from: "#f59e0b", to: "#ea580c", bg: "linear-gradient(145deg, #ffffff 0%, #fff8eb 55%, #ffedd5 100%)", border: "rgba(245, 158, 11, 0.26)" },
+  { from: "#06b6d4", to: "#0284c7", bg: "linear-gradient(145deg, #ffffff 0%, #ecfeff 55%, #dff7fc 100%)", border: "rgba(6, 182, 212, 0.24)" },
+  { from: "#10b981", to: "#059669", bg: "linear-gradient(145deg, #ffffff 0%, #ecfdf5 55%, #dcfce7 100%)", border: "rgba(16, 185, 129, 0.24)" },
+  { from: "#3b82f6", to: "#4f46e5", bg: "linear-gradient(145deg, #ffffff 0%, #eff6ff 55%, #e0e7ff 100%)", border: "rgba(59, 130, 246, 0.24)" },
+  { from: "#ec4899", to: "#8b5cf6", bg: "linear-gradient(145deg, #ffffff 0%, #fdf2f8 55%, #f3e8ff 100%)", border: "rgba(236, 72, 153, 0.24)" },
+];
 
 interface ProductItem {
   id: string;
@@ -598,7 +609,7 @@ export default function Products() {
     : "300vh";
 
   const staticGridClass =
-    "flex flex-wrap justify-center items-stretch gap-6 max-w-[1440px] mx-auto px-4 sm:px-8 py-4";
+    "flex flex-wrap lg:flex-nowrap justify-center items-stretch gap-4 xl:gap-5 max-w-[1380px] mx-auto px-4 sm:px-6 py-4";
 
   return (
     <section
@@ -624,15 +635,15 @@ export default function Products() {
            ======================================================== */}
         <div className="w-full px-4 sm:px-8 lg:px-12 shrink-0">
           <div className="flex flex-col items-stretch justify-between gap-4 max-w-7xl mx-auto border-b border-[#e5eef8] pb-4">
-            {/* Left Header */}
-            <div className="section-heading rv">
-              <div className="flex items-center gap-2 mb-1.5">
+            {/* Centered Header */}
+            <div className="section-heading rv text-center flex flex-col items-center">
+              <div className="flex items-center justify-center gap-2 mb-1.5">
                 <span className="ey">
                   OUR PRODUCTS
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#17162a]">
-                Ready-made software, <em className="text-[#0068ad] not-italic font-serif">proven</em> in the field
+              <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-black tracking-tight text-[#17162a]">
+                Ready-made software
               </h2>
             </div>
 
@@ -705,9 +716,8 @@ export default function Products() {
           role="tabpanel"
           aria-labelledby={`product-tab-${activeFilter}`}
           tabIndex={0}
-          className={`w-full my-auto py-2 rv-zoom ${
-            isMobile ? "overflow-x-auto snap-x snap-mandatory no-scrollbar" : "overflow-hidden"
-          }`}
+          className={`w-full my-auto py-2 ${isMobile ? "overflow-x-auto snap-x snap-mandatory no-scrollbar" : "overflow-hidden"
+            }`}
         >
           {totalCards === 0 && (
             <div className={styles.emptyState}>
@@ -728,70 +738,120 @@ export default function Products() {
               isMobile || !needsHorizontalScroll
                 ? undefined
                 : {
-                    transform: `translateX(-${translateX}px) translateZ(0)`,
-                    transition: "transform 0.05s linear",
-                  }
+                  transform: `translateX(-${translateX}px) translateZ(0)`,
+                  transition: "transform 0.05s linear",
+                }
             }
           >
-              {displayedProducts.map((prod, index) => {
-                const isCurrent = activeCardIndex === index;
+            {displayedProducts.map((prod, index) => {
+              const isCurrent = activeCardIndex === index;
+              const shade = serviceCardShades[index % serviceCardShades.length];
+              const categoryLabel =
+                productTabs.find((t) => t.id === prod.category)?.label ?? prod.category;
 
-                return (
+              return (
+                <article
+                  key={prod.id}
+                  style={{
+                    background: shade.bg,
+                    borderColor: isCurrent ? shade.to : shade.border,
+                  }}
+                  className={`group relative overflow-hidden snap-center w-[290px] sm:w-[300px] lg:w-[238px] xl:w-[296px] 2xl:w-[310px] min-h-[370px] shrink-0 rounded-2xl p-5 xl:p-6 backdrop-blur-[16px] border text-[#17162a] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2.5 hover:scale-[1.025] hover:shadow-[0_28px_56px_-12px_rgba(0,114,188,0.22)] ${
+                    isCurrent
+                      ? "shadow-[0_22px_45px_-10px_rgba(0,0,0,0.12)] scale-[1.01]"
+                      : "shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)]"
+                  }`}
+                >
+                  {/* Sweeping Light Sheen on Hover */}
                   <div
-                    key={prod.id}
-                    className={`${styles.cardShell} snap-center`}
-                    style={{
-                      "--card-accent": productTones[prod.category],
-                      "--sphere-end": prod.category === "digital" ? "#ff0080" : prod.category === "iot" ? "#ec4899" : "#38bdf8",
-                    } as React.CSSProperties}
-                    onPointerMove={(event) => {
-                      if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-                      const card = event.currentTarget;
-                      const rect = card.getBoundingClientRect();
-                      const x = (event.clientX - rect.left) / rect.width - 0.5;
-                      const y = (event.clientY - rect.top) / rect.height - 0.5;
-                      card.style.transform = `perspective(1200px) rotateX(${-y * 12}deg) rotateY(${x * 12}deg) scale(1.015)`;
-                      card.style.setProperty("--glare-x", `${(x + 0.5) * 100}%`);
-                      card.style.setProperty("--glare-y", `${(y + 0.5) * 100}%`);
-                    }}
-                    onPointerLeave={(event) => { event.currentTarget.style.transform = ""; }}
-                  >
-                    <span className={`${styles.sphere} ${styles.sphereTop}`} aria-hidden="true" />
-                    <span className={`${styles.sphere} ${styles.sphereBottom}`} aria-hidden="true" />
-                    <article className={`${styles.card} ${isCurrent ? styles.current : ""}`}>
-                    <span className={styles.glare} aria-hidden="true" />
-                    <div className={styles.content}>
-                      <div className={styles.header}>
-                        <div className={styles.icon}>
-                          <Icon name={prod.icon} size={21} />
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 -left-full w-2/3 bg-gradient-to-r from-transparent via-white/60 to-transparent skew-x-[-20deg] transition-transform duration-700 ease-out group-hover:translate-x-[320%]"
+                  />
+
+                  {/* Subtle Top-Right Ambient Highlight on Hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full opacity-0 group-hover:opacity-25 transition-opacity duration-300 blur-2xl"
+                    style={{ background: `linear-gradient(135deg, ${shade.from}, ${shade.to})` }}
+                  />
+
+                  {/* Card Content Top */}
+                  <div className="relative z-10">
+                    {/* Header Row */}
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div
+                          className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl text-white flex items-center justify-center shadow-md shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+                          style={{ background: `linear-gradient(135deg, ${shade.from}, ${shade.to})` }}
+                        >
+                          <Icon name={prod.icon} size={19} />
                         </div>
-                        <h3 className={styles.title}>{prod.title}</h3>
-                      </div>
-                      <p className={styles.description}>{prod.description}</p>
-                      <ul className={styles.features}>
-                        {prod.checklist.map((point) => (
-                          <li key={point} className={styles.feature}>
-                            <span className={styles.check} aria-hidden="true">✓</span>
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className={styles.tags}>
-                        {prod.techTags.map((tag) => (
-                          <span key={tag} className={styles.tag}><Icon name="check" size={12} aria-hidden="true" /><span>{tag}</span></span>
-                        ))}
+                        <span
+                          className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider truncate border transition-transform duration-300 group-hover:translate-x-0.5"
+                          style={{
+                            backgroundColor: "rgba(255, 255, 255, 0.85)",
+                            color: shade.to,
+                            borderColor: shade.border,
+                          }}
+                        >
+                          {categoryLabel}
+                        </span>
                       </div>
                     </div>
-                    <div className={styles.footer}>
-                      <a href={prod.actionHref} className={styles.action}>
-                        <span>{prod.actionLabel}</span>
-                        <span className={styles.actionArrow} aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
-                      </a>
+
+                    {/* Title */}
+                    <h3 className="text-[17px] xl:text-[19px] font-extrabold tracking-tight text-[#17162a] mb-2 leading-snug transition-colors duration-200 group-hover:text-[#004e89]">
+                      {prod.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-[#515978] text-xs xl:text-[13px] leading-relaxed mb-4 font-normal">
+                      {prod.description}
+                    </p>
+
+                    {/* Checklist */}
+                    <div className="space-y-1.5 text-xs">
+                      {prod.checklist.map((pt) => (
+                        <div key={pt} className="flex items-start gap-2 font-semibold text-[#17162a]">
+                          <span
+                            className="w-3.5 h-3.5 mt-0.5 rounded-full flex items-center justify-center text-[9px] font-bold shrink-0 text-white transition-transform duration-300 group-hover:scale-110"
+                            style={{ background: `linear-gradient(135deg, ${shade.from}, ${shade.to})` }}
+                          >
+                            ✓
+                          </span>
+                          <span className="leading-snug">{pt}</span>
+                        </div>
+                      ))}
                     </div>
-                    </article>
                   </div>
-                );
-              })}
+
+                  {/* Card Bottom CTA */}
+                  <div className="relative z-10 pt-4 mt-5 border-t border-black/5 flex items-center justify-between">
+                    <a
+                      href={prod.actionHref}
+                      className="inline-flex items-center gap-2 text-xs font-bold bg-white/85 hover:text-white px-4 py-2 rounded-xl border transition-all duration-300 shadow-sm group-hover:shadow-md"
+                      style={{
+                        color: shade.to,
+                        borderColor: shade.border,
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.background = `linear-gradient(135deg, ${shade.from}, ${shade.to})`;
+                        e.currentTarget.style.color = "#ffffff";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.background = "rgba(255, 255, 255, 0.85)";
+                        e.currentTarget.style.color = shade.to;
+                      }}
+                    >
+                      <span>{prod.actionLabel}</span>
+                      <span className="inline-flex transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+                        <Icon name="arrow-right" size={14} />
+                      </span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
 
@@ -799,36 +859,36 @@ export default function Products() {
             BOTTOM BAR: INTERACTIVE TIMELINE SCRUBBER & SCROLL HINT
            ======================================================== */}
         {needsHorizontalScroll && !isMobile && (
-        <div className="w-full px-4 sm:px-8 lg:px-12 shrink-0 rv-up">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#e5eef8]">
-            {/* Progress Bar & Indicators */}
-            <div className="flex items-center gap-3 w-full sm:w-auto">
-              <span className="text-xs font-mono font-black text-[#0072bc] min-w-[50px]">
-                {String(totalCards ? activeCardIndex + 1 : 0).padStart(2, "0")} / {String(totalCards).padStart(2, "0")}
-              </span>
+          <div className="w-full px-4 sm:px-8 lg:px-12 shrink-0 rv-up">
+            <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#e5eef8]">
+              {/* Progress Bar & Indicators */}
+              <div className="flex items-center gap-3 w-full sm:w-auto">
+                <span className="text-xs font-mono font-black text-[#0072bc] min-w-[50px]">
+                  {String(totalCards ? activeCardIndex + 1 : 0).padStart(2, "0")} / {String(totalCards).padStart(2, "0")}
+                </span>
 
-              {/* Scrub Line */}
-              <div className="w-48 sm:w-64 h-1.5 bg-[#e1edf9] rounded-full overflow-hidden shadow-inner">
-                <div
-                  className="h-full bg-[#0072bc] transition-[width] duration-75 rounded-full"
-                  style={{ width: `${totalCards <= 1 ? (totalCards ? 100 : 0) : Math.max(8, horizontalRatio * 100)}%` }}
-                />
+                {/* Scrub Line */}
+                <div className="w-48 sm:w-64 h-1.5 bg-[#e1edf9] rounded-full overflow-hidden shadow-inner">
+                  <div
+                    className="h-full bg-[#0072bc] transition-[width] duration-75 rounded-full"
+                    style={{ width: `${totalCards <= 1 ? (totalCards ? 100 : 0) : Math.max(8, horizontalRatio * 100)}%` }}
+                  />
+                </div>
+
+                <span className="text-[11px] text-[#838fa6] font-medium hidden md:inline truncate max-w-[200px]">
+                  {displayedProducts[activeCardIndex]?.title}
+                </span>
               </div>
 
-              <span className="text-[11px] text-[#838fa6] font-medium hidden md:inline truncate max-w-[200px]">
-                {displayedProducts[activeCardIndex]?.title}
-              </span>
-            </div>
-
-            {/* Scroll Direction / Status Hint */}
-            <div className="flex items-center gap-2 text-xs font-bold text-[#515978]">
-              <span className="inline-flex items-center gap-1.5 text-[#0072bc] bg-[#f0f7fe] px-3 py-1 rounded-full border border-[#d2e4f7]">
-                <span className="animate-pulse">⇄</span>
-                <span>Scroll down to slide horizontally</span>
-              </span>
+              {/* Scroll Direction / Status Hint */}
+              <div className="flex items-center gap-2 text-xs font-bold text-[#515978]">
+                <span className="inline-flex items-center gap-1.5 text-[#0072bc] bg-[#f0f7fe] px-3 py-1 rounded-full border border-[#d2e4f7]">
+                  <span className="animate-pulse">⇄</span>
+                  <span>Scroll down to slide horizontally</span>
+                </span>
+              </div>
             </div>
           </div>
-        </div>
         )}
       </div>
     </section>

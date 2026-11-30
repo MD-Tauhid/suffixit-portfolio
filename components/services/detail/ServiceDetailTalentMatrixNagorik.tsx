@@ -90,15 +90,37 @@ export default function ServiceDetailTalentMatrixNagorik({
           </p>
         </motion.div>
 
+        {/* Mobile Horizontal Role Pill Strip (lg:hidden) */}
+        <div className="lg:hidden mb-5 flex overflow-x-auto gap-2 pb-2 no-scrollbar">
+          {roles.map((role, idx) => {
+            const isActive = activeIndex === idx;
+            return (
+              <button
+                key={role.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`shrink-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold border transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-[#0072bc] text-white border-[#0072bc] shadow-sm"
+                    : "bg-white text-slate-700 border-slate-200"
+                }`}
+              >
+                <span className={isActive ? "text-sky-200" : "text-[#0072bc]"}>0{idx + 1}</span>
+                <span>{role.title.split("&")[0].trim()}</span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* 2-Column Layout (2 Sides Entry) */}
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 items-start">
-          {/* Left Column: Interactive Role List (Enters from Left Side) */}
+          {/* Left Column: Interactive Role List (Desktop only; mobile uses pill strip above) */}
           <motion.div
             initial={{ opacity: 0, x: -85 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="trans-talent-pills space-y-3"
+            className="hidden lg:block trans-talent-pills space-y-3"
           >
             {roles.map((role, idx) => {
               const isActive = activeIndex === idx;
@@ -143,13 +165,13 @@ export default function ServiceDetailTalentMatrixNagorik({
             })}
           </motion.div>
 
-          {/* Right Column: Dynamic Role Preview Card (Enters from Right Side) */}
+          {/* Right Column: Dynamic Role Preview Card */}
           <motion.div
-            initial={{ opacity: 0, x: 85 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="trans-talent-console sticky top-28 rounded-[28px] border border-slate-200/90 bg-white p-8 sm:p-10 shadow-xl shadow-sky-100/50"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="trans-talent-console lg:sticky lg:top-28 rounded-[24px] sm:rounded-[28px] border border-slate-200/90 bg-white p-6 sm:p-10 shadow-xl shadow-sky-100/50"
           >
             <div className="inline-flex items-center gap-2 rounded-md bg-sky-50 border border-sky-100 px-3 py-1 text-xs font-bold text-[#0072bc] mb-4">
               <Cpu size={14} />

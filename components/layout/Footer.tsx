@@ -146,8 +146,9 @@ export default function Footer() {
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/#products">All Products</Link></li>
               <li><Link href="/#services">All Services</Link></li>
-              <li><Link href="/about#careers">Career</Link></li>
-              <li><Link href="/contact">Contact Us</Link></li>
+              <li><Link href="/blog">Blog</Link></li>
+              <li><Link href="/career">Career</Link></li>
+              <li><Link href="/contact">Book A Demo</Link></li>
             </ul>
           </div>
 
@@ -161,9 +162,9 @@ export default function Footer() {
         <div className="ft-bottom-bar">
           <p className="ft-copyright">
             &copy; 2026 All Rights Reserved by{" "}
-            <a href="#" className="ft-cr-link">
+            <Link href="/" className="ft-cr-link">
               Suffix IT Limited
-            </a>
+            </Link>
           </p>
 
           <button

@@ -194,7 +194,7 @@ export default function ContactPage() {
       <main
         ref={pageContainerRef}
         id="main"
-        className="relative min-h-screen bg-[#F8FAFC] pt-28 pb-20 overflow-x-hidden"
+        className="relative min-h-screen bg-[#F8FAFC] pt-24 pb-12 sm:pt-28 sm:pb-20 overflow-x-hidden"
       >
         {/* ========================================================
             MODERN AMBIENT GEOMETRIC SHAPES & LIGHTING SYSTEM
@@ -330,8 +330,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right Column: High-End Enterprise Form Card */}
-            <div className="lg:col-span-7">
+            {/* Right Column: High-End Enterprise Form Card (First on mobile for immediate access) */}
+            <div className="order-first lg:order-none lg:col-span-7">
               <div
                 ref={formCardRef}
                 className="rounded-[30px] sm:rounded-[36px] bg-white border border-slate-200/90 shadow-[0_25px_60px_-15px_rgba(0,104,181,0.12),0_4px_16px_rgba(15,23,42,0.04)] p-7 sm:p-10 text-left transition-all duration-300 hover:border-slate-300 relative overflow-hidden"

@@ -157,9 +157,9 @@ function Navigation({ pathname }: { pathname: string }) {
         <Link
           href="/contact"
           onClick={navigate}
-          className="hidden min-h-[38px] shrink-0 items-center gap-2 rounded-full bg-[var(--br)] px-5 py-2 text-xs font-bold text-white transition-opacity duration-200 hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--br)] lg:inline-flex"
+          className="btn-demo-reflect relative hidden min-h-[40px] shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] px-5 py-2 text-xs font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_0_20px_rgba(0,114,188,0.45)] transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_0_28px_rgba(0,114,188,0.75)] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--br)] lg:inline-flex"
         >
-          <span>Contact</span>
+          <span>Book A Demo</span>
           <ArrowUpRight size={14} />
         </Link>
         <button
@@ -384,9 +384,9 @@ function Navigation({ pathname }: { pathname: string }) {
             <Link
               href="/contact"
               onClick={navigate}
-              className="mt-5 flex min-h-12 items-center justify-between rounded-full bg-[var(--br)] px-5 py-3 text-sm font-semibold text-white hover:!text-white"
+              className="btn-demo-reflect relative mt-5 flex min-h-12 items-center justify-between rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] px-5 py-3 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_0_22px_rgba(0,114,188,0.45)] hover:!text-white"
             >
-              Let’s talk about your project
+              Book A Demo
               <ArrowUpRight size={18} />
             </Link>
           </div>

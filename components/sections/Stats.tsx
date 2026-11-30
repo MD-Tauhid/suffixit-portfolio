@@ -1,8 +1,66 @@
 import { stats } from "@/lib/content";
-import { CalendarDays, UsersRound, Layers3, Building2 } from "lucide-react";
+import {
+  CalendarDays,
+  UsersRound,
+  Layers3,
+  Building2,
+  Handshake,
+  ShieldCheck,
+} from "lucide-react";
 import styles from "./Stats.module.css";
 
-const milestoneIcons = [CalendarDays, UsersRound, Layers3, Building2];
+const milestoneIcons = [
+  CalendarDays,
+  UsersRound,
+  Layers3,
+  Building2,
+  Handshake,
+  ShieldCheck,
+];
+const milestoneThemes = [
+  {
+    accent: "#0072bc",
+    tint: "#f7fbff",
+    border: "#d0e5fa",
+    iconBg: "rgba(0, 114, 188, 0.10)",
+    shadow: "rgba(0, 114, 188, 0.22)",
+  },
+  {
+    accent: "#0d9488",
+    tint: "#f6fefc",
+    border: "#c8f1e8",
+    iconBg: "rgba(13, 148, 136, 0.10)",
+    shadow: "rgba(13, 148, 136, 0.20)",
+  },
+  {
+    accent: "#6366f1",
+    tint: "#f8f8ff",
+    border: "#dbdcfa",
+    iconBg: "rgba(99, 102, 241, 0.10)",
+    shadow: "rgba(99, 102, 241, 0.20)",
+  },
+  {
+    accent: "#0284c7",
+    tint: "#f5fbff",
+    border: "#c6e7fa",
+    iconBg: "rgba(2, 132, 199, 0.10)",
+    shadow: "rgba(2, 132, 199, 0.22)",
+  },
+  {
+    accent: "#059669",
+    tint: "#f5fdf9",
+    border: "#c6f0dd",
+    iconBg: "rgba(5, 150, 105, 0.10)",
+    shadow: "rgba(5, 150, 105, 0.20)",
+  },
+  {
+    accent: "#2563eb",
+    tint: "#f6f9ff",
+    border: "#cdddfe",
+    iconBg: "rgba(37, 99, 235, 0.10)",
+    shadow: "rgba(37, 99, 235, 0.22)",
+  },
+];
 
 /** Numbers start at 0 and count up when scrolled into view (see PageEffects). */
 export default function Stats() {
@@ -22,9 +80,24 @@ export default function Stats() {
         <div className={`${styles.metrics} rv-stagger`}>
           {stats.map((stat, index) => {
             const MilestoneIcon = milestoneIcons[index];
+            const theme = milestoneThemes[index % milestoneThemes.length];
             return (
-              <div key={stat.label} className={`${styles.card} rv-up stagger-${index + 1}`}>
-                <MilestoneIcon className={styles.icon} size={24} strokeWidth={1.7} aria-hidden="true" />
+              <div
+                key={stat.label}
+                className={`${styles.card} rv-up stagger-${index + 1}`}
+                style={
+                  {
+                    "--card-accent": theme.accent,
+                    "--card-tint": theme.tint,
+                    "--card-border": theme.border,
+                    "--icon-bg": theme.iconBg,
+                    "--card-shadow": theme.shadow,
+                  } as React.CSSProperties
+                }
+              >
+                <div className={styles.iconWrap} aria-hidden="true">
+                  <MilestoneIcon className={styles.icon} size={21} strokeWidth={1.9} />
+                </div>
                 <b className={styles.value} data-c={stat.value} data-n={stat.suffix}>
                   {stat.value}{stat.suffix}
                 </b>

@@ -452,13 +452,13 @@ export default function SpatialRebuildHero() {
           ───────────────────────────────────────────────────────────── */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center">
         <ShapeGrid
-          className="absolute inset-0 size-full opacity-70"
+          className="absolute inset-0 size-full opacity-55"
           shape="square"
           direction="diagonal"
           lineColor="#cfe6f8"
           hoverColor="#0072bc"
           hoverFillColor="#38bdf8"
-          fillOpacity={0.16}
+          fillOpacity={0.14}
           cellSize={44}
           speed={0.35}
           glow={0.45}
@@ -470,15 +470,15 @@ export default function SpatialRebuildHero() {
         />
 
         <div
-          className="absolute inset-0 overflow-hidden transition-opacity duration-1000 ease-out"
-          style={{ opacity: 1 }}
+          className="absolute inset-0 overflow-hidden -translate-y-14 sm:-translate-y-24 lg:-translate-y-28 transition-opacity duration-1000 ease-out"
+          style={{ opacity: 0.75 }}
         >
           <HeroCurves />
         </div>
 
         <div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-1000 ease-out"
-          style={{ opacity: 0.75 }}
+          className="absolute inset-0 flex items-start justify-center -translate-y-4 sm:-translate-y-10 lg:-translate-y-14 pointer-events-none transition-opacity duration-1000 ease-out"
+          style={{ opacity: 0.55 }}
         >
           <BentCircuit className="w-full max-w-6xl h-auto" />
         </div>
@@ -499,8 +499,18 @@ export default function SpatialRebuildHero() {
           <div
             className="contents lg:block lg:relative lg:z-30 lg:pointer-events-auto lg:text-left"
           >
+            {/* Soft radial readability halo behind left text column on desktop */}
+            <div
+              className="pointer-events-none hidden lg:block absolute -inset-x-10 -inset-y-8 -z-10 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 45% 50%, rgba(255,255,255,0.92) 0%, rgba(244,249,255,0.78) 55%, transparent 80%)",
+              }}
+              aria-hidden="true"
+            />
+
             {/* Monolithic Kinetic Headline with Two-Line Reserved Runway Typewriter */}
-            <h1 className="order-1 lg:order-none relative z-30 text-left !m-0 text-[26px] sm:text-[clamp(28px,3.3vw,48px)] font-black leading-[1.14] tracking-[-0.03em] md:tracking-[-0.04em] text-[#0f172a]">
+            <h1 className="order-1 lg:order-none relative z-30 text-left !m-0 text-[26px] sm:text-[clamp(28px,3.3vw,48px)] font-black leading-[1.14] tracking-[-0.03em] md:tracking-[-0.04em] text-[#061c32]">
               We build software solutions that{" "}
               <span className="block mt-1 min-h-[2.35em] overflow-visible leading-[1.14]">
                 <HeroTypewriter
@@ -519,7 +529,7 @@ export default function SpatialRebuildHero() {
             </h1>
 
             {/* Authoritative Subtitle */}
-            <p className="order-3 lg:order-none relative z-30 mt-2 mb-4 sm:mt-3 sm:mb-5 text-[12px] sm:text-base leading-relaxed text-[#334155] max-w-[540px] font-medium sm:font-bold text-left md:text-justify">
+            <p className="order-3 lg:order-none relative z-30 mt-2 mb-4 sm:mt-3 sm:mb-5 text-[12.5px] sm:text-[15.5px] leading-[1.7] text-[#1e293b] max-w-[500px] font-medium text-left">
               Suffix IT is a premier enterprise software and ICT solutions company. We architect, develop, and support
               high-concurrency ERP, automated HR &amp; payroll, fintech payment integrations, mobile applications, and
               cloud microservices for leading corporations in Bangladesh and beyond.
@@ -529,9 +539,9 @@ export default function SpatialRebuildHero() {
             <div className="order-4 lg:order-none relative z-30 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] hover:from-[#005a96] hover:to-[#0072bc] text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-lg shadow-[#0072bc]/25 hover:shadow-xl hover:shadow-[#0072bc]/35 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+                className="btn-demo-reflect relative group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0072bc] to-[#0284c7] hover:from-[#005a96] hover:to-[#0072bc] text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_0_24px_rgba(0,114,188,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_0_32px_rgba(0,114,188,0.7)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
               >
-                <span>Get a Free Consultation</span>
+                <span>Book A Demo</span>
                 <ArrowUpRight
                   size={15}
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

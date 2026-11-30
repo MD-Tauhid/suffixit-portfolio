@@ -56,8 +56,9 @@ export const navigation: NavigationItem[] = [
       { label: "IT & OT Security", href: "/services/it-ot-security", icon: "shield-check", description: "Plan protection for your environment" },
     ],
   },
+  { id: "blog", label: "Blog", href: "/blog" },
   { id: "career", label: "Career", href: "/career" },
-  { id: "contact", label: "Contact", href: "/contact" },
+  { id: "contact", label: "Book A Demo", href: "/contact" },
 ];
 
 export function isNavigationActive(item: NavigationItem, pathname: string, hash: string): boolean {

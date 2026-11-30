@@ -400,10 +400,10 @@ export function StaggerTestimonialsSection() {
 
       {/* Centered Section Header Container */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center rv-zoom">
-        <div className="inline-flex items-center gap-1 rounded-full border border-sky-200/90 bg-sky-50/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0068B5] shadow-xs backdrop-blur-sm mb-3.5">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200/90 bg-sky-50/90 px-4 py-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[#0068B5] shadow-xs backdrop-blur-sm mb-3.5">
           <span>Client Testimonials</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-900 tracking-tight leading-tight">
+        <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-black text-slate-900 tracking-tight leading-tight">
           Trusted by{" "}
           <span className="text-[#0068B5] font-serif italic font-normal">
             market leaders

@@ -124,7 +124,7 @@ export default function Process() {
     <section id="process" className="py-2 md:py-14 lg:py-16 relative overflow-visible">
       <div className="w">
         <SectionHeader eyebrow="How we work">
-          From idea to <em>launch</em>, step by step
+          From idea to <em>launch</em>
         </SectionHeader>
       </div>
 

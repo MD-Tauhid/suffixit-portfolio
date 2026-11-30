@@ -102,15 +102,15 @@ export default function ProductDetailModulesNagorik({
           </p>
         </div>
 
-        {/* 2-Column Split: Dynamic Interlocking Collage Left, Accordion Right (2 Sides Entry) */}
-        <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_1.15fr] lg:gap-16">
-          {/* Left Column: Slides in from Left Side */}
+        {/* 2-Column Split: Dynamic Interlocking Collage Left (Desktop), Inline Visuals inside Active Module (Mobile) */}
+        <div className="grid items-start gap-8 lg:grid-cols-[1.05fr_1.15fr] lg:gap-16">
+          {/* Left Column: Slides in from Left Side (Desktop only so mobile keeps visual inside active module) */}
           <motion.div
             initial={{ opacity: 0, x: -95, scale: 0.95 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="sticky top-28 select-none"
+            className="hidden lg:block sticky top-28 select-none"
           >
             <div className="relative w-full max-w-[520px] mx-auto min-h-[460px] sm:min-h-[490px] flex flex-col justify-center">
               {/* Background Ambient Organic Shapes */}
@@ -289,10 +289,10 @@ export default function ProductDetailModulesNagorik({
 
           {/* Right Column: Slides in from Right Side (2 Sides Entry) */}
           <motion.div
-            initial={{ opacity: 0, x: 95 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-3.5"
           >
             {modules.map((m, idx) => {
@@ -345,7 +345,20 @@ export default function ProductDetailModulesNagorik({
                   {/* Accordion Expandable Text */}
                   {isActive && (
                     <div className="px-5 pb-6 pt-1 sm:px-6">
-                      <div className="pl-11.5 border-l-2 border-[#0072bc]/30">
+                      <div className="lg:hidden relative aspect-[16/9] w-full overflow-hidden rounded-xl mb-3.5 border border-sky-100 bg-slate-900">
+                        <Image
+                          src={activeVisual.card1Image}
+                          alt={activeVisual.card1Caption}
+                          fill
+                          sizes="100vw"
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+                        <span className="absolute bottom-2.5 left-3 text-[11px] font-bold text-white">
+                          {activeVisual.card1Caption}
+                        </span>
+                      </div>
+                      <div className="pl-2 sm:pl-11.5 border-l-2 border-[#0072bc]/30">
                         <p className="text-sm text-[#475569] leading-relaxed">
                           {m.text}
                         </p>
